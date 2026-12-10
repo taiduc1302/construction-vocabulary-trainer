@@ -28,6 +28,10 @@ The selected workspace is implemented as a semantic token layer in `src/redesign
 
 The full learning-pack catalog is intentionally de-emphasized from Today and remains reachable through the learning-path and existing public profile flows.
 
+## Second-pass corrections
+
+The second audit restored `Listen` and `Open term page`, added a dedicated learning-pack catalogue with use/start actions, replaced the oversized prototype banner with a next-action surface, and added desktop split-view dictionary preview. Compact cards now suppress construction sequences and extra explanatory content. Practice sessions include explicit progress. Term diagrams support keyboard-dismissable expansion.
+
 ## Reference provenance
 
 The design reference library was checked in read-only mode. The implementation does not copy upstream artwork or protected UI. The selected reusable principles came from original/local component patterns and reviewed MIT-licensed evidence:

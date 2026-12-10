@@ -67,6 +67,7 @@ function usePack(pack,{start=false}={}){
   const focus=applyPackToFocus(loadPersonalFocus(),pack.term_ids);
   savePersonalFocus(focus);
   applySupportLanguage();
+  document.body.classList.remove('new-user');
   dispatchFocusChanged();
   renderPathCard();
   renderPacks();
@@ -243,7 +244,7 @@ function openOnboarding(edit=false){
     const pack=recommendedPack(selection.role,selection.focus);
     profile=saveProfile({...profile,...selection,activePackId:pack?.id||'',createdAt:profile?.createdAt});
     if(pack)savePersonalFocus(applyPackToFocus(loadPersonalFocus(),pack.term_ids));
-    applySupportLanguage();dispatchFocusChanged();renderPathCard();renderPacks();
+    applySupportLanguage();document.body.classList.remove('new-user');dispatchFocusChanged();renderPathCard();renderPacks();
     closeDialog();
   });
   refreshRecommendation();
@@ -377,6 +378,12 @@ function bindMaintainerToggle(){
   });
 }
 
+function bindPacksView(){
+  document.querySelector('[data-packs-close]')?.addEventListener('click',()=>{
+    window.ConstructionTrainer?.switchView('home');
+  });
+}
+
 function handleDeepLinks(){
   const params=new URLSearchParams(location.search);
   const requestedPack=params.get('pack');
@@ -397,6 +404,7 @@ function handleDeepLinks(){
 function onTrainerReady(api){
   if(trainer===api)return;
   trainer=api;
+  document.body.classList.toggle('new-user',!profile);
   renderPathCard();renderPacks();bindPublicCapture();handleDeepLinks();
   if(!profile)openOnboarding(false);
 }
@@ -409,7 +417,7 @@ async function initPublicMode(){
   }catch(error){
     console.warn('Learning packs unavailable.',error);packs=[];
   }
-  applyMaintainerMode();applySupportLanguage();bindMaintainerToggle();bindPublicSmart10();
+  applyMaintainerMode();applySupportLanguage();bindMaintainerToggle();bindPublicSmart10();bindPacksView();
   window.addEventListener('trainer-ready',event=>onTrainerReady(event.detail));
   window.addEventListener('trainer-progress-changed',()=>{
     renderPathCard();

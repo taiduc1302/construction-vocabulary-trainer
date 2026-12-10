@@ -34,7 +34,10 @@ async function init(){
         <div><p class="term-public-kicker">${escapeHtml(term.category)} · construction English</p><h1>${escapeHtml(term.term)}</h1><p class="term-public-pronunciation">${escapeHtml(term.pronunciation||'')}</p></div>
         <button id="addTermToWords" type="button">+ Add to My Words</button>
       </div>
-      <div class="term-public-visual">${renderTermVisual(term)}</div>
+      <div class="term-public-visual">
+        <button class="diagram-expand secondary" type="button" aria-expanded="false">Expand diagram</button>
+        ${renderTermVisual(term)}
+      </div>
       ${renderConstructionSequence(term.id)}
       <section><h2>What it means</h2><p>${escapeHtml(term.definition_en)}</p></section>
       ${treeMarkup}
@@ -51,6 +54,21 @@ async function init(){
       </div>
     </article>`;
   installSequenceControls(document);
+  const visual=document.querySelector('.term-public-visual');
+  const visualExpand=document.querySelector('.diagram-expand');
+  visualExpand?.addEventListener('click',()=>{
+    const expanded=visual.classList.toggle('is-expanded');
+    visualExpand.setAttribute('aria-expanded',String(expanded));
+    visualExpand.textContent=expanded?'Close diagram':'Expand diagram';
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&visual?.classList.contains('is-expanded')){
+      visual.classList.remove('is-expanded');
+      visualExpand?.setAttribute('aria-expanded','false');
+      if(visualExpand)visualExpand.textContent='Expand diagram';
+      visualExpand?.focus();
+    }
+  });
   document.querySelector('#addTermToWords').addEventListener('click',event=>{
     savePersonalFocus(addCapturedFocus(loadPersonalFocus(),term.id));
     event.currentTarget.textContent='✓ Added to My Words';event.currentTarget.disabled=true;

@@ -5,6 +5,9 @@
 - `npm test` passed.
 - `npm run validate` passed.
 - `npm run test:a11y-browser` passed 7/7 browser scenarios.
+- `npm run test:redesign-browser` passed 15/15 Chromium, Firefox and WebKit viewport scenarios.
+- Chromium cross-browser evidence includes 320, 390, 768, 1024 and 1440 px.
+- Dark mode, 200% reflow, short mobile keyboard viewport and offline reload were checked in the dedicated Chromium runner.
 - Chromium Playwright screenshots captured at 1440, 768, 390 and 320 px.
 - Desktop Today, Dictionary, Practice and mobile term detail were visually inspected.
 - No horizontal overflow was measured at 1440, 768, 390 or 320 px.
@@ -13,7 +16,7 @@
 
 ## Browser evidence
 
-Browser runtime plugin bridge was unavailable, so visual screenshots and interaction checks were produced by a temporary local Playwright/Chromium installation. Playwright was not added to the application manifest or runtime PWA dependencies.
+The Browser runtime plugin bridge was unavailable, so visual screenshots and interaction checks were produced by Playwright using Chromium, Firefox and WebKit. Playwright is a QA-only dev dependency and is not loaded by the application runtime or PWA.
 
 ## Accessibility
 
@@ -29,7 +32,6 @@ Automated browser scenarios covered:
 
 ## Limits
 
-- Firefox and WebKit were not executed.
 - A physical iPhone or Android device was not tested.
 - VoiceOver, TalkBack and NVDA/JAWS manual review remain outstanding.
 - 200 percent zoom and mobile keyboard behavior need manual verification.

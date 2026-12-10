@@ -38,3 +38,13 @@ Screenshots are retained in `audit-logs/`:
 - Firefox and WebKit were not available in the first pass.
 - Physical iPhone and Android, VoiceOver, TalkBack and external screen-reader compatibility require manual device QA.
 - Browser runtime plugin integration was unavailable; Chromium evidence was produced through Playwright.
+
+## Second-pass corrections
+
+- Restored Listen and Open term page actions in the dictionary.
+- Added a dedicated learning-pack catalogue and support for using or starting every pack.
+- Replaced the large welcome banner with a next-action, active-pack, daily-goal and due-review workspace.
+- Added desktop split-view dictionary preview and mobile full-term navigation.
+- Made compact cards suppress visual sequences and long supporting content.
+- Added practice-session progress and diagram expansion with Escape dismissal.
+- Added regression source contracts and Chromium/Firefox/WebKit browser runners.

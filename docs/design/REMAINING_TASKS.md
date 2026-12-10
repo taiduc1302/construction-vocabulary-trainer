@@ -1,9 +1,8 @@
 # Remaining Tasks
 
-- Run final visual and interaction QA in Firefox and WebKit.
-- Perform manual 200% zoom and mobile keyboard review.
 - Perform physical iPhone and Android installation checks.
 - Perform VoiceOver, TalkBack and external keyboard reviews.
+- Verify real browser zoom rather than only the 195 px reflow approximation.
 - Review full dictionary and practice sessions with existing user progress rather than only new-user state.
 - Verify dark-mode screenshots for Today, Dictionary, Practice and term detail.
 - Complete a visual Before/After comparison artifact using real pre-change and post-change screenshots.

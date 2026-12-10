@@ -10,7 +10,7 @@ import {
   adaptiveWeight,weightedPick,dailySummary,calculateStreak,setDailyGoal,recordSession,
   localDateKey
 } from './learning-state.js';
-import {loadProfile,loadPersonalFocus,maintainerEnabled} from './learner-profile.js';
+import {loadProfile,loadPersonalFocus,savePersonalFocus,addCapturedFocus,maintainerEnabled} from './learner-profile.js';
 import {createProgressBackup,parseProgressBackup,applyProgressBackup,hasPreImportSnapshot,undoLastProgressImport} from './progress-backup.js';
 import {saveActiveSession,loadActiveSession,clearActiveSession} from './active-session.js';
 import {findExactVocabularyTerm,searchVocabulary} from './term-search.js';
@@ -19,6 +19,8 @@ import {matchesDictionaryTerm,maskDefinitionAnswer,selectedFeedbackLanguage} fro
 const els={
   stats:document.querySelector('#stats'),
   dailyGoal:document.querySelector('#dailyGoalCard'),
+  todayDue:document.querySelector('#todayDueCard'),
+  dictionaryDetail:document.querySelector('#dictionaryDetail'),
   grid:document.querySelector('#dictionaryGrid'),
   search:document.querySelector('#searchInput'),
   category:document.querySelector('#categoryFilter'),
@@ -119,6 +121,7 @@ function updateProgress(id,correct){
 }
 
 function renderStats(){
+  if(!els.stats)return;
   const records=terms.map(t=>progressRecord(t.id));
   const mastered=records.filter(r=>r.status==='mastered').length;
   const learning=records.filter(r=>r.status==='learning'||r.status==='review').length;
@@ -149,6 +152,75 @@ function renderDailyGoal(){
   document.querySelector('#dailyGoalSelect')?.addEventListener('change',e=>{
     setDailyGoal(learningState,Number(e.target.value));
     renderDailyGoal();renderProgressView();
+  });
+}
+
+function renderTodayDue(){
+  if(!els.todayDue)return;
+  const due=dueTerms();
+  const first=due[0];
+  if(!first){
+    els.todayDue.innerHTML=`
+      <p class="system-kicker">Review queue</p>
+      <strong>No words due now</strong>
+      <p>${focusIds.size?'Your next review is not scheduled yet.':'Choose My Words or a learning pack to build a review queue.'}</p>
+      <button type="button" class="secondary" data-today-review>${focusIds.size?'Browse dictionary':'Choose a learning pack'}</button>`;
+  }else{
+    els.todayDue.innerHTML=`
+      <p class="system-kicker">Due for review</p>
+      <strong>${due.length} word${due.length===1?'':'s'} ready</strong>
+      <p><b>${escapeHtml(first.term)}</b> · ${escapeHtml(categoryLabel(first.category))}</p>
+      <button type="button" data-today-review>Review due words</button>`;
+  }
+  els.todayDue.querySelector('[data-today-review]')?.addEventListener('click',()=>{
+    if(first)switchView('review');
+    else switchView('packs');
+  });
+  const heroCopy=document.querySelector('#todayHeroCopy');
+  if(heroCopy){
+    heroCopy.textContent=first
+      ?`${due.length} term${due.length===1?' is':'s are'} ready for review. Start with ${first.term}.`
+      :'Complete a short practice session or choose a professional learning pack.';
+  }
+}
+
+function renderDictionaryDetail(t){
+  if(!els.dictionaryDetail||!t)return;
+  const saved=new Set(loadPersonalFocus().terms.map(item=>item.id)).has(t.id);
+  els.dictionaryDetail.innerHTML=`
+    <div class="dictionary-detail-head">
+      <div>
+        <p class="dictionary-detail-category">${escapeHtml(categoryLabel(t.category))}</p>
+        <h2>${escapeHtml(t.term)}</h2>
+        <p class="dictionary-detail-pronunciation">${escapeHtml(t.pronunciation||'')}</p>
+      </div>
+      <span class="status-badge">${escapeHtml(progressRecord(t.id).status)}</span>
+    </div>
+    <div class="dictionary-detail-visual">${renderTermVisual(t)}</div>
+    <section>
+      <p class="dictionary-detail-label">Plain-English meaning</p>
+      <p>${escapeHtml(t.definition_en)}</p>
+    </section>
+    <div class="dictionary-detail-language">
+      <section><strong>RU</strong><p>${escapeHtml((t.translation_ru||[]).join(', '))}</p></section>
+      <section><strong>VI</strong><p>${escapeHtml((t.translation_vi||[]).join(', '))}</p></section>
+    </div>
+    <section>
+      <p class="dictionary-detail-label">Example</p>
+      <p>${escapeHtml(t.example_en)}</p>
+    </section>
+    ${t.common_mistakes?.length?`<section class="dictionary-detail-watch"><p class="dictionary-detail-label">Field / estimator check</p><p>${escapeHtml(t.common_mistakes.join(' '))}</p></section>`:''}
+    <div class="dictionary-detail-actions">
+      <button type="button" id="dictionaryDetailListen">Listen</button>
+      <button type="button" id="dictionaryDetailFocus" class="secondary">${saved?'In My Words':'Add to My Words'}</button>
+      <a class="term-page-link" href="term.html?term=${encodeURIComponent(t.id)}">Open term page</a>
+    </div>`;
+  document.querySelector('#dictionaryDetailListen')?.addEventListener('click',()=>speak(t.term));
+  document.querySelector('#dictionaryDetailFocus')?.addEventListener('click',event=>{
+    savePersonalFocus(addCapturedFocus(loadPersonalFocus(),t.id));
+    event.currentTarget.textContent='In My Words';
+    event.currentTarget.disabled=true;
+    window.dispatchEvent(new CustomEvent('learner-focus-changed'));
   });
 }
 
@@ -200,9 +272,45 @@ function renderDictionary(){
     node.querySelector('.example-text').textContent=t.example_en;
     const listenButton=node.querySelector('.listen-btn');
     listenButton?.addEventListener('click',()=>speak(t.term));
-    const termLink=node.querySelector('.term-page-link');if(termLink)termLink.href=`term.html?term=${encodeURIComponent(t.id)}`;
+    const termLink=node.querySelector('.term-page-link');
+    if(termLink){
+      termLink.href=`term.html?term=${encodeURIComponent(t.id)}`;
+      termLink.addEventListener('click',()=>{
+        try{
+          sessionStorage.setItem('construction-vocab-dictionary-query',els.search.value);
+          sessionStorage.setItem('construction-vocab-dictionary-category',els.category.value);
+          sessionStorage.setItem('construction-vocab-dictionary-scroll',String(window.scrollY));
+        }catch{}
+      });
+    }
+    node.querySelector('.term-preview')?.addEventListener('click',()=>{
+      if(matchMedia('(max-width:760px)').matches){
+        location.href=`term.html?term=${encodeURIComponent(t.id)}`;
+      }else{
+        try{sessionStorage.setItem('construction-vocab-dictionary-selected',t.id)}catch{}
+        renderDictionaryDetail(t);
+        document.querySelectorAll('#dictionaryGrid .term-card').forEach(card=>card.classList.remove('is-selected'));
+        node.querySelector?.('.term-card')?.classList.add('is-selected');
+        const card=document.querySelector(`.term-card[data-term-id="${t.id}"]`);
+        card?.classList.add('is-selected');
+      }
+    });
+    const cardArticle=node.querySelector('.term-card');
+    cardArticle?.setAttribute('data-term-id',t.id);
     els.grid.appendChild(node);
   });
+  if(filtered.length){
+    const selectedId=sessionStorage.getItem('construction-vocab-dictionary-selected');
+    const selected=termById(selectedId)||filtered[0];
+    renderDictionaryDetail(selected);
+    requestAnimationFrame(()=>{
+      document.querySelectorAll('#dictionaryGrid .term-card').forEach(card=>{
+        card.classList.toggle('is-selected',card.dataset.termId===selected.id);
+      });
+    });
+  }else if(els.dictionaryDetail){
+    els.dictionaryDetail.innerHTML='<div class="empty">Choose a matching term to preview it here.</div>';
+  }
   if(!filtered.length){
     els.grid.innerHTML='<div class="empty">No matching terms. Try another spelling or reconnect online and refresh the installed app to load new vocabulary.</div>';
     if(q&&cat!=='all'&&terms.some(t=>matchesDictionaryTerm(t,q)))els.grid.innerHTML='<div class="empty">This term is outside the selected category. Search across All categories to find it.</div>';
@@ -544,10 +652,11 @@ function startQuickSession(){
 }
 function renderSessionStatus(){
   if(!session.active){
-    if(!els.sessionStatus.textContent)els.sessionStatus.textContent=`Smart review adapts to your mistakes. My Words currently contains ${focusIds.size} term${focusIds.size===1?'':'s'}.`;
+    if(!els.sessionStatus.innerHTML)els.sessionStatus.innerHTML=`<span>Smart review adapts to your mistakes. My Words currently contains ${focusIds.size} term${focusIds.size===1?'':'s'}.</span>`;
     return;
   }
-  els.sessionStatus.innerHTML=`Quick 10: <strong>${session.done}/${session.total}</strong> answered · score ${session.correct}/${session.done}`;
+  const pct=Math.round((session.done/session.total)*100);
+  els.sessionStatus.innerHTML=`<div class="practice-progress-head"><strong>${session.done} of ${session.total}</strong><span>${session.correct} correct</span></div><div class="practice-progress-track" aria-label="${pct}% complete"><span style="width:${pct}%"></span></div>`;
 }
 
 function renderReviewLists(){
@@ -649,7 +758,7 @@ function switchView(view){
     else tab.removeAttribute('aria-current');
   });
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.querySelector(`#${view}View`).classList.add('active');
+  document.querySelector(`#${view}View`)?.classList.add('active');
   if(view==='practice'&&(!currentQuestion||els.quiz.dataset.answered==='yes'))nextQuestion();
   if(view==='drawing')renderDrawingQuestion();
   if(view==='progress')renderProgressView();
@@ -736,6 +845,13 @@ async function init(){
   ownerFocusEntries=rawFocus.filter(item=>idSet.has(item.id));
   refreshFocusSource();
 
+  try{
+    const savedQuery=sessionStorage.getItem('construction-vocab-dictionary-query');
+    const savedCategory=sessionStorage.getItem('construction-vocab-dictionary-category');
+    if(savedQuery)els.search.value=savedQuery;
+    if(savedCategory&&[...els.category.options].some(option=>option.value===savedCategory))els.category.value=savedCategory;
+  }catch{}
+
   categories.forEach(c=>{
     const option=`<option value="${c.id}">${escapeHtml(c.label)}</option>`;
     els.category.insertAdjacentHTML('beforeend',option);
@@ -743,15 +859,19 @@ async function init(){
   });
   drawingScenes.forEach(scene=>els.drawingScene.insertAdjacentHTML('beforeend',`<option value="${scene.id}">${escapeHtml(scene.title)}</option>`));
 
-  renderStats();renderDailyGoal();renderDictionary();renderReviewLists();renderProgressView();renderSessionStatus();
+  renderStats();renderDailyGoal();renderTodayDue();renderDictionary();renderReviewLists();renderProgressView();renderSessionStatus();
   installSequenceControls(document);
   document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>switchView(t.dataset.view)));
   els.search.addEventListener('input',()=>{
     // Typing a new dictionary query searches the entire vocabulary; category filters are for browsing.
     if(els.search.value.trim())els.category.value='all';
+    try{sessionStorage.setItem('construction-vocab-dictionary-query',els.search.value)}catch{}
     renderDictionary();
   });
-  els.category.addEventListener('change',renderDictionary);
+  els.category.addEventListener('change',()=>{
+    try{sessionStorage.setItem('construction-vocab-dictionary-category',els.category.value)}catch{}
+    renderDictionary();
+  });
   document.querySelector('#newQuestion').addEventListener('click',nextQuestion);
   document.querySelector('#quickSession').addEventListener('click',startQuickSession);
   els.practiceMode.addEventListener('change',nextQuestion);
@@ -765,7 +885,7 @@ async function init(){
   updateUndoControl();
   window.addEventListener('learner-focus-changed',()=>{
     refreshFocusSource();els.sessionStatus.textContent='';
-    renderStats();renderDailyGoal();renderDictionary();renderReviewLists();renderProgressView();renderSessionStatus();
+    renderStats();renderDailyGoal();renderTodayDue();renderDictionary();renderReviewLists();renderProgressView();renderSessionStatus();
   });
 
   const resumed=loadActiveSession(ids);
@@ -794,6 +914,10 @@ async function init(){
   const loadStatus=document.querySelector('#appLoadStatus');
   if(loadStatus)loadStatus.hidden=true;
   window.dispatchEvent(new CustomEvent('trainer-ready',{detail:window.ConstructionTrainer}));
+  try{
+    const savedScroll=Number(sessionStorage.getItem('construction-vocab-dictionary-scroll')||'0');
+    if(savedScroll>0)requestAnimationFrame(()=>window.scrollTo(0,savedScroll));
+  }catch{}
 }
 
 init().catch(err=>{
