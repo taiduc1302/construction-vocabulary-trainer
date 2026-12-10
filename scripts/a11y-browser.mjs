@@ -93,13 +93,85 @@ await scenario('Forced colors and keyboard focus',{forcedColors:'active'},async 
   await snap(page,'home-forced-colors');
 });
 await scenario('Reduced-motion process illustration',{reducedMotion:'reduce'},async page=>{
-  await page.goto(origin+'/term.html?term=duct-bank',{waitUntil:'domcontentloaded'});
-  const demo=page.locator('.construction-sequence[data-sequence-id="duct-bank"]');
+  // Duct bank now shows the system figure; the sequence component is checked on a term that still has it.
+  await page.goto(origin+'/term.html?term=culvert',{waitUntil:'domcontentloaded'});
+  const demo=page.locator('.construction-sequence[data-sequence-id="culvert"]');
   await demo.waitFor({state:'visible'});
   assert.equal(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches),true);
   await demo.locator('[data-sequence-action="play"]').click();
   assert.equal(await demo.getAttribute('data-state'),'finished');
   await snap(page,'term-reduced-motion');
+});
+await scenario('Explorer keyboard: callout is a named button, Enter selects, focus stays, Escape clears',{},async page=>{
+  await page.goto(origin+'/explorer.html',{waitUntil:'domcontentloaded'});
+  const callout=page.locator('#canvas .callout[data-part="duct"]').first();
+  await callout.waitFor();
+  assert.equal(await callout.getAttribute('role'),'button');
+  assert.match(await callout.getAttribute('aria-label')||'',/duct/i);
+  await callout.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(()=>document.activeElement?.dataset?.part),'duct','Tab returns to the callout');
+  assert.notEqual(await callout.evaluate(el=>getComputedStyle(el).outlineStyle),'none','keyboard focus on a callout is visible');
+  await page.keyboard.press('Enter');
+  assert.ok(await page.locator('#canvas [data-part="duct"].is-sel').count()>0);
+  assert.equal(await page.locator('#panel').getAttribute('aria-live'),'polite');
+  assert.match(await page.locator('#panel h2').innerText(),/duct/i);
+  assert.equal(await page.evaluate(()=>document.activeElement?.dataset?.part),'duct','focus stays on the callout after selecting');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#canvas .is-sel').count(),0);
+  const tabs=page.locator('#tabs [role="tab"]');
+  await tabs.first().focus();
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await tabs.nth(1).getAttribute('aria-selected'),'true','arrow keys move between figures');
+  await snap(page,'explorer-keyboard');
+});
+await scenario('Lesson keyboard: options are buttons, feedback is announced, Continue is reachable',{},async page=>{
+  await page.goto(origin+'/lesson.html',{waitUntil:'domcontentloaded'});
+  await page.locator('#main h1').waitFor();
+  assert.equal(await page.locator('#main').getAttribute('aria-live'),'polite');
+  const options=page.locator('#main .opts button');
+  await options.nth(1).focus();
+  await page.keyboard.press('Enter');
+  assert.match(await page.locator('#main .fb').innerText(),/Correct/);
+  assert.equal(await page.locator('#next').isDisabled(),false);
+  await page.locator('#next').focus();
+  await page.keyboard.press('Enter');
+  assert.match(await page.locator('#main .cea-eyebrow').innerText(),/step 2 of 9/i);
+  assert.equal(await page.locator('#pegs [aria-current="step"]').count(),1);
+});
+await scenario('320px Explorer, lesson and system term page reflow',{viewport:{width:320,height:700}},async page=>{
+  for(const [route,label] of [['/explorer.html','explorer-320'],['/lesson.html','lesson-320'],['/term.html?term=base-spacer','term-system-320']]){
+    await page.goto(origin+route,{waitUntil:'domcontentloaded'});
+    await page.locator('.cea-fig svg, #fg svg').first().waitFor();
+    const dims=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
+    assert.ok(dims.scroll<=dims.width+2,route+' horizontal overflow: '+JSON.stringify(dims));
+    await snap(page,label);
+  }
+});
+await scenario('Dark colour scheme: Explorer, lesson and term page text contrast',{colorScheme:'dark'},async page=>{
+  for(const route of ['/explorer.html','/lesson.html','/term.html?term=base-spacer','/term.html?term=culvert']){
+    await page.goto(origin+route,{waitUntil:'domcontentloaded'});
+    await page.locator('svg').first().waitFor();
+    const low=await page.evaluate(()=>{
+      const rgb=value=>(value.match(/[\d.]+/g)||[]).map(Number);
+      const lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+      const background=node=>{for(let el=node;el;el=el.parentElement){const c=rgb(getComputedStyle(el).backgroundColor);if(c.length>=3&&(c[3]===undefined||c[3]>.95))return c}return [255,255,255]};
+      const bad=[];
+      document.querySelectorAll('h1,h2,h3,p,dd,dt,li,button,a,span').forEach(node=>{
+        if(node.closest('svg')||!node.offsetParent)return;
+        const own=[...node.childNodes].some(child=>child.nodeType===3&&child.textContent.trim().length>1);
+        if(!own)return;
+        const style=getComputedStyle(node);if(+style.opacity<1)return;
+        const a=lum(rgb(style.color)),b=lum(background(node));
+        const ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+        if(ratio<4.5)bad.push(node.textContent.trim().slice(0,30)+' '+ratio.toFixed(2));
+      });
+      return [...new Set(bad)].slice(0,12);
+    });
+    assert.deepEqual(low,[],route+' has text under 4.5:1 in dark mode');
+  }
+  await snap(page,'term-dark');
 });
 await scenario('Server fetch error is visible and recoverable',{},async page=>{
   await page.route('**/data/terms.json',route=>route.fulfill({status:503,contentType:'text/plain',body:'Offline QA failure'}));

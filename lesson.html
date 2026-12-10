@@ -11,7 +11,7 @@
 .l-top{position:sticky;top:0;z-index:5;background:var(--cea-paper);border-bottom:var(--cea-rule);display:flex;align-items:center;gap:16px;padding:10px 24px}
 .l-top .t{font:500 var(--cea-t-14)/1.2 var(--cea-font-mono);color:var(--cea-ink-3)} .l-top .t b{color:var(--cea-ink)}
 .l-pegs{display:flex;gap:5px;flex:1;max-width:520px}
-.l-pegs button{flex:1;height:26px;border:0;background:none;padding:10px 0;cursor:pointer}
+.l-pegs button{flex:1;height:44px;border:0;background:none;padding:19px 0;cursor:pointer}
 .l-pegs button i{display:block;height:6px;background:var(--cea-line)}
 .l-pegs button.done i{background:var(--cea-ink)} .l-pegs button.cur i{background:var(--cea-accent)}
 .l-main{max-width:1180px;margin:0 auto;padding:36px 24px 120px}
@@ -65,6 +65,9 @@
 .plan .st.miss{background:var(--cea-no-soft);color:var(--cea-no)} .plan .st.good{background:var(--cea-ok-soft);color:var(--cea-ok)} .plan .st.new{background:var(--cea-note-soft);color:var(--cea-note)}
 .is-study .callout .name{display:none}
 @media (max-width:900px){.l-step{grid-template-columns:1fr;gap:20px}.l-fig{position:static;order:-1}.l-text h1{font-size:var(--cea-t-32)}.l-main{padding:20px 14px 120px}.l-top{padding:8px 14px}.l-top .t span{display:none}.cards{grid-template-columns:1fr}.l-nav{padding:8px 14px;gap:8px}.l-nav .why{display:none}.l-nav .cea-btn{white-space:nowrap;padding:0 14px}#skip{font-size:0}#skip::after{content:"Skip";font-size:var(--cea-t-16)}#next{flex:1}.l-fig svg{max-height:52vh}}
+/* A phone at 200% zoom (about 195 CSS px): header and step navigation wrap instead of running off the screen. */
+@media (max-width:360px){.l-top{flex-wrap:wrap;gap:6px 10px}.l-pegs{order:3;flex:1 0 100%;max-width:none}}
+@media (max-width:300px){.l-top{padding:6px 10px}.l-nav{flex-wrap:wrap;padding:6px 10px;gap:6px}.l-nav .sp{display:none}.l-nav .cea-btn{flex:1 1 auto;padding:0 10px}#next{flex:1 0 100%}.l-main{padding:16px 10px 170px}.l-text h1{font-size:var(--cea-t-24);overflow-wrap:anywhere}}
 </style>
 </head>
 <body>

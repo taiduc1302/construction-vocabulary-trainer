@@ -24,7 +24,7 @@ async function renderSystemFigure(host,{system,part},term,fallbackMarkup){
       <div class="fig-tabs" role="tablist" aria-label="Figures">${figures.map(figure=>`<button type="button" role="tab" data-figure="${figure.id}"><b>${escapeHtml(figure.n)}</b>${escapeHtml(figure.title)}</button>`).join('')}</div>
       <div class="fig-stage"></div>
       <p class="fig-note" role="status" aria-live="polite"></p>
-      <div class="plate-foot"><a class="is-primary" href="${system.explorer}?fig=${figures[0].id}${part?`&sel=${part}`:''}">Open in Explorer</a><a href="${system.explorer}?mode=study">Study the parts</a><a href="${system.lesson}">Lesson ${escapeHtml(system.lessonNumber)}</a></div>`;
+      <div class="plate-foot"><a class="is-primary" href="${system.explorer}?fig=${figures[0].id}${part?`&sel=${part}`:''}">Open in Explorer</a><a href="${system.explorer}?fig=sequence">Build sequence</a><a href="${system.explorer}?mode=study">Study the parts</a><a href="${system.lesson}">Lesson ${escapeHtml(system.lessonNumber)}</a></div>`;
     const stage=host.querySelector('.fig-stage'),note=host.querySelector('.fig-note');
     const describe=()=>{
       const item=selected&&partById[selected];

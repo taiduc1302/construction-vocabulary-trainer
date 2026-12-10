@@ -44,7 +44,7 @@ function openRequestedView(){
 }
 
 // Dictionary preview: a term that belongs to a system shows the system figure with its part selected.
-const PREVIEW_CROPS={crossSection:'150 560 790 600',axonometric:'330 150 1060 800',longitudinal:'300 380 900 460',detail:'60 130 1400 700'};
+const PREVIEW_CROPS={crossSection:'150 545 790 500',axonometric:'330 150 1060 800',longitudinal:'300 380 900 460',detail:'60 130 1400 700'};
 async function upgradePreview(){
   const detail=document.querySelector('#dictionaryDetail');
   const visual=detail?.querySelector('.dictionary-detail-visual:not(.is-system)');

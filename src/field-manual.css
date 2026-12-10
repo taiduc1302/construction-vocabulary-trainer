@@ -266,7 +266,7 @@ body[data-support-language="en"] .term-card .definition,body:not([data-support-l
 .quiz-option.correct::after,.drawing-option.correct::after{content:"✓";margin-left:auto;font-weight:700;color:var(--cea-ok)}
 .quiz-option.wrong::after,.drawing-option.wrong::after{content:"✕";margin-left:auto;font-weight:700;color:var(--cea-no)}
 .typed-answer-row{display:flex;gap:8px;flex-wrap:wrap}
-.typed-answer-row input{flex:1 1 240px;font-family:var(--cea-font-mono);font-size:var(--cea-t-18)}
+.typed-answer-row input{flex:1 1 240px;min-width:0;max-width:100%;font-family:var(--cea-font-mono);font-size:var(--cea-t-18)}
 .typed-hint,.contrast-note{margin-top:8px}
 .feedback,#feedback:not(:empty),#drawingFeedback:not(:empty){margin-top:14px;padding:14px 16px;border-left:4px solid var(--cea-ink);background:var(--cea-paper-2);line-height:1.5;display:grid;gap:8px;justify-items:start}
 .feedback.correct,#feedback.correct,#drawingFeedback.correct{border-left-color:var(--cea-ok);background:var(--cea-ok-soft)}
@@ -337,7 +337,7 @@ body[data-support-language="en"] .term-card .definition,body:not([data-support-l
 .term-text h1{font-size:clamp(2.75rem,6vw,4.75rem);letter-spacing:-.012em;margin:8px 0 6px;overflow-wrap:anywhere}
 .term-say{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--cea-ink-2)}
 .term-public-pronunciation{font:500 var(--cea-t-16)/1.3 var(--cea-font-mono)}
-.app .term-say button{min-height:36px;padding:0 12px;font-size:var(--cea-t-14)}
+.app .term-say button{min-height:44px;padding:0 12px;font-size:var(--cea-t-14)}
 .term-tr{display:grid;grid-template-columns:30px 1fr;gap:4px 8px;margin:16px 0 14px;font-size:var(--cea-t-18)}
 .term-tr dt{font:500 var(--cea-t-12)/2.1 var(--cea-font-mono);color:var(--cea-ink-3)}
 .term-tr dd{margin:0}
@@ -362,7 +362,7 @@ body[data-support-language="en"] .term-card .definition,body:not([data-support-l
 .fig-note{padding:8px 16px;font:400 var(--cea-t-12)/1.45 var(--cea-font-mono);color:#626b77}
 .term-public-visual{position:relative;padding:14px}
 .term-public-visual .technical-visual svg{max-height:420px}
-.app .diagram-expand{position:absolute;right:10px;top:10px;min-height:44px;background:#fbfaf7;color:#17202b;border-color:#17202b;font-size:var(--cea-t-14)}
+.app .term-public-visual .diagram-expand{position:absolute;right:10px;top:10px;min-height:44px;background:#fbfaf7;color:#17202b;border-color:#17202b;font-size:var(--cea-t-14)}
 .term-public-visual.is-expanded{position:fixed;inset:0;z-index:300;background:#fbfaf7;display:grid;place-items:center;padding:24px}
 .term-public-visual.is-expanded .technical-visual svg{max-height:86vh}
 .term-not-found{padding:60px 0;display:grid;gap:12px;justify-items:start}
@@ -419,7 +419,7 @@ body[data-support-language="en"] .term-card .definition,body:not([data-support-l
 @media(max-width:1100px){
   .today{grid-template-columns:minmax(0,1fr)}.today-margin{border-left:0;border-top:var(--cea-rule);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
   .daily-goal-card,.stats-grid{border-top:0;padding-top:0}
-  .dictionary-layout{grid-template-columns:minmax(0,1fr);margin-right:0}.dictionary-results{padding-right:0}.dictionary-detail{display:none}
+  .dictionary-layout{grid-template-columns:minmax(0,1fr) 340px}.dictionary-detail{padding:18px 18px 24px}.dictionary-detail h2,.dictionary-detail h3{font-size:var(--cea-t-32)}
   .term-spread{display:flex;flex-direction:column}.term-text{display:contents}
   .term-spread .term-text>*{order:3;margin-inline:28px}
   .term-spread .term-text>.term-public-kicker{order:1;margin-top:22px}.term-spread .term-text>h1,.term-spread .term-text>.term-say,.term-spread .term-text>.term-tr,.term-spread .term-text>.term-def,.term-spread .term-text>.term-ru-note{order:1}
@@ -429,6 +429,10 @@ body[data-support-language="en"] .term-card .definition,body:not([data-support-l
   .fig-stage svg{max-height:62vh}
   .pack-card{grid-template-columns:44px minmax(0,1fr) auto}.pack-card>p{grid-column:2/4;grid-row:3}.pack-card .pack-learning-progress{grid-column:2/4;grid-row:4}.pack-actions{grid-column:3;grid-row:1/3}
   .progress-overview{grid-template-columns:minmax(0,1fr)}.week-chart{border-left:0;border-top:var(--cea-hair);padding-left:0}
+}
+/* Below a small laptop or a tablet held sideways the preview goes away and a row opens the term page. */
+@media(max-width:900px){
+  .dictionary-layout{grid-template-columns:minmax(0,1fr);margin-right:0}.dictionary-results{padding-right:0}.dictionary-detail{display:none}
 }
 @media(max-width:760px){
   .today-hero{grid-template-columns:minmax(0,1fr)}.today-plate{border-right:0;border-bottom:var(--cea-rule);min-height:0}
@@ -459,6 +463,20 @@ body[data-support-language="en"] .term-card .definition,body:not([data-support-l
   .learner-onboarding{padding:0;place-items:end stretch}.onboarding-panel{max-height:92vh;padding:20px 16px;border-left:0;border-right:0;border-bottom:0}
   .pack-card{grid-template-columns:36px minmax(0,1fr)}.pack-actions{grid-column:2;grid-row:5}
   .app #searchInput{font-size:var(--cea-t-24)}
+}
+/* A phone at 200% zoom is about 195 CSS px wide: the shell must still fit without sideways scrolling. */
+@media(max-width:280px){
+  .topbar{padding:0 10px;gap:8px}
+  .topbar h1{font-size:12px;letter-spacing:.02em;line-height:1.15}
+  .data-menu>summary{padding:0 8px;letter-spacing:0}
+  .data-menu-popover{width:calc(100vw - 20px)}
+  .app .tab,.shell .tab{min-width:0}
+  .tab-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .goal-copy,.goal-controls,.home-hero-actions{flex-wrap:wrap}
+  .home-hero h2{font-size:1.75rem}
+  .progress-metrics{grid-template-columns:minmax(0,1fr);padding-right:0}
+  .progress-metrics .stat strong{font-size:var(--cea-t-24)}
+  .app h1,.app h2,.app h3,.app .stat-card strong,.term-text p,.term-text dd,.term-text li{overflow-wrap:anywhere}
 }
 @media(forced-colors:active){
   .app .tab.active,.term-card.is-selected,.onboarding-choice.selected,.quiz-option.correct,.quiz-option.wrong,.pack-card.is-active{outline:3px solid Highlight;outline-offset:-3px}
