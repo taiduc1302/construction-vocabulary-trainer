@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duct bank — Engineering Explorer · Construction English</title>
+<link rel="icon" href="assets/app-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="src/fonts.css">
+<link rel="stylesheet" href="src/field-manual.css">
+<style>
+.x-top{display:flex;align-items:center;gap:16px;padding:10px 28px;border-bottom:var(--cea-hair);flex-wrap:wrap}
+.x-crumb{font:500 var(--cea-t-14)/1.2 var(--cea-font-mono);color:var(--cea-ink-3);letter-spacing:.02em}
+.x-crumb b{color:var(--cea-ink);font-weight:600}
+.x-top .sp{flex:1}
+.x-wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:calc(100vh - 122px)}
+.x-stage{padding:20px 24px 28px;min-width:0}
+.x-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.x-head h1{font-size:var(--cea-t-44)}
+.x-head p{color:var(--cea-ink-2);max-width:46ch}
+.x-tabs{display:flex;gap:0;border-bottom:var(--cea-hair);margin-bottom:12px;overflow-x:auto}
+.x-tabs button{min-height:44px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;cursor:pointer;white-space:nowrap;color:var(--cea-ink-2);font-weight:500}
+.x-tabs button .n{font:600 var(--cea-t-12)/1 var(--cea-font-mono);margin-right:8px;color:var(--cea-ink-3)}
+.x-tabs button[aria-selected="true"]{border-bottom-color:var(--cea-accent);color:var(--cea-ink)}
+.x-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.x-bar .sp{flex:1}
+.x-canvas{position:relative;overflow:hidden;touch-action:pan-y}
+.x-canvas>svg{cursor:default;max-height:max(420px,calc(100vh - 342px))}
+.x-seq .pic svg{max-height:max(380px,calc(100vh - 330px))}
+.x-canvas.zoomed svg{cursor:grab}
+.x-seq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.x-seq .pic{border-right:var(--cea-hair);padding:8px}
+.x-seq .txt{padding:24px;display:flex;flex-direction:column;gap:14px}
+.x-seq .stepn{font:600 var(--cea-t-60)/.9 var(--cea-font-head);color:var(--cea-accent-ink)}
+.x-seq h2{font-size:var(--cea-t-32)}
+.x-seq .verb{font:600 var(--cea-t-14)/1 var(--cea-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cea-teal)}
+.x-seq .gloss{color:var(--cea-ink-2);font-size:var(--cea-t-16);border-left:3px solid var(--cea-line-2);padding-left:12px}
+.x-seq .nav{display:flex;gap:8px;margin-top:auto;align-items:center}
+.x-pegs{display:flex;gap:6px;margin-left:auto}
+.x-pegs i{width:22px;height:6px;background:var(--cea-line);display:block}
+.x-pegs i.on{background:var(--cea-ink)} .x-pegs i.cur{background:var(--cea-accent)}
+.x-side{border-left:var(--cea-rule);background:var(--cea-paper-2);display:flex;flex-direction:column;min-width:0}
+.x-card{padding:20px 22px;border-bottom:var(--cea-hair);background:var(--cea-raised);min-height:292px}
+.x-card .num{font:600 var(--cea-t-14)/1 var(--cea-font-mono);display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1.5px solid var(--cea-ink);border-radius:50%;margin-right:10px;flex:none}
+.x-card h2{font-size:var(--cea-t-32);display:flex;align-items:center}
+.x-card .tr{display:grid;grid-template-columns:34px 1fr;gap:4px 8px;margin:14px 0 12px;font-size:var(--cea-t-16)}
+.x-card .tr dt{font:600 var(--cea-t-12)/1.9 var(--cea-font-mono);color:var(--cea-ink-3)}
+.x-card .tr dd{margin:0}
+.x-card .def{font-size:var(--cea-t-18);line-height:1.5}
+.x-card .def2{color:var(--cea-ink-2);margin-top:6px}
+.x-card h3{font:600 var(--cea-t-12)/1 var(--cea-font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cea-ink-3);margin:16px 0 8px}
+.x-card .est{border-left:3px solid var(--cea-accent);padding-left:12px}
+.x-list{list-style:none;margin:0;padding:8px 0;overflow:auto;flex:1}
+.x-list button{display:grid;grid-template-columns:30px 14px 1fr auto;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 22px;border:0;background:none;text-align:left;cursor:pointer}
+.x-list button:hover{background:var(--cea-paper-3)}
+.x-list button[aria-current="true"]{background:var(--cea-ink);color:var(--cea-paper)}
+.x-list .n{font:600 var(--cea-t-14)/1 var(--cea-font-mono)}
+.x-list .sw{width:14px;height:14px;border:1px solid var(--cea-ink);display:block}
+.x-list button[aria-current="true"] .sw{border-color:var(--cea-paper)}
+.x-list .sub{font-size:var(--cea-t-14);color:var(--cea-ink-3)} .x-list button[aria-current="true"] .sub{color:var(--cea-line)}
+.x-list li.off{opacity:.38}
+.x-study{padding:20px 22px;background:var(--cea-raised);border-bottom:var(--cea-hair)}
+.x-study .q{font:600 var(--cea-t-24)/1.2 var(--cea-font-head);margin:8px 0 14px}
+.x-study .q em{font-style:normal;color:var(--cea-accent-ink)}
+.x-opts{display:grid;gap:8px}
+.x-opts button{min-height:48px;text-align:left;padding:8px 14px;border:1.5px solid var(--cea-ink);border-radius:var(--cea-r-2);background:var(--cea-raised);cursor:pointer;font-weight:500}
+.x-opts button:hover{background:var(--cea-paper-2)}
+.x-opts button.ok{background:var(--cea-ok-soft);border-color:var(--cea-ok)} .x-opts button.no{background:var(--cea-no-soft);border-color:var(--cea-no)}
+.x-fb{margin-top:12px;padding:12px 14px;border-radius:var(--cea-r-2);display:none}
+.x-fb.ok{display:block;background:var(--cea-ok-soft);border-left:4px solid var(--cea-ok)} .x-fb.no{display:block;background:var(--cea-no-soft);border-left:4px solid var(--cea-no)}
+.x-fb b{display:block;margin-bottom:2px}
+.x-score{display:flex;flex-wrap:wrap;gap:10px 16px;font:500 var(--cea-t-14)/1 var(--cea-font-mono);color:var(--cea-ink-2);margin-top:14px;align-items:center}
+.x-dims{margin:26px 0 0}
+.x-dims h2{font-size:var(--cea-t-24);margin-bottom:6px}
+.x-dims p{color:var(--cea-ink-2);max-width:70ch;margin-bottom:12px}
+.x-dims table{border-collapse:collapse;width:100%;font-size:var(--cea-t-14)}
+.x-dims th,.x-dims td{text-align:left;padding:9px 12px 9px 0;border-bottom:var(--cea-hair);vertical-align:top}
+.x-dims th{font:600 var(--cea-t-12)/1 var(--cea-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cea-ink-3);border-bottom:var(--cea-rule)}
+.x-dims td:first-child{font:600 var(--cea-t-16)/1.2 var(--cea-font-mono)} .x-dims td.v{font-family:var(--cea-font-mono);white-space:nowrap}
+.x-dims .st{font:500 var(--cea-t-12)/1.3 var(--cea-font-mono);padding:3px 6px;border-radius:2px;white-space:nowrap}
+.st.read{background:var(--cea-ok-soft);color:var(--cea-ok)} .st.rep{background:var(--cea-note-soft);color:var(--cea-note)} .st.ill{background:var(--cea-no-soft);color:var(--cea-no)}
+.x-scroll{overflow-x:auto}
+@media (max-width:980px){
+  .x-wrap{grid-template-columns:1fr} .x-side{border-left:0;border-top:var(--cea-rule)} .x-head h1{font-size:var(--cea-t-32)}
+  .x-stage{padding:14px 14px 20px} .x-top{padding:10px 14px} .x-seq{grid-template-columns:1fr} .x-seq .pic{border-right:0;border-bottom:var(--cea-hair)}
+  .x-card{min-height:0} .x-list{max-height:none}
+}
+@media (max-width:700px){
+  .x-crumb,.x-head p,#tLabels,#tLang{display:none} .x-top{gap:8px;justify-content:space-between} .x-top .sp{display:none}
+  .x-top .cea-seg button{min-height:44px;padding:0 10px;font-size:var(--cea-t-14)} 
+  .x-head{margin-bottom:6px} .x-bar{justify-content:flex-end;margin-bottom:6px} .x-bar .cea-btn{min-height:44px;min-width:44px;padding:0 10px}
+  .x-canvas.is-phone .callout{display:none}
+  #hint{font-size:var(--cea-t-16)!important;color:var(--cea-ink)!important;font-family:var(--cea-font)!important;min-height:44px}
+  .x-dims{display:none}
+  .x-wrap.study .x-head,.x-wrap.study .x-tabs,.x-wrap.study #hint{display:none} .x-wrap.study .x-stage{padding-bottom:8px} .x-wrap.study .x-canvas>svg{max-height:44vh}
+  .x-study{padding:14px} .x-study .q{font-size:var(--cea-t-20);margin:6px 0 10px} .x-opts button{min-height:44px}
+}
+</style>
+</head>
+<body class="shell">
+<a class="skip-link" href="#canvas">Skip to the figure</a>
+<header class="topbar">
+  <div class="brand-block"><a class="brand-home" href="./" aria-label="Construction English, home"><h1>Construction English</h1></a></div>
+</header>
+<nav class="tabs" aria-label="Main sections">
+  <a class="tab" href="./">Today</a>
+  <a class="tab" href="./?view=practice">Practice</a>
+  <a class="tab" href="./?view=dictionary">Dictionary</a>
+  <a class="tab active" href="./?view=drawing" aria-current="page">Drawings</a>
+  <a class="tab" href="./?view=progress">Progress</a>
+</nav>
+<header class="x-top">
+  <span class="x-crumb">Systems / Underground electrical / <b>Duct bank</b></span>
+  <span class="sp"></span>
+  <div class="cea-seg" role="group" aria-label="Mode">
+    <button id="mExplore" aria-pressed="true">Explore</button><button id="mStudy" aria-pressed="false">Study</button>
+  </div>
+  <div class="cea-seg" role="group" aria-label="Support language">
+    <button data-lang="ru" aria-pressed="true">RU</button><button data-lang="vi" aria-pressed="false">VI</button><button data-lang="en" aria-pressed="false">EN only</button>
+  </div>
+</header>
+
+<div class="x-wrap">
+  <main class="x-stage">
+    <div class="x-head">
+      <div><div class="cea-eyebrow">Engineering Explorer · <a href="lesson.html">Lesson 4.2</a></div><h1>Duct bank</h1></div>
+      <p>A group of ducts laid together underground, usually encased in concrete, so power and communication cables can be pulled in, protected and replaced.</p>
+    </div>
+    <div class="x-tabs" role="tablist" aria-label="Figures" id="tabs"></div>
+    <div class="x-bar" id="bar">
+      <button class="cea-btn cea-btn--quiet" id="tLabels" aria-pressed="true">Names on</button>
+      <button class="cea-btn cea-btn--quiet" id="tLang" aria-pressed="false">Label language: EN</button>
+      <span class="sp"></span>
+      <button class="cea-btn cea-btn--quiet" id="zOut" aria-label="Zoom out">−</button>
+      <button class="cea-btn cea-btn--quiet" id="zFit">Fit</button>
+      <button class="cea-btn cea-btn--quiet" id="zIn" aria-label="Zoom in">+</button>
+    </div>
+    <div class="cea-plate"><div class="x-canvas cea-fig" id="canvas"></div></div>
+    <p class="cea-mono" style="font-size:var(--cea-t-12);color:var(--cea-ink-3);margin-top:8px" id="hint">Tap a part, a number or a row. Tab moves through the callouts, Enter selects, Esc clears.</p>
+    <p class="cea-mono" id="exampleNote" style="font-size:var(--cea-t-12);color:var(--cea-ink-3);margin-top:6px">Learning example, not a design. The project drawings and the owner's standard govern. No engineer has reviewed this content.</p>
+
+    <section class="x-dims" id="dims">
+      <h2>Symbols on Fig. 1, and where the example numbers come from</h2>
+      <p>The drawing follows one published utility drawing so the picture is real. Another owner will use other numbers. Each row says how the value was checked.</p>
+      <div class="x-scroll"><table>
+        <thead><tr><th>Symbol</th><th>Meaning</th><th>Example</th><th>Source</th><th>Check</th></tr></thead>
+        <tbody>
+          <tr><td>S</td><td>centre-to-centre spacing of ducts</td><td class="v">160 mm</td><td>BC Hydro ES54 H2-02 R5 (Oct 2018), 4 inch duct</td><td><span class="st read">opened</span></td></tr>
+          <tr><td>W</td><td>width of the concrete envelope, 3 ducts wide</td><td class="v">590 mm</td><td>BC Hydro ES54 H2-02 R5</td><td><span class="st read">opened</span></td></tr>
+          <tr><td>H</td><td>height of the envelope, 2 ducts high</td><td class="v">430 mm</td><td>Computed: 2 × 135 + 160, same edge distance as the width</td><td><span class="st rep">computed</span></td></tr>
+          <tr><td>C</td><td>concrete cover on the outer ducts</td><td class="v">81.5 mm</td><td>Computed: 135 − 107 ÷ 2. ES54 H3-01 gives a 70 mm minimum (reported)</td><td><span class="st rep">computed</span></td></tr>
+          <tr><td>—</td><td>clear gap between ducts</td><td class="v">53 mm</td><td>Computed: 160 − 107. ES54 H2-02 note 2 sets 50 mm minimum</td><td><span class="st read">opened</span></td></tr>
+          <tr><td>—</td><td>duct outside diameter, 4 inch DB2</td><td class="v">107 mm</td><td>BC Hydro ES54 S0-05 R2 Table 1 (106.85 to 107.30)</td><td><span class="st rep">reported</span></td></tr>
+          <tr><td>COVER</td><td>burial depth, grade to top of ducts</td><td class="v">1000 mm</td><td>BC Hydro ES54 H0-02 R9 Table 1, roadway. Other owners measure to the top of the envelope</td><td><span class="st rep">reported</span></td></tr>
+          <tr><td>T</td><td>warning tape above the bank</td><td class="v">300 mm</td><td>BC Hydro ES54 H0-02 R9 note 4 (at least)</td><td><span class="st rep">reported</span></td></tr>
+          <tr><td>B</td><td>base under the bank</td><td class="v">150 mm</td><td>BC Hydro ES54 H1-01 R8 Figs 4 and 5</td><td><span class="st rep">reported</span></td></tr>
+          <tr><td>TRENCH WIDTH</td><td>bank plus working space each side</td><td class="v">890 mm</td><td>Illustrative. The bank may also be cast against the trench walls</td><td><span class="st ill">illustrative</span></td></tr>
+          <tr><td>SPACER INTERVAL</td><td>distance between spacer sets (Fig. 3)</td><td class="v">1500 mm drawn</td><td>Illustrative. Published maxima differ: 3.0 m (BC Hydro H2-03.02, opened), 1.5 m (Hydro Ottawa GCS0005, reported)</td><td><span class="st ill">illustrative</span></td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:12px;font-size:var(--cea-t-14)"><b>opened</b>: the page was read during this work. <b>reported</b>: found by the research pass, not re-opened. <b>computed</b>: arithmetic from opened or reported values. <b>illustrative</b>: chosen for the picture. None of it is approved engineering.</p>
+    </section>
+  </main>
+
+  <aside class="x-side" aria-label="Components">
+    <div id="panel" aria-live="polite"></div>
+    <ul class="x-list" id="list"></ul>
+  </aside>
+</div>
+
+<script src="figures/duct-bank/figures.js"></script>
+<script>
+(() => {
+const F = window.CEA_FIGURES, PARTS = window.CEA_PARTS.parts, byId = Object.fromEntries(PARTS.map(p => [p.id, p]));
+const SW = { surface:'--m-pave', 'granular-base':'--m-base', backfill:'--m-backfill', 'warning-tape':'--m-tape', concrete:'--m-concrete', duct:'--m-duct', 'intermediate-spacer':'--m-spacer2', 'base-spacer':'--m-spacer', bedding:'--m-bedding', native:'--m-native', 'pull-string':'--m-string', coupling:'--m-coupling', 'tie-down':'--m-tie', trench:'--ink', manhole:'--m-wall' };
+const FIGS = [
+  { id:'crossSection', n:'Fig. 1', t:'Section' }, { id:'axonometric', n:'Fig. 2', t:'Cutaway' },
+  { id:'longitudinal', n:'Fig. 3', t:'Along the run' }, { id:'detail', n:'Fig. 4', t:'Spacers and couplings' }, { id:'sequence', n:'Fig. 5', t:'Build sequence' },
+];
+const SEQ = [
+  { verb:'excavate', t:'Excavate the trench', d:'Dig to the line and depth on the drawings. Walls are sloped or shored as the depth and soil require.', ru:'Отрыть траншею по оси и на проектную глубину.', vi:'Đào mương đúng tuyến và đúng độ sâu thiết kế.' },
+  { verb:'grade · bed', t:'Prepare the trench bottom', d:'Level and compact the base so the ducts will sit on an even grade.', ru:'Выровнять и уплотнить основание.', vi:'San phẳng và đầm chặt đáy mương.' },
+  { verb:'set · lay', t:'Set base spacers, lay the first tier', d:'Base spacers lift the bottom row off the floor. Ducts are joined as they are laid.', ru:'Установить нижние спейсеры и уложить первый ряд труб.', vi:'Đặt đệm đế và rải hàng ống thứ nhất.' },
+  { verb:'stack · tie down', t:'Add spacers and the next tier, then tie down', d:'Joints are staggered between rows. The assembly is secured so empty ducts cannot float in wet concrete.', ru:'Добавить промежуточные спейсеры и следующий ряд; закрепить от всплытия.', vi:'Thêm đệm trung gian và hàng ống kế tiếp; neo chống nổi.' },
+  { verb:'inspect · pour', t:'Inspect, then place concrete', d:'Many owners inspect spacing and supports before the pour. Concrete is placed so it flows under and between the ducts.', ru:'Предъявить к осмотру, затем уложить бетон.', vi:'Nghiệm thu, sau đó đổ bê tông.' },
+  { verb:'cure', t:'Finish and cure the encasement', d:'The concrete gains strength before any load or compaction goes on top.', ru:'Выдержать бетон до набора прочности.', vi:'Bảo dưỡng bê tông cho đủ cường độ.' },
+  { verb:'tape · backfill · compact', t:'Lay warning tape and backfill in lifts', d:'Backfill goes in layers, each one compacted. The tape sits above the bank where a future excavator meets it first.', ru:'Уложить сигнальную ленту, засыпать и уплотнить слоями.', vi:'Rải băng cảnh báo, lấp và đầm theo từng lớp.' },
+  { verb:'restore · proof', t:'Restore the surface, prove the ducts', d:'A mandrel is pulled through every duct to prove it is clear. A pull string is left inside and the ends are capped.', ru:'Восстановить покрытие; проверить трубы калибром, оставить шнур.', vi:'Hoàn trả mặt đường; thông ống bằng mandrel, để lại dây mồi.' },
+];
+const CORE = { crossSection:'70 100 940 1000', axonometric:'330 80 1090 1060', longitudinal:'320 170 1070 560', detail:'40 110 1420 720' };  // phone: drawing only, names come from the list
+const THIN = ['warning-tape', 'pull-string', 'tie-down', 'trench'], phone = () => matchMedia('(max-width:700px)').matches;
+const S = { fig:'crossSection', sel:null, lang:'ru', labels:true, labelLang:'en', mode:'explore', step:0, vb:null, base:null, study:null };
+const $ = s => document.querySelector(s), canvas = $('#canvas'), panel = $('#panel'), list = $('#list');
+const dark = () => false;  // figures keep the light drawing style in both colour schemes
+const PART_TERM = { surface:'pavement-restoration', 'granular-base':'crushed-granular-base', backfill:'backfill', concrete:'concrete-encasement', duct:'conduit', 'intermediate-spacer':'intermediate-interlock-spacer', 'base-spacer':'base-spacer', bedding:'bedding', 'pull-string':'pull-string', coupling:'duct-coupling', trench:'trench', manhole:'manhole' };
+const nm = (p, l) => l === 'en' ? p.en : p[l];
+
+function tabs() {
+  $('#tabs').innerHTML = FIGS.map(f => `<button role="tab" aria-selected="${f.id === S.fig}" data-fig="${f.id}"><span class="n">${f.n}</span>${f.t}</button>`).join('');
+}
+function present() { return new Set([...canvas.querySelectorAll('[data-part]')].map(e => e.dataset.part)); }
+function draw() {
+  tabs();
+  const seq = S.fig === 'sequence';
+  $('#bar').style.display = seq ? 'none' : '';
+  $('#dims').style.display = S.fig === 'crossSection' && S.mode === 'explore' ? '' : 'none';
+  if (seq) {
+    const s = SEQ[S.step], svg = F.sequence[S.step];
+    canvas.className = 'x-canvas cea-fig';
+    canvas.innerHTML = `<div class="x-seq"><div class="pic">${svg}</div><div class="txt"><div class="stepn">${String(S.step + 1).padStart(2, '0')}</div><div class="verb">${s.verb}</div><h2>${s.t}</h2><p class="cea-read" style="font-size:var(--cea-t-18)">${s.d}</p>${S.lang !== 'en' ? `<p class="gloss" lang="${S.lang}">${s[S.lang]}</p>` : ''}<div class="nav"><button class="cea-btn" id="sPrev" ${S.step ? '' : 'disabled'}>Back</button><button class="cea-btn cea-btn--primary" id="sNext" ${S.step < 7 ? '' : 'disabled'}>Next step</button><div class="x-pegs" aria-hidden="true">${SEQ.map((_, i) => `<i class="${i < S.step ? 'on' : i === S.step ? 'cur' : ''}"></i>`).join('')}</div></div></div></div>`;
+    $('#sPrev').onclick = () => { S.step--; draw(); }; $('#sNext').onclick = () => { S.step++; draw(); };
+  } else {
+    canvas.innerHTML = F[S.fig];
+    const svg = canvas.querySelector('svg');
+    S.base = svg.getAttribute('viewBox').split(' ').map(Number);
+    const narrow = matchMedia('(max-width:700px)').matches, study = S.mode === 'study';
+    if (narrow && CORE[S.fig]) S.base = CORE[S.fig].split(' ').map(Number);
+    S.vb = [...S.base]; svg.setAttribute('viewBox', S.vb.join(' '));
+    canvas.className = 'x-canvas cea-fig' + (narrow ? ' cea-fig--compact is-phone' : '') + (study ? ' is-study' : '');
+    svg.querySelectorAll('.callout .name').forEach(n => n.style.display = (S.labels && !study && !narrow) ? '' : 'none');
+    if (study) svg.querySelectorAll('.bal text').forEach(t => t.textContent = '?');
+    svg.querySelectorAll('[data-i18n]').forEach(t => { const p = byId[t.dataset.i18n]; if (p) t.textContent = nm(p, S.labelLang); });
+    svg.querySelectorAll('[data-part]').forEach(el => {
+      el.addEventListener('click', e => { e.stopPropagation(); pick(el.dataset.part, true); });
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(el.dataset.part, true); } });
+    });
+    svg.addEventListener('click', () => { if (S.mode === 'explore') select(null); });
+    pan(svg);
+  }
+  mark(); side();
+}
+function mark() {
+  const svg = canvas.querySelector('svg.cea-fig'); if (!svg || S.fig === 'sequence') return;
+  const sel = S.mode === 'study' ? (S.study && S.study.show) : S.sel;
+  svg.parentElement.classList.toggle('has-sel', !!sel);
+  svg.querySelectorAll('[data-part]').forEach(el => el.classList.toggle('is-sel', el.dataset.part === sel));
+}
+function select(id) { S.sel = id; mark(); side(); if (phone() && S.mode === 'explore') { const p = id && byId[id]; $('#hint').innerHTML = p ? `<b>${p.n} · ${p.en}</b>${S.lang !== 'en' ? ` — <span lang="${S.lang}">${p[S.lang]}</span>` : ''}. ${p.def_en}` : 'Tap a part of the drawing, or a row in the list below.'; } }
+function pick(id, fromFigure) { if (S.mode === 'study') return answer(id, fromFigure); select(S.sel === id && fromFigure ? null : id); }
+
+function side() {
+  if (S.mode === 'study') return studyPanel();
+  const here = S.fig === 'sequence' ? new Set(PARTS.map(p => p.id)) : present();
+  const p = S.sel && byId[S.sel];
+  panel.innerHTML = p ? `<div class="x-card"><h2><span class="num">${p.n}</span>${p.en}</h2>
+    <dl class="tr">${S.lang !== 'en' ? `<dt>${S.lang.toUpperCase()}</dt><dd lang="${S.lang}">${p[S.lang]}</dd>` : ''}<dt>DWG</dt><dd class="cea-mono">${p.abbr.join(' · ')} <span style="color:var(--cea-ink-3);font-size:var(--cea-t-12)">check the legend</span></dd></dl>
+    <p class="def">${p.def_en}</p>${S.lang !== 'en' ? `<p class="def2" lang="${S.lang}">${p['def_' + S.lang]}</p>` : ''}
+    <h3>For the estimate</h3><p class="est">${p.est}</p>${PART_TERM[p.id] ? `<p style="margin-top:14px"><a class="cea-btn" href="term.html?term=${PART_TERM[p.id]}">Open the term</a></p>` : ''}</div>`
+    : `<div class="x-card"><div class="cea-eyebrow">Select a part</div><h2 style="margin-top:10px">Fifteen words, one trench</h2><p class="def" style="margin-top:12px">Every number means the same part in every figure. Pick one here or on the drawing, then switch figures to see it from another side.</p></div>`;
+  list.innerHTML = PARTS.map(q => `<li class="${here.has(q.id) ? '' : 'off'}"><button data-id="${q.id}" aria-current="${q.id === S.sel}"><span class="n">${String(q.n).padStart(2, '0')}</span><span class="sw" style="background:var(${SW[q.id]})"></span><span>${q.en}${S.lang !== 'en' ? `<br><span class="sub" lang="${S.lang}">${q[S.lang]}</span>` : ''}</span><span class="sub">${here.has(q.id) ? '' : 'other fig.'}</span></button></li>`).join('');
+  list.querySelectorAll('button').forEach(b => b.onclick = () => select(S.sel === b.dataset.id ? null : b.dataset.id));
+  const f = canvas.querySelector('svg.cea-fig'); if (f) list.querySelectorAll('.sw').forEach(sw => { sw.style.background = getComputedStyle(f).getPropertyValue(sw.style.background.slice(4, -1)) || sw.style.background; });
+}
+
+// ---------- Study mode: names hidden; two question types, misses come back ----------
+function startStudy() {
+  const ids = [...present()].filter(id => byId[id]);
+  S.study = { queue: ids.sort(() => Math.random() - .5).map((id, i) => ({ id, type: (i % 2 || (phone() && THIN.includes(id))) ? 'name' : 'find' })), done: 0, miss: 0, total: ids.length, cur: null, show: null, locked: false };
+  nextQ();
+}
+function nextQ() {
+  const st = S.study; st.locked = false; st.cur = st.queue.shift() || null; st.show = st.cur && st.cur.type === 'name' ? st.cur.id : null;
+  if (st.cur && st.cur.type === 'name') { const others = [...present()].filter(i => i !== st.cur.id).sort(() => Math.random() - .5).slice(0, 3); st.cur.opts = [st.cur.id, ...others].sort(() => Math.random() - .5); }
+  mark(); studyPanel();
+}
+function studyPanel() {
+  const st = S.study;
+  list.innerHTML = '';
+  if (S.fig === 'sequence') { panel.innerHTML = `<div class="x-study"><div class="cea-eyebrow">Study</div><p class="q">Pick Fig. 1 to 4 to study the parts.</p></div>`; return; }
+  if (!st) return startStudy();
+  if (!st.cur) { panel.innerHTML = `<div class="x-study"><div class="cea-eyebrow">Study · done</div><p class="q">${st.total} parts named${st.miss ? `, ${st.miss} needed a second try` : ' with no misses'}.</p><p>Missed parts were asked again before the end. In the product they also enter tomorrow's review.</p><div class="x-score"><button class="cea-btn cea-btn--primary" id="again">Study again</button><button class="cea-btn" id="back">Back to Explore</button></div></div>`; $('#again').onclick = () => { S.study = null; draw(); }; $('#back').onclick = () => setMode('explore'); return; }
+  const p = byId[st.cur.id], sup = S.lang !== 'en' ? ` <span class="sub" lang="${S.lang}" style="font-weight:400;color:var(--cea-ink-3);font-size:var(--cea-t-16)">(${p[S.lang]})</span>` : '';
+  panel.innerHTML = `<div class="x-study"><div class="cea-eyebrow">Study · ${st.done + 1} of ${st.total}</div>` + (st.cur.type === 'find'
+    ? `<p class="q">Find it on the drawing: <em>${p.en}</em>${sup}</p><p style="color:var(--cea-ink-2)">${phone() ? 'Tap the part. Use + to zoom.' : 'Tap the part or its “?” balloon.'}</p>`
+    : `<p class="q">What is the highlighted part called?</p><div class="x-opts">${st.cur.opts.map(id => `<button data-id="${id}">${byId[id].en}</button>`).join('')}</div>`)
+    + `<div class="x-fb" id="fb" role="status"></div><div class="x-score"><span>${st.done} done</span><span>${st.miss} missed</span><span style="flex:1"></span><button class="cea-btn cea-btn--quiet" id="skip">Skip</button></div></div>`;
+  panel.querySelectorAll('.x-opts button').forEach(b => b.onclick = () => answer(b.dataset.id, false, b));
+  $('#skip').onclick = () => { st.queue.push(st.cur); nextQ(); };
+}
+function answer(id, fromFigure, btn) {
+  const st = S.study; if (!st || !st.cur || st.locked) return;
+  if (st.cur.type === 'name' && fromFigure) return;
+  if (st.cur.type === 'find' && !fromFigure) return;
+  const good = id === st.cur.id, p = byId[st.cur.id], fb = $('#fb'); st.locked = true;
+  st.show = st.cur.id; mark();
+  if (btn) { btn.classList.add(good ? 'ok' : 'no'); if (!good) panel.querySelector(`.x-opts [data-id="${p.id}"]`)?.classList.add('ok'); }
+  fb.className = 'x-fb ' + (good ? 'ok' : 'no');
+  fb.innerHTML = good ? `<b>Correct — ${p.n}. ${p.en}</b>${p.def_en}` : `<b>Not quite. That is the ${byId[id] ? byId[id].en : 'background'}.</b>The ${p.en} is highlighted now. ${p.def_en} You will see it again before the end.`;
+  if (good) st.done++; else { st.miss++; st.queue.splice(Math.min(2, st.queue.length), 0, { ...st.cur, type: phone() && THIN.includes(st.cur.id) ? 'name' : 'find' }); }
+  const b = document.createElement('button'); b.className = 'cea-btn cea-btn--primary'; b.textContent = 'Next'; b.style.marginTop = '12px'; b.onclick = nextQ; fb.appendChild(document.createElement('br')); fb.appendChild(b); b.focus();
+}
+function setMode(m) {
+  S.mode = m; S.study = null; S.sel = null; document.querySelector('.x-wrap').classList.toggle('study', m === 'study');
+  $('#mExplore').setAttribute('aria-pressed', m === 'explore'); $('#mStudy').setAttribute('aria-pressed', m === 'study');
+  $('#hint').textContent = m === 'study' ? 'Names are hidden. Answer on the drawing or in the panel. A missed part comes back two questions later.' : 'Tap a part, a number or a row. Tab moves through the callouts, Enter selects, Esc clears.';
+  if (m === 'study' && S.fig === 'sequence') S.fig = 'crossSection';
+  draw();
+}
+
+// ---------- zoom / pan on the viewBox ----------
+function setVB(svg) { svg.setAttribute('viewBox', S.vb.map(n => n.toFixed(1)).join(' ')); canvas.classList.toggle('zoomed', S.vb[2] < S.base[2] - 1); }
+function zoom(k) { const svg = canvas.querySelector('svg.cea-fig'); if (!svg) return; const [x, y, w, h] = S.vb, nw = Math.min(S.base[2], Math.max(S.base[2] / 4, w * k)), nh = nw * S.base[3] / S.base[2]; S.vb = [x + (w - nw) / 2, y + (h - nh) / 2, nw, nh]; clamp(); setVB(svg); }
+function clamp() { const b = S.base, v = S.vb; v[0] = Math.max(b[0], Math.min(b[0] + b[2] - v[2], v[0])); v[1] = Math.max(b[1], Math.min(b[1] + b[3] - v[3], v[1])); }
+function pan(svg) {
+  let d = null;
+  svg.addEventListener('pointerdown', e => { if (S.vb[2] >= S.base[2] - 1) return; d = { x: e.clientX, y: e.clientY, vx: S.vb[0], vy: S.vb[1] }; });
+  window.addEventListener('pointermove', e => { if (!d) return; const r = svg.getBoundingClientRect(), s = S.vb[2] / r.width; S.vb[0] = d.vx - (e.clientX - d.x) * s; S.vb[1] = d.vy - (e.clientY - d.y) * s; clamp(); setVB(svg); });
+  window.addEventListener('pointerup', () => d = null);
+}
+
+// ---------- wiring ----------
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.fig = b.dataset.fig; if (S.mode === 'study') S.study = null; draw(); });
+$('#tabs').addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const i = FIGS.findIndex(f => f.id === S.fig), n = (i + (e.key === 'ArrowRight' ? 1 : FIGS.length - 1)) % FIGS.length; S.fig = FIGS[n].id; if (S.mode === 'study') S.study = null; draw(); $('#tabs').children[n].focus(); });
+$('#mExplore').onclick = () => setMode('explore'); $('#mStudy').onclick = () => setMode('study');
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { S.lang = b.dataset.lang; document.querySelectorAll('[data-lang]').forEach(x => x.setAttribute('aria-pressed', x === b)); if (S.labelLang !== 'en') { S.labelLang = S.lang; } $('#tLang').textContent = 'Label language: ' + S.labelLang.toUpperCase(); draw(); });
+$('#tLabels').onclick = e => { S.labels = !S.labels; e.target.setAttribute('aria-pressed', S.labels); e.target.textContent = S.labels ? 'Names on' : 'Names off'; draw(); };
+$('#tLang').onclick = e => { S.labelLang = S.labelLang === 'en' && S.lang !== 'en' ? S.lang : 'en'; e.target.setAttribute('aria-pressed', S.labelLang !== 'en'); e.target.textContent = 'Label language: ' + S.labelLang.toUpperCase(); draw(); };
+$('#zIn').onclick = () => zoom(.7); $('#zOut').onclick = () => zoom(1 / .7); $('#zFit').onclick = () => { S.vb = [...S.base]; setVB(canvas.querySelector('svg')); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.mode === 'explore') select(null); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(draw, 150); });
+const q = new URLSearchParams(location.search);
+if (q.get('fig')) S.fig = q.get('fig'); if (q.get('sel')) S.sel = q.get('sel'); if (q.get('step')) S.step = +q.get('step'); if (q.get('lang')) { S.lang = q.get('lang'); document.querySelectorAll('[data-lang]').forEach(x => x.setAttribute('aria-pressed', x.dataset.lang === S.lang)); }
+if (q.get('mode') === 'study') setMode('study'); else draw();
+})();
+</script>
+</body>
+</html>

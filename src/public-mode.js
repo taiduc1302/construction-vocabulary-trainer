@@ -67,6 +67,7 @@ function usePack(pack,{start=false}={}){
   const focus=applyPackToFocus(loadPersonalFocus(),pack.term_ids);
   savePersonalFocus(focus);
   applySupportLanguage();
+  document.body.classList.remove('new-user');
   dispatchFocusChanged();
   renderPathCard();
   renderPacks();
@@ -105,7 +106,7 @@ function renderPathCard(){
   host.innerHTML=`
     <div class="path-copy">
       <p class="system-kicker">Your learning path</p>
-      <h2>${escapeHtml(pack.icon)} ${escapeHtml(pack.title)}</h2>
+      <h2>${escapeHtml(pack.title)}</h2>
       <p>${escapeHtml(ROLE_LABELS[profile.role]||'Learner')} · ${escapeHtml(LANGUAGE_LABELS[profile.supportLanguage]||'English')}</p>
       <span>${escapeHtml(pack.description)}</span>
       ${progressMarkup(progress)}
@@ -125,7 +126,7 @@ function renderPacks(){
     const active=profile?.activePackId===pack.id;
     const progress=progressForPack(pack);
     return `<article class="pack-card ${active?'is-active':''}">
-      <div class="pack-card-head"><span class="pack-icon" aria-hidden="true">${escapeHtml(pack.icon)}</span><span class="pack-level">${escapeHtml(pack.level)}</span></div>
+      <div class="pack-card-head"><span class="pack-icon" aria-hidden="true"></span><span class="pack-level">${escapeHtml(pack.level)}</span></div>
       <h3>${escapeHtml(pack.title)}</h3>
       <p>${escapeHtml(pack.description)}</p>
       <div class="pack-meta">${pack.term_ids.length} terms${active?' · your active pack':''}</div>
@@ -224,7 +225,7 @@ function openOnboarding(edit=false){
   const refreshRecommendation=()=>{
     const pack=recommendedPack(selection.role,selection.focus);
     document.querySelector('#onboardingRecommendation').innerHTML=pack
-      ?`Recommended: <strong>${escapeHtml(pack.icon)} ${escapeHtml(pack.title)}</strong> · ${pack.term_ids.length} terms`
+      ?`Recommended: <strong>${escapeHtml(pack.title)}</strong> · ${pack.term_ids.length} terms`
       :'';
   };
   overlay.querySelectorAll('[data-choice-type]').forEach(button=>button.addEventListener('click',()=>{
@@ -243,7 +244,7 @@ function openOnboarding(edit=false){
     const pack=recommendedPack(selection.role,selection.focus);
     profile=saveProfile({...profile,...selection,activePackId:pack?.id||'',createdAt:profile?.createdAt});
     if(pack)savePersonalFocus(applyPackToFocus(loadPersonalFocus(),pack.term_ids));
-    applySupportLanguage();dispatchFocusChanged();renderPathCard();renderPacks();
+    applySupportLanguage();document.body.classList.remove('new-user');dispatchFocusChanged();renderPathCard();renderPacks();
     closeDialog();
   });
   refreshRecommendation();
@@ -377,6 +378,12 @@ function bindMaintainerToggle(){
   });
 }
 
+function bindPacksView(){
+  document.querySelector('[data-packs-close]')?.addEventListener('click',()=>{
+    window.ConstructionTrainer?.switchView('home');
+  });
+}
+
 function handleDeepLinks(){
   const params=new URLSearchParams(location.search);
   const requestedPack=params.get('pack');
@@ -397,6 +404,7 @@ function handleDeepLinks(){
 function onTrainerReady(api){
   if(trainer===api)return;
   trainer=api;
+  document.body.classList.toggle('new-user',!profile);
   renderPathCard();renderPacks();bindPublicCapture();handleDeepLinks();
   if(!profile)openOnboarding(false);
 }
@@ -409,7 +417,7 @@ async function initPublicMode(){
   }catch(error){
     console.warn('Learning packs unavailable.',error);packs=[];
   }
-  applyMaintainerMode();applySupportLanguage();bindMaintainerToggle();bindPublicSmart10();
+  applyMaintainerMode();applySupportLanguage();bindMaintainerToggle();bindPublicSmart10();bindPacksView();
   window.addEventListener('trainer-ready',event=>onTrainerReady(event.detail));
   window.addEventListener('trainer-progress-changed',()=>{
     renderPathCard();

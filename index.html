@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#111923" />
+  <meta name="theme-color" content="#fbfaf7" />
   <meta name="description" content="Civil construction English for real work: role-based learning packs, visual terms, drawing practice, estimator scenarios, and spaced review." />
   <!-- Social share previews use a reviewed, illustration-only PNG. No learner data. -->
   <meta property="og:type" content="website" />
@@ -27,23 +27,22 @@
   <link rel="icon" href="assets/app-icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="src/styles.css" />
-  <link rel="stylesheet" href="src/visual-sequences.css" />
-  <link rel="stylesheet" href="src/quiz.css" />
-  <link rel="stylesheet" href="src/progress.css" />
-  <link rel="stylesheet" href="src/ux.css" />
-  <link rel="stylesheet" href="src/dark.css" />
-  <link rel="stylesheet" href="src/onboarding.css" />
-  <link rel="stylesheet" href="src/public-mode.css" />
-  <link rel="stylesheet" href="src/term-tree.css" />
+  <link rel="stylesheet" href="src/fonts.css" />
+  <link rel="stylesheet" href="src/field-manual.css" />
+  <link rel="stylesheet" href="src/term-visuals.css" />
 </head>
-<body>
+<body class="app">
   <a class="skip-link" href="#mainContent">Skip to main content</a>
   <header class="topbar">
     <div class="brand-block">
-      <p class="eyebrow">Civil construction English for real work</p>
-      <h1>Construction English</h1>
-      <p class="header-note">English · Русский · Tiếng Việt · drawings · estimating · field work</p>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M5 26V12l11-6 11 6v14M10 26V16h12v10M14 16v10M18 16v10" /></svg>
+      </span>
+      <div>
+        <p class="eyebrow">Field vocabulary workspace</p>
+        <h1>Construction English</h1>
+        <p class="header-note">English · Русский · Tiếng Việt</p>
+      </div>
     </div>
     <details class="data-menu">
       <summary aria-label="Learning settings and progress data menu">Settings</summary>
@@ -60,11 +59,11 @@
 
   <main id="mainContent" tabindex="-1">
     <nav class="tabs" aria-label="Main sections">
-      <button class="tab active" data-view="home"><span class="tab-icon" aria-hidden="true">⌂</span><span class="tab-label">Today</span></button>
-      <button class="tab" data-view="practice"><span class="tab-icon" aria-hidden="true">▶</span><span class="tab-label">Practice</span></button>
-      <button class="tab" data-view="dictionary"><span class="tab-icon" aria-hidden="true">Aa</span><span class="tab-label">Dictionary</span></button>
-      <button class="tab" data-view="drawing"><span class="tab-icon" aria-hidden="true">⌗</span><span class="tab-label">Drawing</span></button>
-      <button class="tab" data-view="progress"><span class="tab-icon" aria-hidden="true">↗</span><span class="tab-label">Progress</span></button>
+      <button class="tab active" data-view="home"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20H5.5v-8.5M9 20v-6h6v6" /></svg></span><span class="tab-label">Today</span></button>
+      <button class="tab" data-view="practice"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7V5zm-4 0v14" /></svg></span><span class="tab-label">Practice</span></button>
+      <button class="tab" data-view="dictionary"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21V5.5zm16 0A2.5 2.5 0 0 0 17.5 3H13v16h4.5A2.5 2.5 0 0 1 20 21V5.5z" /></svg></span><span class="tab-label">Dictionary</span></button>
+      <button class="tab" data-view="drawing"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20 20 3M3 20h17V3M7 16h4v-4H7v4zm6-6h4V6h-4v4z" /></svg></span><span class="tab-label">Drawings</span></button>
+      <button class="tab" data-view="progress"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m6 16v-7m5 7V7" /></svg></span><span class="tab-label">Progress</span></button>
     </nav>
     <div id="appLoadStatus" class="app-load-status" role="status" aria-live="polite">Loading vocabulary…</div>
     <div class="view-router-only" aria-hidden="true">
@@ -73,30 +72,40 @@
     </div>
 
     <section id="homeView" class="view active">
-      <section class="home-hero" aria-labelledby="todayTitle">
-        <p class="home-kicker">Today</p>
-        <h2 id="todayTitle">Construction English for real work.</h2>
-        <p>Learn the terms you see on civil drawings, estimates, site instructions, and subcontractor conversations — then practice them until they stick.</p>
-        <div class="home-hero-actions">
-          <button class="home-primary" data-quick-action="smart10">Start Smart 10</button>
-          <button class="home-secondary" data-quick-action="focus">Practice My Words</button>
+      <div class="today">
+        <div class="today-main">
+          <section class="home-hero" aria-labelledby="todayTitle">
+            <p class="home-kicker" id="todayKicker">Today · next action</p>
+            <h2 id="todayTitle">Continue your learning</h2>
+            <p id="todayHeroCopy">A short review keeps recent construction terms available for real work.</p>
+            <div class="today-hero">
+              <div id="todayPlate" class="today-plate" aria-label="Featured system figure"></div>
+              <div class="today-steps">
+                <section id="learnerPathCard" class="learner-path-card" aria-label="Personal learning path"></section>
+                <div class="home-hero-actions">
+                  <button class="home-primary" data-quick-action="smart10">Continue learning · Start Smart 10</button>
+                  <button class="home-secondary" data-quick-action="focus">Practice My Words</button>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
-      </section>
-
-      <section id="learnerPathCard" class="learner-path-card" aria-label="Personal learning path"></section>
-
+        <aside class="today-margin" aria-label="Review and daily goal">
+          <section id="todayDueCard" class="today-due-card" aria-label="Words due for review"></section>
+          <section id="dailyGoalCard" class="daily-goal-card" aria-label="Daily learning goal"></section>
+          <section id="stats" class="stats-grid" aria-label="Learning statistics"></section>
       <section id="installCard" class="install-card" hidden aria-labelledby="installTitle">
-        <div class="install-icon" aria-hidden="true">↗</div>
-        <div class="install-copy">
-          <h2 id="installTitle">Put the trainer on your iPhone Home Screen</h2>
-          <p class="install-steps">Open this site in <strong>Safari</strong> → tap <strong>Share</strong> → <strong>Add to Home Screen</strong>. After that, use it like a normal app.</p>
-          <div class="install-actions"><button id="dismissInstall" type="button" class="secondary">Not now</button></div>
-        </div>
-      </section>
+            <div class="install-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14" /></svg></div>
+            <div class="install-copy">
+              <h2 id="installTitle">Put the trainer on your iPhone Home Screen</h2>
+              <p class="install-steps">Open this site in <strong>Safari</strong> → tap <strong>Share</strong> → <strong>Add to Home Screen</strong>. After that, use it like a normal app.</p>
+              <div class="install-actions"><button id="dismissInstall" type="button" class="secondary">Not now</button></div>
+            </div>
+          </section>
+        </aside>
+      </div>
 
-      <section id="dailyGoalCard" class="daily-goal-card" aria-label="Daily learning goal"></section>
-      <section id="stats" class="stats-grid" aria-label="Learning statistics"></section>
-
+      <div class="today-below">
       <section class="public-capture" aria-labelledby="publicCaptureTitle">
         <div class="public-capture-head">
           <p class="system-kicker">From work → learning</p>
@@ -110,13 +119,6 @@
         </div>
         <p id="publicCaptureStatus" class="public-capture-status" role="status" aria-live="polite"></p>
         <div id="publicCaptureMatches" class="public-capture-matches" aria-live="polite"></div>
-      </section>
-
-      <section class="learning-packs-section" aria-labelledby="learningPacksTitle">
-        <div class="learning-packs-head">
-          <div><p class="system-kicker">Focused paths</p><h2 id="learningPacksTitle">Learning packs</h2><p>Pick the part of civil construction you actually work with.</p></div>
-        </div>
-        <div id="learningPackGrid" class="learning-pack-grid"></div>
       </section>
 
       <section class="term-tree-home" aria-labelledby="termTreeHomeTitle">
@@ -186,15 +188,19 @@
             <span><strong>Drawing abbreviations</strong><small>Train labels such as CB, INV, STA, WM and SAN.</small></span>
           </button>
           <button class="quick-launch" data-quick-action="drawing">
-            <span class="quick-launch-icon" aria-hidden="true">⌗</span>
+            <span class="quick-launch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20 20 3M3 20h17V3M7 16h4v-4H7v4zm6-6h4V6h-4v4z" /></svg></span>
             <span><strong>Drawing challenge</strong><small>Identify features on simplified civil plan and section scenes.</small></span>
           </button>
           <button class="quick-launch" data-quick-action="dictionary">
             <span class="quick-launch-icon" aria-hidden="true">Aa</span>
             <span><strong>Browse dictionary</strong><small>Search English, Russian, Vietnamese, definitions and abbreviations.</small></span>
           </button>
+          <button class="quick-launch" data-quick-action="packs">
+            <span class="quick-launch-icon" aria-hidden="true">LP</span>
+            <span><strong>Learning packs</strong><small>Explore professional paths and continue a role-based pack.</small></span>
+          </button>
           <button class="quick-launch" data-quick-action="progress">
-            <span class="quick-launch-icon" aria-hidden="true">↗</span>
+            <span class="quick-launch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m6 16v-7m5 7V7" /></svg></span>
             <span><strong>Check progress</strong><small>See streak, hardest words, recent sessions and weekly activity.</small></span>
           </button>
         </div>
@@ -204,6 +210,19 @@
         <span aria-hidden="true">✓</span>
         <span><strong>Simple routine:</strong> Learn 10 from your pack → review due words → use Drawing or Estimator practice when you have a few more minutes.</span>
       </div>
+      </div>
+    </section>
+
+    <section id="packsView" class="view" aria-labelledby="learningPacksTitle">
+      <div class="catalog-head">
+        <div>
+          <p class="system-kicker">Professional learning paths</p>
+          <h2 id="learningPacksTitle">Learning packs</h2>
+          <p>Choose a working area or role, then start or continue the matching 10-term session.</p>
+        </div>
+        <button type="button" class="secondary" data-packs-close>Back to Today</button>
+      </div>
+      <div id="learningPackGrid" class="learning-pack-grid"></div>
     </section>
 
     <section id="dictionaryView" class="view">
@@ -212,8 +231,13 @@
         <select id="categoryFilter" aria-label="Dictionary category"><option value="all">All categories</option></select>
         <button id="toggleCardDensity" class="secondary density-toggle" type="button" aria-pressed="false">Compact cards</button>
       </div>
-      <div id="dictionaryGrid" class="card-grid"></div>
-      <div id="dictionaryLoadMore" class="dictionary-pagination" aria-live="polite"></div>
+      <div class="dictionary-layout">
+        <div class="dictionary-results">
+          <div id="dictionaryGrid" class="card-grid"></div>
+          <div id="dictionaryLoadMore" class="dictionary-pagination" aria-live="polite"></div>
+        </div>
+        <aside id="dictionaryDetail" class="dictionary-detail" aria-label="Selected term details"></aside>
+      </div>
     </section>
 
     <section id="practiceView" class="view">
@@ -258,6 +282,22 @@
     </section>
 
     <section id="drawingView" class="view">
+      <div class="section-intro">
+        <p class="system-kicker">Systems</p>
+        <h2>Explore a whole assembly</h2>
+        <p>One set of figures for a whole system: every part is numbered the same way in each view.</p>
+      </div>
+      <div class="system-list">
+        <article class="system-row">
+          <a class="system-thumb" href="explorer.html" aria-label="Open the Duct bank explorer"><span id="systemThumbDuctBank"></span></a>
+          <div>
+            <p class="system-kicker">Underground electrical · 15 parts · 5 figures</p>
+            <h3>Duct bank</h3>
+            <p>Section, cutaway, profile, spacer and coupling detail, and the build sequence in eight stages.</p>
+            <div class="system-actions"><a class="primary-link" href="explorer.html">Explore the parts</a><a class="secondary" href="explorer.html?mode=study">Study with names hidden</a><a class="secondary" href="lesson.html">Lesson 4.2</a></div>
+          </div>
+        </article>
+      </div>
       <div class="section-intro">
         <h2>Drawing challenge</h2>
         <p>Read a simplified civil drawing and identify the feature by its callout letter. No project drawings are stored here.</p>
@@ -308,7 +348,11 @@
         <div><span class="category-pill"></span><h2 class="term-title"></h2><p class="pronunciation"></p></div>
         <span class="status-badge"></span>
       </div>
-      <div class="card-actions"><button class="listen-btn secondary" type="button">🔊 Listen</button><a class="term-page-link secondary" href="#">Open term page</a></div>
+      <div class="card-actions">
+        <button class="listen-btn secondary" type="button">Listen</button>
+        <button class="term-preview secondary" type="button">Preview</button>
+        <a class="term-page-link secondary" href="#">Open term page</a>
+      </div>
       <div class="visual-box"></div>
       <p class="definition"></p>
       <div class="translation-block translation-ru"><strong>RU</strong><span class="ru-text"></span></div>
@@ -323,6 +367,7 @@
   <script type="module" src="src/ui-enhancements.js"></script>
   <script type="module" src="src/public-mode.js"></script>
   <script type="module" src="src/onboarding.js"></script>
+  <script type="module" src="src/today.js"></script>
   <script type="module" src="src/register-sw.js"></script>
 </body>
 </html>
