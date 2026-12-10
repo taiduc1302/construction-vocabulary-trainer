@@ -4,6 +4,7 @@ import {mergeTermMetadata} from './practice-engine.js';
 import {findExactVocabularyTerm} from './term-search.js';
 import {renderTermTrees} from './term-tree.js';
 import {loadPersonalFocus,savePersonalFocus,addCapturedFocus} from './learner-profile.js';
+import {renderEngineeringExplorer} from './engineering-explorer.js';
 
 function escapeHtml(value=''){
   return String(value).replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
@@ -39,6 +40,7 @@ async function init(){
         ${renderTermVisual(term)}
       </div>
       ${renderConstructionSequence(term.id)}
+      ${term.id==='duct-bank'?'<div id="engineeringExplorerHost" class="engineering-explorer-host" aria-label="Interactive Duct Bank Explorer"></div>':''}
       <section><h2>What it means</h2><p>${escapeHtml(term.definition_en)}</p></section>
       ${treeMarkup}
       <div class="term-language-grid">
@@ -54,6 +56,10 @@ async function init(){
       </div>
     </article>`;
   installSequenceControls(document);
+  if(term.id==='duct-bank'){
+    const explorerHost=document.querySelector('#engineeringExplorerHost');
+    if(explorerHost)renderEngineeringExplorer(explorerHost,terms,{moduleId:'duct-bank'});
+  }
   const visual=document.querySelector('.term-public-visual');
   const visualExpand=document.querySelector('.diagram-expand');
   visualExpand?.addEventListener('click',()=>{

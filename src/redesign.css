@@ -446,6 +446,7 @@ main{
   grid-column:2;
 }
 .term-public-card>.construction-sequence{grid-column:1/-1}
+.engineering-explorer-host{grid-column:1/-1}
 .term-public-card>section,
 .term-watch,.term-language-grid section{
   border:1px solid var(--line)!important;

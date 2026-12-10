@@ -1,4 +1,4 @@
-const CACHE='construction-vocab-v28';
+const CACHE='construction-vocab-v29';
 const ASSETS=[
   './',
   './index.html',
@@ -42,6 +42,8 @@ const ASSETS=[
   './src/term-tree.js',
   './src/term-page.css',
   './src/redesign.css',
+  './src/engineering-explorer.css',
+  './src/engineering-explorer.js',
   './src/term-tree.css',
   './data/learning-packs.json',
   './data/term-trees.json',

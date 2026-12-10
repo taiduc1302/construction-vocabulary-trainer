@@ -53,6 +53,14 @@ for(const [engineName,engine] of engines){
 
       await page.goto(origin+'/term.html?term=duct-bank',{waitUntil:'networkidle'});
       await page.waitForSelector('.diagram-expand');
+      await page.waitForSelector('#engineeringExplorerHost');
+      await page.locator('[data-ee-view="plan"]').click();
+      await page.locator('.ee-parts [data-ee-part="base-spacer"]').click();
+      assert.equal(await page.locator('[data-ee-title]').innerText(),'base spacer','Duct Bank component selection did not update inspector');
+      await page.locator('[data-ee-view="process"]').click();
+      await page.locator('[data-ee-step="next"]').click();
+      await page.locator('[data-ee-toggle="zoom"]').click();
+      await page.locator('[data-ee-toggle="labels"]').click();
       await page.locator('.diagram-expand').click();
       assert.equal(await page.locator('.term-public-visual.is-expanded').count(),1,'diagram expansion missing');
       await page.keyboard.press('Escape');
