@@ -9,13 +9,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Construction English" />
   <meta property="og:title" content="Civil Construction English Trainer" />
-  <meta property="og:description" content="Learn civil construction terms through visual diagrams, English/Russian/Vietnamese support, and Smart 10 practice." />
+  <meta property="og:description" content="Free trainer for civil construction English: a drawing for every term, Russian, Ukrainian and Vietnamese support, spaced review. Works offline." />
   <meta property="og:image" content="https://taiduc1302.github.io/construction-vocabulary-trainer/assets/promo/og.png" />
   <meta property="og:image:secure_url" content="https://taiduc1302.github.io/construction-vocabulary-trainer/assets/promo/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="Illustrated construction English vocabulary card showing a duct bank technical diagram." />
+  <meta property="og:image:alt" content="Construction English: learn the words on the drawing. Cutaway drawing of a concrete-encased duct bank in a trench." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Civil Construction English Trainer" />
   <meta name="twitter:description" content="Visual civil construction terminology, multilingual explanations and Smart 10 practice." />
@@ -193,7 +193,7 @@
           </button>
           <button class="quick-launch" data-quick-action="dictionary">
             <span class="quick-launch-icon" aria-hidden="true">Aa</span>
-            <span><strong>Browse dictionary</strong><small>Search English, Russian, Vietnamese, definitions and abbreviations.</small></span>
+            <span><strong>Browse dictionary</strong><small>Search English, Russian, Ukrainian, Vietnamese, definitions and abbreviations.</small></span>
           </button>
           <button class="quick-launch" data-quick-action="packs">
             <span class="quick-launch-icon" aria-hidden="true">LP</span>
@@ -227,7 +227,7 @@
 
     <section id="dictionaryView" class="view">
       <div class="toolbar dictionary-toolbar">
-        <input id="searchInput" type="search" placeholder="Search term, abbreviation, Russian, Vietnamese, definition..." aria-label="Search dictionary" />
+        <input id="searchInput" type="search" placeholder="Search term, abbreviation, Russian, Ukrainian, Vietnamese, definition..." aria-label="Search dictionary" />
         <select id="categoryFilter" aria-label="Dictionary category"><option value="all">All categories</option></select>
         <button id="toggleCardDensity" class="secondary density-toggle" type="button" aria-pressed="false">Compact cards</button>
       </div>
@@ -268,6 +268,7 @@
               <option value="contrast">Similar terms</option>
               <option value="en-ru">English → Russian</option>
               <option value="ru-en">Russian → English</option>
+              <option value="uk-en">Ukrainian → English</option>
               <option value="vi-en">Vietnamese → English</option>
               <option value="definition">Definition → term</option>
               <option value="scenario">Scenario → term</option>
@@ -356,8 +357,10 @@
       <div class="visual-box"></div>
       <p class="definition"></p>
       <div class="translation-block translation-ru"><strong>RU</strong><span class="ru-text"></span></div>
+      <div class="translation-block translation-uk"><strong>UA</strong><span class="uk-text" lang="uk"></span></div>
       <div class="translation-block translation-vi"><strong>VI</strong><span class="vi-text"></span></div>
       <details class="translation-ru"><summary>Russian explanation</summary><p class="ru-explanation"></p></details>
+      <details class="translation-uk"><summary>Ukrainian explanation</summary><p class="uk-explanation" lang="uk"></p></details>
       <details><summary>Related terms & common mistakes</summary><p class="related-text"></p><p class="mistakes-text"></p></details>
       <div class="example-box"><strong>Example</strong><p class="example-text"></p></div>
     </article>

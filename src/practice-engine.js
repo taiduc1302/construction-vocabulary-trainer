@@ -55,13 +55,15 @@ function promptLeaksAnswer(text,term){
   return accepted.some(answer=>source.includes(answer));
 }
 
-export function typedPromptCandidates(term){
+// language: the learner's support language. When given, only that language's translation is used as a prompt.
+export function typedPromptCandidates(term,language){
   if(!term||typeof term!=='object')return [];
   const candidates=[];
-  const ru=Array.isArray(term.translation_ru)?term.translation_ru[0]:'';
-  const vi=Array.isArray(term.translation_vi)?term.translation_vi[0]:'';
-  if(ru)candidates.push({kind:'ru',prompt:`Type the English construction term for “${ru}”.`});
-  if(vi)candidates.push({kind:'vi',prompt:`Type the English construction term for “${vi}”.`});
+  for(const kind of ['ru','vi','uk']){
+    const list=term['translation_'+kind];
+    const text=Array.isArray(list)?list[0]:'';
+    if(text&&(!language||language===kind))candidates.push({kind,prompt:`Type the English construction term for “${text}”.`});
+  }
   if(term.definition_en&&!promptLeaksAnswer(term.definition_en,term))candidates.push({kind:'definition',prompt:`Type the construction term described here: ${term.definition_en}`});
   if(term.scenario&&!promptLeaksAnswer(term.scenario,term))candidates.push({kind:'scenario',prompt:`Type the construction term that best fits this situation: ${term.scenario}`});
   for(const label of cleanStrings(term.drawing_labels)){
@@ -70,8 +72,8 @@ export function typedPromptCandidates(term){
   return candidates;
 }
 
-export function pickTypedPrompt(term,random=Math.random){
-  const candidates=typedPromptCandidates(term);
+export function pickTypedPrompt(term,random=Math.random,language){
+  const candidates=typedPromptCandidates(term,language);
   if(!candidates.length)return {kind:'fallback',prompt:'Type the English construction term.'};
   const value=Math.max(0,Math.min(.999999,Number(random())||0));
   return candidates[Math.floor(value*candidates.length)];

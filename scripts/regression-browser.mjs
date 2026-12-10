@@ -352,6 +352,48 @@ await scenario('Vietnamese feedback appears only after choosing VI learner suppo
   assert.match(feedback,/VI:/,'VI learners should see Vietnamese support');
   assert.doesNotMatch(feedback,/RU:/,'VI learners should not see Russian by default');
 });
+await scenario('Ukrainian support: first-run choice, feedback, search, term page, Explorer and lesson',async({page})=>{
+  await openApp(page,{onboard:false});
+  await page.locator('[data-choice-type="supportLanguage"][data-choice-value="uk"]').click();
+  await page.locator('#finishOnboarding').click();
+  await page.locator('#learnerOnboarding').waitFor({state:'detached'});
+  assert.equal(await page.evaluate(()=>document.body.dataset.supportLanguage),'uk');
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('construction-vocab-learner-profile-v1')).supportLanguage),'uk');
+  await page.locator('.tabs .tab[data-view="practice"]').click();
+  await page.locator('.practice-settings summary').click();
+  await page.locator('#practiceScope').selectOption('all');
+  await page.locator('#practiceMode').selectOption('visual');
+  await page.locator('#quizCard[data-answered="no"]').waitFor();
+  await page.locator('#quizCard .quiz-option').first().click();
+  const feedback=await page.locator('#feedback').innerText();
+  assert.match(feedback,/UA:/,'UA learners should see the Ukrainian explanation');
+  assert.match(feedback,/[іїєґ]/,'the explanation is Ukrainian text');
+  assert.doesNotMatch(feedback,/\b(?:RU|VI):/,'UA learners should not see Russian or Vietnamese');
+  await page.locator('#practiceMode').selectOption('uk-en');
+  await page.locator('#quizCard[data-answered="no"]').waitFor();
+  assert.match(await page.locator('#quizCard .quiz-question').innerText(),/[а-щьюяіїєґ]/i,'Ukrainian to English question shows a Ukrainian prompt');
+  await page.locator('.tabs .tab[data-view="dictionary"]').click();
+  await page.locator('#searchInput').fill('водопропускна');
+  await page.waitForFunction(()=>document.querySelector('#dictionaryGrid')?.textContent?.toLowerCase().includes('culvert'));
+  assert.equal(await page.locator('#dictionaryGrid .term-card').first().locator('.translation-uk').first().isVisible(),true,'index row shows the Ukrainian translation');
+  assert.equal(await page.locator('#dictionaryGrid .term-card').first().locator('.translation-block.translation-ru').isVisible(),false);
+  await page.goto(origin+'/term.html?term=culvert',{waitUntil:'domcontentloaded'});
+  await page.locator('#termPage h1').waitFor();
+  assert.equal(await page.locator('#termPage dd.translation-uk').isVisible(),true);
+  assert.equal(await page.locator('#termPage dd.translation-ru').isVisible(),false);
+  assert.equal(await page.locator('#termPage .term-note.translation-uk').isVisible(),true);
+  assert.equal(await page.locator('#termPage .term-note.translation-ru').isVisible(),false);
+  await page.goto(origin+'/explorer.html',{waitUntil:'domcontentloaded'});
+  await page.locator('#canvas svg').waitFor();
+  assert.equal(await page.locator('[data-lang="uk"]').getAttribute('aria-pressed'),'true','Explorer follows the saved support language');
+  assert.match(await page.locator('#list').innerText(),/бетонна обойма/);
+  await page.locator('#list button[data-id="concrete"]').click();
+  assert.match(await page.locator('#panel').innerText(),/UA/);
+  await page.goto(origin+'/lesson.html',{waitUntil:'domcontentloaded'});
+  await page.locator('#main h1').waitFor();
+  assert.equal(await page.locator('[data-lang="uk"]').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('#main .gloss').getAttribute('lang'),'uk');
+});
 await scenario('English-only learners see no duplicate translation blocks',async({page})=>{
   await openApp(page,{onboard:false});
   await page.locator('[data-choice-type="supportLanguage"][data-choice-value="en"]').click();
@@ -363,7 +405,7 @@ await scenario('English-only learners see no duplicate translation blocks',async
   await page.locator('#quizCard[data-answered="no"]').waitFor();
   await page.locator('#quizCard .quiz-option').first().click();
   const feedback=await page.locator('#feedback').innerText();
-  assert.doesNotMatch(feedback,/\b(?:RU|VI):/,'English-only answers should focus on English');
+  assert.doesNotMatch(feedback,/\b(?:RU|UA|VI):/,'English-only answers should focus on English');
 });
 
 

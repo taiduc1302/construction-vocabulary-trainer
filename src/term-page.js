@@ -3,7 +3,7 @@ import {renderConstructionSequence,installSequenceControls} from './visual-seque
 import {mergeTermMetadata} from './practice-engine.js';
 import {findExactVocabularyTerm} from './term-search.js';
 import {renderTermTrees} from './term-tree.js';
-import {loadPersonalFocus,savePersonalFocus,addCapturedFocus} from './learner-profile.js';
+import {loadProfile,loadPersonalFocus,savePersonalFocus,addCapturedFocus} from './learner-profile.js';
 import {systemForTerm,loadSystemFigures,mountFigure} from './systems.js';
 
 function escapeHtml(value=''){
@@ -70,7 +70,11 @@ async function init(){
   const inSystem=systemForTerm(term.id);
   const categoryLabel=String(term.category||'').replace(/[-_]/g,' ');
   const labels=(term.drawing_labels||term.abbreviations||[]).slice(0,4);
-  const ru=(term.translation_ru||[]).join(', '),vi=(term.translation_vi||[]).join(', ');
+  const ru=(term.translation_ru||[]).join(', '),uk=(term.translation_uk||[]).join(', '),vi=(term.translation_vi||[]).join(', ');
+  // Support language: the learner's saved choice, else the browser's language if it is one we support.
+  const browserLanguage=(navigator.language||'').slice(0,2).toLowerCase();
+  const supportLanguage=loadProfile()?.supportLanguage||(['ru','uk','vi'].includes(browserLanguage)?browserLanguage:'');
+  if(supportLanguage)document.body.dataset.supportLanguage=supportLanguage;
   const legacyVisual=`
       <div class="term-public-visual">
         <button class="diagram-expand secondary" type="button" aria-expanded="false">Expand diagram</button>
@@ -89,10 +93,12 @@ async function init(){
         </div>
         <dl class="term-tr">
           ${ru?`<dt class="translation-ru">RU</dt><dd class="translation-ru" lang="ru">${escapeHtml(ru)}</dd>`:''}
+          ${uk?`<dt class="translation-uk">UA</dt><dd class="translation-uk" lang="uk">${escapeHtml(uk)}</dd>`:''}
           ${vi?`<dt class="translation-vi">VI</dt><dd class="translation-vi" lang="vi">${escapeHtml(vi)}</dd>`:''}
         </dl>
         <p class="term-def">${escapeHtml(term.definition_en)}</p>
-        ${term.explanation_ru?`<p class="term-ru-note translation-ru" lang="ru">${escapeHtml(term.explanation_ru)}</p>`:''}
+        ${term.explanation_ru?`<p class="term-note translation-ru" lang="ru">${escapeHtml(term.explanation_ru)}</p>`:''}
+        ${term.explanation_uk?`<p class="term-note translation-uk" lang="uk">${escapeHtml(term.explanation_uk)}</p>`:''}
         <section><h2>At work</h2><p class="term-site">${escapeHtml(term.example_en)}</p></section>
         ${term.common_mistakes?.length?`<section class="term-watch"><h2>Estimator / field check</h2><ul>${term.common_mistakes.map(item=>`<li>${escapeHtml(item)}</li>`).join('')}</ul></section>`:''}
         ${related.length?`<section><h2>Related terms</h2><div class="related-term-links">${related.map(item=>`<a href="term.html?term=${encodeURIComponent(item.id)}">${escapeHtml(item.term)}</a>`).join('')}</div></section>`:''}

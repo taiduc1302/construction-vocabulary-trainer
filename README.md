@@ -1,38 +1,69 @@
-# Civil Construction English Trainer
+# Construction English
 
-<a href="https://taiduc1302.github.io/construction-vocabulary-trainer/"><img src="assets/visuals/readme-demo.svg" width="100%" alt="Construction English learning flow: select Duct Bank / Electrical, view the actual duct bank diagram, then practice with Smart 10. Animated highlighting, with a static reduced-motion view."/></a>
+**Learn the words on the drawing.** A free trainer for civil construction English, made for people who do the work in a second language: estimators, coordinators, field staff.
 
-<sub>[Static illustration](assets/promo/readme.svg) · [Build and validation notes](docs/README_ANIMATION.md)</sub>
+**[Open the app](https://taiduc1302.github.io/construction-vocabulary-trainer/)** · no sign-up · works offline once opened · English with Russian, Ukrainian and Vietnamese support
 
+[![Today screen: the learner's path, a cutaway drawing of a duct bank and one action to start](audit-logs/field-manual/today-1440.png)](https://taiduc1302.github.io/construction-vocabulary-trainer/)
 
-Public-first multilingual construction-English trainer for civil estimators, coordinators, field staff, engineers, and learners. GitHub remains the content backend; daily learners use role/work-area packs, personal Focus, visual practice, drawings, estimator scenarios, and spaced review.
+## What you can do in it
 
-## Animated, source-backed README walkthrough
+| | |
+|---|---|
+| **Look a term up** | 516 terms in 12 areas (utilities, concrete, drainage, roadworks, earthworks, electrical, estimating, tendering and more). Each has a plain definition, Russian, Ukrainian and Vietnamese translations, an example from work, common mix-ups and its own drawing. Search works in all four languages and by drawing abbreviation. |
+| **See how parts fit together** | The [Duct bank Explorer](https://taiduc1302.github.io/construction-vocabulary-trainer/explorer.html) shows one assembly in five drawings: section, cutaway, profile, spacer and coupling detail, and the build sequence. Pick a part in one drawing and it stays selected in the others. Study mode hides the names and asks for them. |
+| **Take a lesson** | [Lesson 4.2: Duct bank](https://taiduc1302.github.io/construction-vocabulary-trainer/lesson.html) goes from purpose to parts, build sequence, look-alike terms, reading the drawing and a first quantity, in nine steps. A wrong answer gets an explanation, not just a red mark. |
+| **Practise** | Short sessions with spaced review (1, 3, 7, 14, 30, 60 days): recognise the drawing, type the term, tell similar terms apart, read drawing abbreviations, answer estimator scenarios. 22 packs by role and work area. |
+| **Keep your own list** | Add words you met at work to My Words. Progress stays in your browser; it can be exported and restored. |
 
-The banner above is a standalone, GitHub-compatible SVG with three real application stages: choosing the **Duct Bank / Electrical** pack, studying its actual conduit diagram, and starting Smart 10 practice. It is rebuilt from `data/learning-packs.json`, `data/terms.json` and `src/visuals.js` rather than a manually redrawn fake screenshot. Its CSS animation requires no scripts, external fonts or backend and displays a complete still frame with reduced motion.
+<p>
+<a href="https://taiduc1302.github.io/construction-vocabulary-trainer/term.html?term=base-spacer"><img src="audit-logs/field-manual/term-base-spacer-1440.png" width="49%" alt="Term page for base spacer: definition and translations on the left, the duct bank cutaway with the part selected on the right"></a>
+<a href="https://taiduc1302.github.io/construction-vocabulary-trainer/explorer.html"><img src="audit-logs/field-manual/explorer-1440.png" width="49%" alt="Duct bank Explorer: transverse section with numbered callouts, concrete encasement selected, part list on the right"></a>
+</p>
+<p>
+<img src="audit-logs/field-manual/today-390.png" width="24%" alt="Today on a phone">
+<img src="audit-logs/field-manual/dictionary-390.png" width="24%" alt="Dictionary on a phone">
+<img src="audit-logs/field-manual/term-base-spacer-390.png" width="24%" alt="Term page on a phone">
+<img src="audit-logs/field-manual/lesson-390.png" width="24%" alt="Lesson on a phone">
+</p>
 
-Regenerate and verify: `node scripts/build-readme-demo.mjs && node scripts/test-readme-demo.mjs`. See [the README animation guide](docs/README_ANIMATION.md) for constraints and validation.
+These are screenshots of the running app, taken by the test suite.
 
-## Reproducible visual assets
+## Three links to judge it quickly
 
-The [promo-artwork pipeline](docs/PROMO_ASSETS.md) generates README, Open Graph, LinkedIn and Instagram SVGs from the **real dictionary schema and existing technical drawings**. These are labeled illustrations, not screenshots or fabricated learning results. Generate with `node tools/promo/generate.mjs`, verify with `node tools/promo/test.mjs`. Optional local-only PNG export does not add production website dependencies.
+1. [The app](https://taiduc1302.github.io/construction-vocabulary-trainer/): choose a role and a work area, then start the first ten terms.
+2. [Duct bank Explorer](https://taiduc1302.github.io/construction-vocabulary-trainer/explorer.html?fig=axonometric&sel=duct): tap parts, switch drawings, try Study.
+3. [A term page](https://taiduc1302.github.io/construction-vocabulary-trainer/term.html?term=concrete-encasement): one word with its drawing, translations and estimator notes.
 
-## Current version
+## How it is built
 
-Maintenance pulse: full source and Google AI Studio migration audit initiated on **2026-11-12**.
+- **A static site.** Plain HTML, CSS and JavaScript modules. No framework, no build step, no server, no account, no analytics. It is hosted on GitHub Pages and installs on a phone as an offline app.
+- **Content as data.** The vocabulary lives in JSON files. The duct bank drawings are generated by a script from one model file, and every dimension in that file records where it came from.
+- **Checked on every change.** `npm run validate` runs more than 50 checks in GitHub Actions on each pull request, and the site is published only after they pass on `main`. Three browser suites (Playwright: Chromium, Firefox, WebKit) cover 54 scenarios: learning flows, offline use, keyboard paths, 44 px touch targets, dark mode, 200% zoom and phone widths.
+- **One interface stylesheet** with design tokens, light and dark colours, self-hosted IBM Plex. Notes: [docs/design/FIELD_MANUAL.md](docs/design/FIELD_MANUAL.md).
 
-**v2.1.1** builds on Public Learner Mode with visible pack progress, multilingual/fuzzy work-term lookup, and portable learner-profile/My Words backup. The Today screen and validation logs report the live term count, so documentation does not need manual count updates. Each vocabulary card includes:
+## How it was made
 
-- English term and pronunciation;
-- plain-English definition;
-- practical Russian explanation and translation;
-- Vietnamese translation;
-- realistic construction example;
-- scenario clue;
-- related terminology and common mistakes;
-- a dedicated educational SVG-style diagram.
+The word list comes from day-to-day estimating and tender work on civil projects. The code, the drawings and the first drafts of the definitions were produced with AI coding assistants (GitHub Copilot, Claude, ChatGPT), directed by the author and held to the automated checks above. [AI_INSTRUCTIONS.md](AI_INSTRUCTIONS.md) is the contract those assistants work under.
 
-The vocabulary covers drainage, underground utilities, trench/pipe embedment, earthworks, roadworks, concrete, duct banks, drawings/survey, estimating and tendering.
+## Limits
+
+- **It is a study aid, not an engineering reference.** No licensed engineer has reviewed the content. The duct bank example follows one published utility standard and says so on screen; on a real job the project drawings and the owner's standard govern. Sources and the statements that still need an expert: [docs/design/DUCT_BANK_ENGINEERING_REVIEW.md](docs/design/DUCT_BANK_ENGINEERING_REVIEW.md).
+- Russian, Ukrainian and Vietnamese wording was produced with AI assistance and has not been reviewed by native speakers who work in the trade.
+- Only the duct bank has the full set of generated drawings so far; other terms have one small diagram each.
+- Not yet checked on physical phones with a screen reader. Open items: [docs/design/REMAINING_TASKS.md](docs/design/REMAINING_TASKS.md).
+
+Found a wrong term, a bad translation or an unclear drawing? [Open an issue](https://github.com/taiduc1302/construction-vocabulary-trainer/issues).
+
+---
+
+# Reference for maintainers
+
+Everything below documents how the project is organised and maintained.
+
+Each term carries: English term and pronunciation, a plain-English definition, a Russian and a Ukrainian explanation and translation, a Vietnamese translation, an example sentence, a scenario clue, related terms and common mistakes, and a diagram. The Today screen and the validation logs report the live term count.
+
+Earlier promotional artwork (`assets/promo/*.svg`, `assets/visuals/readme-demo.svg`) is generated from the vocabulary by the [promo pipeline](docs/PROMO_ASSETS.md) and predates the current interface. The link preview image `assets/promo/og.png` is rendered from `tools/promo/og-card.html`.
 
 ## Source audit and Google AI Studio readiness
 
@@ -84,13 +115,13 @@ The new packs teach 100 additional terms plus the two existing anchor terms `dol
 The public Today screen has a **Saw a term at work?** path:
 
 - exact terms, aliases and drawing labels can be added directly to local **My Words**;
-- partial English names, Russian/Vietnamese translations, aliases, drawing labels and definition matches produce selectable suggestions;
+- partial English names, Russian/Ukrainian/Vietnamese translations, aliases, drawing labels and definition matches produce selectable suggestions;
 - if nothing useful matches, the app prepares a generic civil-construction explanation prompt that can be shared to ChatGPT;
 - repository-aware add-word tooling remains Maintainer-only.
 
 ### Shareable term pages
 
-`term.html?term=<term-id>` renders a public card with meaning, visual, Russian/Vietnamese support, work example, estimator/field caution notes, related terms, and an **Add to My Words** action.
+`term.html?term=<term-id>` renders a public card with meaning, visual, Russian/Ukrainian/Vietnamese support, work example, estimator/field caution notes, related terms, and an **Add to My Words** action.
 
 **Concept trees:** Starting with `concrete slab`, `footing`, `conduit` and `topping slab`, the term page also shows a navigable tree of types/design variations and separate links for physical parts, optional layers, temporary works and coordinated services. Learn the distinctions instead of treating every related item as a subtype. See [Curated concept tree guide](docs/TERM_TREES.md). The Today screen links directly to these trees and to **suspended slab**. Typing in Dictionary now searches all categories by default and ranks exact terms before broader matches.
 
@@ -133,7 +164,7 @@ v2 keeps the fast phone flow but makes the default experience learner-first:
 
 - Search and category filters.
 - EN → RU, RU → EN and VI → EN practice.
-- **Typed active recall** with prompts that can come from Russian, Vietnamese, an English definition, a work scenario or a drawing abbreviation.
+- **Typed active recall** with prompts that can come from the learner's support language (Russian, Ukrainian or Vietnamese), an English definition, a work scenario or a drawing abbreviation.
 - Legitimate English aliases are accepted; punctuation, hyphens, capitalization and spacing are normalized.
 - **Drawing abbreviations** practice for common labels such as `CB`, `MH`, `STM`, `SAN`, `WM`, `INV`, `STA`, `FM` and others. These are learning aids, not universal standards — always verify the project legend/specifications.
 - **Estimator scenarios**: generic decision questions about takeoff structure, addenda, utility uncertainty, production, unit pricing, duct-bank cost components and similar estimating situations.
@@ -284,7 +315,7 @@ The app combines the two term files into one live dictionary; its size grows as 
 - `src/systems.js` — systems (currently Duct bank): which terms belong to one, and mounting of the generated figures.
 - `src/today.js` — Today hero and figure plate, system preview in the dictionary, `?view=` deep link.
 - `explorer.html` / `lesson.html` — Duct bank Explorer (five figures, study mode) and the nine-step lesson.
-- `figures/duct-bank/` — model with sources, part names (EN, RU, VI) and the generated figures; rebuilt by `tools/build-figures.mjs`.
+- `figures/duct-bank/` — model with sources, part names (EN, RU, UK, VI) and the generated figures; rebuilt by `tools/build-figures.mjs`.
 - `AI_INSTRUCTIONS.md` — maintenance contract for AI agents.
 - `sw.js` / `manifest.webmanifest` — PWA/offline support.
 

@@ -84,7 +84,7 @@ Each is worded cautiously in the product. A reviewer should confirm, correct or 
 15. Abbreviations shown as examples (`D.B.`, `C.E.`, `CONC. ENC.`, `SPCR`, `CPLG`, `P.S.`, `WARN. TAPE`, `GBC`, `B/F`). These are illustrative, not taken from a standard legend. Every screen says "check the legend".
 16. Definitions of duct versus conduit ("utilities say duct; building electrical work says conduit"). Supported in part: FortisBC and Hydro Ottawa use the words interchangeably (reported).
 17. Joint trench versus duct bank distinction. Supported by BC Hydro Section J and Hydro Ottawa (reported).
-18. Russian and Vietnamese term translations in `parts.json`. Need review by native speakers who work in the trade.
+18. Russian, Ukrainian and Vietnamese term translations in `parts.json`. Need review by native speakers who work in the trade.
 19. Trench walls drawn vertical with no shoring. Excavation safety rules (sloping, shoring, depth limits) are not taught and must not be inferred from the figure.
 20. Not shown and therefore not taught: reinforcement, ground conductor, red-dyed concrete, marker plates at reduced depth, thermal backfill, separation from other utilities, frost considerations.
 

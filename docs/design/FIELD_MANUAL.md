@@ -21,7 +21,7 @@ The app now uses one interface language: paper, ink, one orange accent, IBM Plex
 
 ## Files
 
-- `figures/duct-bank/` — model with provenance, part vocabulary (EN, RU, VI), generated `figures.js` / `figures.mjs` / `svg/`.
+- `figures/duct-bank/` — model with provenance, part vocabulary (EN, RU, UK, VI), generated `figures.js` / `figures.mjs` / `svg/`.
 - `tools/build-figures.mjs` — regenerates every figure from the model. `tools/fetch-fonts.mjs` — re-downloads the font subsets.
 - `src/systems.js` — which dictionary terms belong to which system and which part they are. `mountFigure` gives every mounted copy of a figure its own pattern and marker ids, so a copy in a hidden view cannot blank the hatches of a visible one.
 - `src/today.js` — hero title, figure plate, system preview in the dictionary, `?view=` deep link.
@@ -66,4 +66,4 @@ Defects the suites found in this branch, all fixed:
 - Dark mode: text contrast is checked automatically on the Explorer, the lesson and two term pages; the other screens were not reviewed one by one.
 - Only one system (Duct bank) has generated figures; the other 400 terms keep their small diagrams.
 - Lesson progress is not saved and is not connected to the scheduler.
-- Russian and Vietnamese part names and all engineering statements need review: see `DUCT_BANK_ENGINEERING_REVIEW.md`.
+- Russian, Ukrainian and Vietnamese part names and all engineering statements need review: see `DUCT_BANK_ENGINEERING_REVIEW.md`.

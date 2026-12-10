@@ -70,6 +70,8 @@ for(const term of terms){
     if(typeof term[field]!=='string'||term[field].trim().length<10)errors.push(`${term.id}: ${field} must contain at least 10 meaningful characters`);
   }
   if(!nonEmptyStringArray(term.translation_ru))errors.push(`${term.id}: translation_ru must contain non-empty strings`);
+  if(!nonEmptyStringArray(term.translation_uk))errors.push(`${term.id}: translation_uk must contain non-empty strings`);
+  if(typeof term.explanation_uk!=='string'||term.explanation_uk.trim().length<10)errors.push(`${term.id}: explanation_uk must contain at least 10 meaningful characters`);
   if(!nonEmptyStringArray(term.translation_vi))errors.push(`${term.id}: translation_vi must contain non-empty strings`);
   if(!Array.isArray(term.related_terms)||!term.related_terms.every(v=>typeof v==='string'&&v.trim()))errors.push(`${term.id}: related_terms must contain only non-empty strings`);
   if(term.common_mistakes!==undefined&&(!Array.isArray(term.common_mistakes)||!term.common_mistakes.every(v=>typeof v==='string'&&v.trim())))errors.push(`${term.id}: common_mistakes must contain only non-empty strings`);
