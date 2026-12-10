@@ -36,14 +36,20 @@
   <link rel="stylesheet" href="src/onboarding.css" />
   <link rel="stylesheet" href="src/public-mode.css" />
   <link rel="stylesheet" href="src/term-tree.css" />
+  <link rel="stylesheet" href="src/redesign.css" />
 </head>
 <body>
   <a class="skip-link" href="#mainContent">Skip to main content</a>
   <header class="topbar">
     <div class="brand-block">
-      <p class="eyebrow">Civil construction English for real work</p>
-      <h1>Construction English</h1>
-      <p class="header-note">English · Русский · Tiếng Việt · drawings · estimating · field work</p>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M5 26V12l11-6 11 6v14M10 26V16h12v10M14 16v10M18 16v10" /></svg>
+      </span>
+      <div>
+        <p class="eyebrow">Field vocabulary workspace</p>
+        <h1>Construction English</h1>
+        <p class="header-note">English · Русский · Tiếng Việt</p>
+      </div>
     </div>
     <details class="data-menu">
       <summary aria-label="Learning settings and progress data menu">Settings</summary>
@@ -60,11 +66,11 @@
 
   <main id="mainContent" tabindex="-1">
     <nav class="tabs" aria-label="Main sections">
-      <button class="tab active" data-view="home"><span class="tab-icon" aria-hidden="true">⌂</span><span class="tab-label">Today</span></button>
-      <button class="tab" data-view="practice"><span class="tab-icon" aria-hidden="true">▶</span><span class="tab-label">Practice</span></button>
-      <button class="tab" data-view="dictionary"><span class="tab-icon" aria-hidden="true">Aa</span><span class="tab-label">Dictionary</span></button>
-      <button class="tab" data-view="drawing"><span class="tab-icon" aria-hidden="true">⌗</span><span class="tab-label">Drawing</span></button>
-      <button class="tab" data-view="progress"><span class="tab-icon" aria-hidden="true">↗</span><span class="tab-label">Progress</span></button>
+      <button class="tab active" data-view="home"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20H5.5v-8.5M9 20v-6h6v6" /></svg></span><span class="tab-label">Today</span></button>
+      <button class="tab" data-view="practice"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7V5zm-4 0v14" /></svg></span><span class="tab-label">Practice</span></button>
+      <button class="tab" data-view="dictionary"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21V5.5zm16 0A2.5 2.5 0 0 0 17.5 3H13v16h4.5A2.5 2.5 0 0 1 20 21V5.5z" /></svg></span><span class="tab-label">Dictionary</span></button>
+      <button class="tab" data-view="drawing"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20 20 3M3 20h17V3M7 16h4v-4H7v4zm6-6h4V6h-4v4z" /></svg></span><span class="tab-label">Drawings</span></button>
+      <button class="tab" data-view="progress"><span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m6 16v-7m5 7V7" /></svg></span><span class="tab-label">Progress</span></button>
     </nav>
     <div id="appLoadStatus" class="app-load-status" role="status" aria-live="polite">Loading vocabulary…</div>
     <div class="view-router-only" aria-hidden="true">
@@ -74,11 +80,11 @@
 
     <section id="homeView" class="view active">
       <section class="home-hero" aria-labelledby="todayTitle">
-        <p class="home-kicker">Today</p>
-        <h2 id="todayTitle">Construction English for real work.</h2>
-        <p>Learn the terms you see on civil drawings, estimates, site instructions, and subcontractor conversations — then practice them until they stick.</p>
+        <p class="home-kicker">Today · learning workspace</p>
+        <h2 id="todayTitle">What will you learn today?</h2>
+        <p>Build recall for the terms you use in drawings, estimates, RFIs and field instructions.</p>
         <div class="home-hero-actions">
-          <button class="home-primary" data-quick-action="smart10">Start Smart 10</button>
+          <button class="home-primary" data-quick-action="smart10">Continue learning · Start Smart 10</button>
           <button class="home-secondary" data-quick-action="focus">Practice My Words</button>
         </div>
       </section>
@@ -86,7 +92,7 @@
       <section id="learnerPathCard" class="learner-path-card" aria-label="Personal learning path"></section>
 
       <section id="installCard" class="install-card" hidden aria-labelledby="installTitle">
-        <div class="install-icon" aria-hidden="true">↗</div>
+        <div class="install-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 20h14" /></svg></div>
         <div class="install-copy">
           <h2 id="installTitle">Put the trainer on your iPhone Home Screen</h2>
           <p class="install-steps">Open this site in <strong>Safari</strong> → tap <strong>Share</strong> → <strong>Add to Home Screen</strong>. After that, use it like a normal app.</p>
@@ -186,7 +192,7 @@
             <span><strong>Drawing abbreviations</strong><small>Train labels such as CB, INV, STA, WM and SAN.</small></span>
           </button>
           <button class="quick-launch" data-quick-action="drawing">
-            <span class="quick-launch-icon" aria-hidden="true">⌗</span>
+            <span class="quick-launch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20 20 3M3 20h17V3M7 16h4v-4H7v4zm6-6h4V6h-4v4z" /></svg></span>
             <span><strong>Drawing challenge</strong><small>Identify features on simplified civil plan and section scenes.</small></span>
           </button>
           <button class="quick-launch" data-quick-action="dictionary">
@@ -194,7 +200,7 @@
             <span><strong>Browse dictionary</strong><small>Search English, Russian, Vietnamese, definitions and abbreviations.</small></span>
           </button>
           <button class="quick-launch" data-quick-action="progress">
-            <span class="quick-launch-icon" aria-hidden="true">↗</span>
+            <span class="quick-launch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m6 16v-7m5 7V7" /></svg></span>
             <span><strong>Check progress</strong><small>See streak, hardest words, recent sessions and weekly activity.</small></span>
           </button>
         </div>
@@ -308,7 +314,6 @@
         <div><span class="category-pill"></span><h2 class="term-title"></h2><p class="pronunciation"></p></div>
         <span class="status-badge"></span>
       </div>
-      <div class="card-actions"><button class="listen-btn secondary" type="button">🔊 Listen</button><a class="term-page-link secondary" href="#">Open term page</a></div>
       <div class="visual-box"></div>
       <p class="definition"></p>
       <div class="translation-block translation-ru"><strong>RU</strong><span class="ru-text"></span></div>

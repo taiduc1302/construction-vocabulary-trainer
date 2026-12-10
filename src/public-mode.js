@@ -125,7 +125,7 @@ function renderPacks(){
     const active=profile?.activePackId===pack.id;
     const progress=progressForPack(pack);
     return `<article class="pack-card ${active?'is-active':''}">
-      <div class="pack-card-head"><span class="pack-icon" aria-hidden="true">${escapeHtml(pack.icon)}</span><span class="pack-level">${escapeHtml(pack.level)}</span></div>
+      <div class="pack-card-head"><span class="pack-icon" aria-hidden="true"></span><span class="pack-level">${escapeHtml(pack.level)}</span></div>
       <h3>${escapeHtml(pack.title)}</h3>
       <p>${escapeHtml(pack.description)}</p>
       <div class="pack-meta">${pack.term_ids.length} terms${active?' · your active pack':''}</div>

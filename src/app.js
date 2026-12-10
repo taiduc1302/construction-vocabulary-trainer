@@ -139,7 +139,7 @@ function renderDailyGoal(){
   els.dailyGoal.innerHTML=`
     <div class="goal-copy">
       <div><span class="goal-kicker">Today</span><strong>${today.attempts}/${today.goal} reviews</strong></div>
-      <div class="goal-streak">🔥 ${streak} day${streak===1?'':'s'} streak</div>
+      <div class="goal-streak">${streak} day${streak===1?'':'s'} streak</div>
     </div>
     <div class="goal-progress" aria-label="${pct}% of daily goal"><span style="width:${pct}%"></span></div>
     <div class="goal-controls">
@@ -198,7 +198,8 @@ function renderDictionary(){
     node.querySelector('.related-text').textContent=`Related: ${t.related_terms?.length?t.related_terms.join(', '):'—'}`;
     node.querySelector('.mistakes-text').textContent=t.common_mistakes?.length?`Watch out: ${t.common_mistakes.join(' ')}`:'No common mistake note yet.';
     node.querySelector('.example-text').textContent=t.example_en;
-    node.querySelector('.listen-btn').addEventListener('click',()=>speak(t.term));
+    const listenButton=node.querySelector('.listen-btn');
+    listenButton?.addEventListener('click',()=>speak(t.term));
     const termLink=node.querySelector('.term-page-link');if(termLink)termLink.href=`term.html?term=${encodeURIComponent(t.id)}`;
     els.grid.appendChild(node);
   });
@@ -339,7 +340,7 @@ function renderChoiceQuestion({t,prompt,answer,mode,options,extra='',compareWith
   markSessionTerm(t);
   els.quiz.dataset.answered='no';
   const canSpeakBeforeAnswer=mode==='en-ru';
-  const speakButton=canSpeakBeforeAnswer?'<button class="speak-question secondary" type="button">🔊 Listen</button>':'';
+  const speakButton=canSpeakBeforeAnswer?'<button class="speak-question secondary" type="button">Listen</button>':'';
   els.quiz.innerHTML=`${extra}<div class="quiz-meta"><span>${escapeHtml(categoryLabel(t.category))}</span>${speakButton}</div><h2 class="quiz-question">${escapeHtml(prompt)}</h2><div class="quiz-options">${options.map(o=>`<button class="quiz-option" data-answer="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join('')}</div><div id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>`;
   if(canSpeakBeforeAnswer)els.quiz.querySelector('.speak-question').addEventListener('click',()=>speak(t.term));
   els.quiz.querySelectorAll('.quiz-option').forEach(b=>b.addEventListener('click',()=>answerQuestion(b)));
@@ -448,7 +449,7 @@ function feedbackMarkup(correct,userAnswer=''){
   const drawingLabels=currentQuestion.term.drawing_labels?.length?`<div class="small-muted">Common drawing label(s): ${escapeHtml(currentQuestion.term.drawing_labels.join(', '))} · verify the project legend.</div>`:'';
   const estimator=currentQuestion.estimatorExplanation?`<div class="contrast-note"><strong>Estimator reasoning:</strong> ${escapeHtml(currentQuestion.estimatorExplanation)}</div>`:'';
   const yourAnswer=userAnswer&&!correct?`<div class="small-muted">Your answer: ${escapeHtml(userAnswer)}</div>`:'';
-  return `<div class="feedback"><strong>${correct?'Correct':'Not quite'}.</strong> <strong>${escapeHtml(currentQuestion.term.term)}</strong> — ${escapeHtml(currentQuestion.term.definition_en)}${yourAnswer}${aliases}${drawingLabels}${answerLanguageMarkup(currentQuestion.term)}${estimator}${contrast}${caution}<button class="feedback-speak secondary" type="button">🔊 Listen to ${escapeHtml(currentQuestion.term.term)}</button></div>`;
+  return `<div class="feedback"><strong>${correct?'Correct':'Not quite'}.</strong> <strong>${escapeHtml(currentQuestion.term.term)}</strong> — ${escapeHtml(currentQuestion.term.definition_en)}${yourAnswer}${aliases}${drawingLabels}${answerLanguageMarkup(currentQuestion.term)}${estimator}${contrast}${caution}<button class="feedback-speak secondary" type="button">Listen to ${escapeHtml(currentQuestion.term.term)}</button></div>`;
 }
 
 function setSessionControlsLocked(locked){
@@ -635,7 +636,7 @@ function answerDrawingQuestion(button,term){
     else if(btn===button)btn.classList.add('wrong');
     btn.disabled=true;
   });
-  document.querySelector('#drawingFeedback').innerHTML=`<div class="feedback"><strong>${correct?'Correct':'Not quite'}.</strong> Callout <strong>${currentDrawingTarget.label}</strong> is ${escapeHtml(term.term)} — ${escapeHtml(term.definition_en)}${answerLanguageMarkup(term)}<button class="drawing-speak secondary" type="button">🔊 Listen</button></div>`;
+  document.querySelector('#drawingFeedback').innerHTML=`<div class="feedback"><strong>${correct?'Correct':'Not quite'}.</strong> Callout <strong>${currentDrawingTarget.label}</strong> is ${escapeHtml(term.term)} — ${escapeHtml(term.definition_en)}${answerLanguageMarkup(term)}<button class="drawing-speak secondary" type="button">Listen</button></div>`;
   document.querySelector('.drawing-speak')?.addEventListener('click',()=>speak(term.term));
 }
 

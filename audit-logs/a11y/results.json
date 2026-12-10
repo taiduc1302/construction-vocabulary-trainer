@@ -1,0 +1,33 @@
+{
+  "origin": "http://127.0.0.1:3000",
+  "results": [
+    {
+      "name": "Onboarding keyboard trap, Escape, return focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Settings file picker keyboard access and navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "320px reflow and empty dictionary",
+      "status": "PASS"
+    },
+    {
+      "name": "320px dark color scheme",
+      "status": "PASS"
+    },
+    {
+      "name": "Forced colors and keyboard focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Reduced-motion process illustration",
+      "status": "PASS"
+    },
+    {
+      "name": "Server fetch error is visible and recoverable",
+      "status": "PASS"
+    }
+  ]
+}

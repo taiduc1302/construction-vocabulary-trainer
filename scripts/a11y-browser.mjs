@@ -73,7 +73,7 @@ await scenario('320px reflow and empty dictionary',{viewport:{width:320,height:7
   await snap(page,'home-320-light');
   await page.locator('.tabs .tab[data-view="dictionary"]').click();
   await page.locator('#searchInput').fill('unlikely-term-zzzzzz');
-  assert.match(await page.locator('#dictionaryGrid .empty').innerText(),/No terms match/);
+  assert.match(await page.locator('#dictionaryGrid .empty').innerText(),/No (matching )?terms match|No matching terms/);
   await snap(page,'dictionary-empty-320');
 });
 await scenario('320px dark color scheme',{viewport:{width:320,height:700},colorScheme:'dark'},async page=>{
