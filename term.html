@@ -24,20 +24,22 @@
   <link rel="icon" href="assets/app-icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="src/styles.css" />
-  <link rel="stylesheet" href="src/visual-sequences.css" />
-  <link rel="stylesheet" href="src/ux.css" />
-  <link rel="stylesheet" href="src/dark.css" />
-  <link rel="stylesheet" href="src/term-page.css" />
-  <link rel="stylesheet" href="src/term-tree.css" />
-  <link rel="stylesheet" href="src/redesign.css" />
-  <link rel="stylesheet" href="src/engineering-explorer.css" />
+  <link rel="stylesheet" href="src/fonts.css" />
+  <link rel="stylesheet" href="src/field-manual.css" />
+  <link rel="stylesheet" href="src/term-visuals.css" />
 </head>
-<body class="term-page-body">
+<body class="app term-page-body">
   <a class="skip-link" href="#termPage">Skip to term content</a>
-  <header class="term-page-topbar">
-    <a href="./" class="term-back">← Construction English</a>
+  <header class="topbar">
+    <div class="brand-block"><a class="brand-home" href="./" aria-label="Construction English, home"><h1>Construction English</h1></a></div>
   </header>
+  <nav class="tabs" aria-label="Main sections">
+    <a class="tab" href="./">Today</a>
+    <a class="tab" href="./?view=practice">Practice</a>
+    <a class="tab active" href="./?view=dictionary" aria-current="page">Dictionary</a>
+    <a class="tab" href="./?view=drawing">Drawings</a>
+    <a class="tab" href="./?view=progress">Progress</a>
+  </nav>
   <main id="termPage" class="term-page" tabindex="-1">
     <div class="term-page-loading" role="status" aria-live="polite">Loading construction term…</div>
   </main>

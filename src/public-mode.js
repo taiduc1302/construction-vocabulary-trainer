@@ -106,7 +106,7 @@ function renderPathCard(){
   host.innerHTML=`
     <div class="path-copy">
       <p class="system-kicker">Your learning path</p>
-      <h2>${escapeHtml(pack.icon)} ${escapeHtml(pack.title)}</h2>
+      <h2>${escapeHtml(pack.title)}</h2>
       <p>${escapeHtml(ROLE_LABELS[profile.role]||'Learner')} · ${escapeHtml(LANGUAGE_LABELS[profile.supportLanguage]||'English')}</p>
       <span>${escapeHtml(pack.description)}</span>
       ${progressMarkup(progress)}
@@ -225,7 +225,7 @@ function openOnboarding(edit=false){
   const refreshRecommendation=()=>{
     const pack=recommendedPack(selection.role,selection.focus);
     document.querySelector('#onboardingRecommendation').innerHTML=pack
-      ?`Recommended: <strong>${escapeHtml(pack.icon)} ${escapeHtml(pack.title)}</strong> · ${pack.term_ids.length} terms`
+      ?`Recommended: <strong>${escapeHtml(pack.title)}</strong> · ${pack.term_ids.length} terms`
       :'';
   };
   overlay.querySelectorAll('[data-choice-type]').forEach(button=>button.addEventListener('click',()=>{

@@ -24,7 +24,7 @@ const end=visuals.indexOf('`,',start+13);
 if(start<0||end<0)throw Error('Canonical duct-bank SVG drawing not found');
 const diagram=visuals.slice(start+13,end);
 if(/<(?:script|foreignObject|image)\b|\bon\w+\s*=|(?:xlink:)?href\s*=|\$\{/i.test(diagram))throw Error('Unsafe or dynamic drawing markup');
-const styleSource=read('src/styles.css');
+const styleSource=read('src/term-visuals.css');
 const requiredClasses=new Set([...diagram.matchAll(/class="([^"]+)"/g)].flatMap(x=>x[1].split(/\s+/)).filter(x=>x.startsWith('tv-')));
 const diagramStyle=(styleSource.match(/\.tv-[^{}]+\{[^{}]*\}/g)||[]).filter(rule=>[...requiredClasses].some(name=>rule.split('{')[0].includes('.'+name))).join('\n');
 if(!diagramStyle.includes('.tv-concrete')||!diagramStyle.includes('.tv-conduit'))throw Error('Missing canonical drawing styles');

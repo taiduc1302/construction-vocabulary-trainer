@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 const index=readFileSync('index.html','utf8');
-const css=readFileSync('src/redesign.css','utf8');
+const css=readFileSync('src/field-manual.css','utf8');
 const app=readFileSync('src/app.js','utf8');
 const termPage=readFileSync('src/term-page.js','utf8');
 const publicMode=readFileSync('src/public-mode.js','utf8');
@@ -25,6 +25,6 @@ assert.match(css,/@media\(max-width:760px\)/,'mobile redesign breakpoint exists'
 assert.match(css,/prefers-reduced-motion/, 'reduced-motion state exists');
 assert.match(css,/forced-colors/, 'forced-colors state exists');
 assert.match(publicMode,/data-packs-close|packsView|switchView\('packs'\)/,'learning pack catalog navigation exists');
-assert.match(sw,/src\/redesign\.css/,'redesign stylesheet is offline precached');
+assert.match(sw,/src\/field-manual\.css/,'interface stylesheet is offline precached');
 
 console.log('Redesign contract OK: restored dictionary actions, learning packs, split view, Today due state, session progress and term diagram controls.');

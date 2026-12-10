@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 const index=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const publicJs=fs.readFileSync(new URL('../src/public-mode.js',import.meta.url),'utf8');
-const publicCss=fs.readFileSync(new URL('../src/public-mode.css',import.meta.url),'utf8');
+const publicCss=fs.readFileSync(new URL('../src/field-manual.css',import.meta.url),'utf8');
 const termHtml=fs.readFileSync(new URL('../term.html',import.meta.url),'utf8');
 const termJs=fs.readFileSync(new URL('../src/term-page.js',import.meta.url),'utf8');
 const app=fs.readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
@@ -15,7 +15,7 @@ for(const id of ['learnerPathCard','learningPackGrid','publicCaptureInput','publ
 assert.match(index,/Construction English for real work/i);
 assert.match(index,/maintainer-only/,'owner GitHub bridge should be hidden behind maintainer mode');
 assert.match(index,/src\/public-mode\.js/);
-assert.match(index,/src\/public-mode\.css/);
+assert.match(index,/src\/field-manual\.css/);
 assert.match(publicJs,/applyPackToFocus/);
 assert.match(publicJs,/startPackSession/);
 assert.match(publicJs,/bindPublicSmart10/,'public Smart 10 must route through the active learning pack');

@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 const root=new URL('../',import.meta.url);
 const read=path=>fs.readFileSync(new URL(path,root),'utf8');
 const index=read('index.html');
-const ux=read('src/ux.css');
-const dark=read('src/dark.css');
-const onboardingCss=read('src/onboarding.css');
+const ux=read('src/field-manual.css');
+const dark=read('src/field-manual.css');
+const onboardingCss=read('src/field-manual.css');
 const ui=read('src/ui-enhancements.js');
 const onboarding=read('src/onboarding.js');
 const app=read('src/app.js');
@@ -34,9 +34,9 @@ for(const action of ['smart10','focus','due','estimator','drawing-label','drawin
   assert.ok(ui.includes(`case '${action}'`),`ui-enhancements.js does not route quick action ${action}`);
 }
 
-assert.ok(index.includes('src/ux.css'),'index.html must load the mobile-first UX stylesheet');
-assert.ok(index.includes('src/dark.css'),'index.html must load automatic dark-theme overrides');
-assert.ok(index.includes('src/onboarding.css'),'index.html must load onboarding styles');
+assert.ok(index.includes('src/field-manual.css'),'index.html must load the mobile-first UX stylesheet');
+assert.ok(index.includes('src/field-manual.css'),'index.html must load automatic dark-theme overrides');
+assert.ok(index.includes('src/field-manual.css'),'index.html must load onboarding styles');
 assert.ok(index.includes('src/ui-enhancements.js'),'index.html must load the UX behavior module');
 assert.ok(index.includes('src/onboarding.js'),'index.html must load onboarding/chat-bridge behavior');
 assert.match(index,/class="practice-settings"/,'advanced practice selectors should live behind Practice settings');

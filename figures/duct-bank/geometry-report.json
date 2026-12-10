@@ -1,0 +1,15 @@
+{
+  "note": "Derived from duct-bank.model.json. Example configuration for illustration only - not a standard.",
+  "config": "3 wide x 2 high",
+  "centreToCentre_mm": 160,
+  "bankWidth_mm": 590,
+  "bankHeight_mm": 430,
+  "trenchWidth_mm": 890,
+  "depthTopOfBank_mm": 918.5,
+  "depthBottomOfBank_mm": 1348.5,
+  "depthTrenchBottom_mm": 1498.5,
+  "bankArea_m2": 0.2537,
+  "ductDisplacementArea_m2": 0.054,
+  "netConcrete_m3_per_m": 0.1997,
+  "trenchExcavation_m3_per_m": 1.3337
+}

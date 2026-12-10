@@ -1,0 +1,98 @@
+/* Colours and line weights of the small per-term diagrams and drawing-challenge sheets.
+   Carried over unchanged from the previous stylesheets; the UI itself is in field-manual.css. */
+.tv-label{font:700 11px system-ui,sans-serif;fill:#244f42;letter-spacing:.03em}
+.tv-small{font:600 8px system-ui,sans-serif;fill:#536c64}
+.tv-line,.tv-plan-line,.tv-table{fill:none;stroke:#526861;stroke-width:2}
+.tv-ground-line{fill:none;stroke:#6b7d70;stroke-width:3}
+.tv-line-heavy{fill:none;stroke:#344f47;stroke-width:4}
+.tv-ground{fill:#d9d1bd}
+.tv-road,.tv-layer-asphalt{fill:#5c6266}
+.tv-dark{fill:#4f5559}
+.tv-pipe{fill:#c7d0cc;stroke:#4e625c;stroke-width:2}
+.tv-pipe-new{fill:#e4a54e;stroke:#875f25;stroke-width:2}
+.tv-pipe-water{fill:#81b7ca;stroke:#396d80;stroke-width:2}
+.tv-pipe-ring,.tv-conduit-big{fill:#f8faf9;stroke:#566a63;stroke-width:5}
+.tv-water{fill:#93c8d8;opacity:.9}
+.tv-water-line{fill:none;stroke:#4b96b0;stroke-width:4;stroke-linecap:round}
+.tv-arrow{fill:#4b96b0}
+.tv-arrow-line,.tv-dimension,.tv-sight,.tv-measure{fill:none;stroke:#45655b;stroke-width:2}
+.tv-structure{fill:#d8ddd8;stroke:#53665f;stroke-width:2}
+.tv-concrete{fill:#d8d8d4;stroke:#777c79;stroke-width:2}
+.tv-conduit circle,.tv-conduit-big{fill:#f7faf9;stroke:#4e7567;stroke-width:4}
+.tv-cable{fill:none;stroke:#bd7c35;stroke-width:4}
+.tv-cut{fill:#f8faf9;stroke:#7c725f;stroke-width:2}
+.tv-steel{fill:#a9b3b6;stroke:#44565c;stroke-width:3}
+.tv-steel-line{fill:none;stroke:#485c61;stroke-width:5}
+.tv-person{fill:#e0aa75}
+.tv-person-line{fill:none;stroke:#435960;stroke-width:4;stroke-linecap:round}
+.tv-pump{fill:#d39a50;stroke:#6d542f;stroke-width:2}
+.tv-hose{fill:none;stroke:#496f78;stroke-width:5}
+.tv-machine{fill:#d5a24c;stroke:#66522f;stroke-width:2}
+.tv-machine-line{fill:none;stroke:#66522f;stroke-width:5}
+.tv-wheel,.tv-mill-drum{fill:#555;stroke:#333;stroke-width:2}
+.tv-bucket{fill:#ba833b;stroke:#66522f;stroke-width:2}
+.tv-fill-layer path{fill:#d2be8f;stroke:#a28f66;stroke-width:1}
+.tv-layer-base{fill:#b8aa82}
+.tv-layer-subbase{fill:#d3c59e}
+.tv-layer-subgrade{fill:#a88462}
+.tv-layer-highlight{fill:#e6c876;stroke:#9f843a;stroke-width:2}
+.tv-stone circle{fill:#7c827f}
+.tv-aggregate-pile{fill:#a8a9a3;stroke:#676b68;stroke-width:2}
+.tv-saw{fill:#c7ccce;stroke:#555f63;stroke-width:4}
+.tv-saw-line{stroke:#737b7e;stroke-width:2}
+.tv-cut-line{stroke:#a43d3d;stroke-width:3;stroke-dasharray:5 4}
+.tv-point-ring{fill:none;stroke:#c77933;stroke-width:5}
+.tv-point{fill:#bc623f}
+.tv-valve{fill:#e8e8e0;stroke:#3b6674;stroke-width:3}
+.tv-old-pavement{fill:#71787b}
+.tv-new-pavement{fill:#343a3d}
+.tv-removed{fill:#eef3f1;stroke:#b05a48;stroke-width:2;stroke-dasharray:5 3}
+.tv-concrete-profile{fill:#c8c9c5;stroke:#696e6c;stroke-width:2}
+.tv-alignment{fill:none;stroke:#475b55;stroke-width:5}
+.tv-station path{stroke:#a15f3d;stroke-width:3}
+.tv-tripod{fill:none;stroke:#555f63;stroke-width:4}
+.tv-instrument{fill:#d7a553;stroke:#5f5036;stroke-width:2}
+.tv-paper{fill:white;stroke:#9dacb3;stroke-width:2}
+.tv-area{fill:#cfe9dd;stroke:#4f816d;stroke-width:2}
+.tv-count circle{fill:#d17855}
+.tv-row-highlight{fill:#e5f3ed}
+.tv-check{fill:none;stroke:#2e815f;stroke-width:4;stroke-linecap:round}
+.tv-x{fill:none;stroke:#a65757;stroke-width:3}
+.tv-envelope{fill:#eef3f5;stroke:#64757d;stroke-width:2}
+.tv-envelope-line{fill:none;stroke:#64757d;stroke-width:2}
+.tv-mask{fill:#edf5f1}
+.construction-sequence>svg{width:100%;height:auto;max-height:240px;border-radius:10px;background:#eef5f2}
+.construction-sequence .sequence-layer{opacity:0;transition:opacity .3s ease}
+.construction-sequence[data-step="1"] .seq-at-1,
+.construction-sequence[data-step="2"] .seq-at-1,
+.construction-sequence[data-step="2"] .seq-at-2,
+.construction-sequence[data-step="3"] .seq-at-1,
+.construction-sequence[data-step="3"] .seq-at-2,
+.construction-sequence[data-step="3"] .seq-at-3{opacity:1}
+.drawing-sheet svg{display:block;width:100%;height:auto;aspect-ratio:2/1}
+.dc-paper{fill:#fff}
+.dc-road-edge{fill:none;stroke:#50585c;stroke-width:4}
+.dc-centerline{fill:none;stroke:#9aa1a5;stroke-width:2;stroke-dasharray:18 12}
+.dc-ditch{fill:none;stroke:#6a806f;stroke-width:4}
+.dc-structure{fill:#d9ddda;stroke:#52645e;stroke-width:3}
+.dc-storm{fill:none;stroke:#527886;stroke-width:8}
+.dc-manhole{fill:#eef2f0;stroke:#52645e;stroke-width:4}
+.dc-culvert{fill:none;stroke:#64747a;stroke-width:11}
+.dc-flow{fill:none;stroke:#4c93aa;stroke-width:3}
+.dc-asphalt{fill:#5d6468}
+.dc-overlay{fill:#2f3639}
+.dc-base{fill:#b2a47c}
+.dc-subbase{fill:#d4c69e}
+.dc-subgrade{fill:#aa8663}
+.dc-curb{fill:#c8c9c5;stroke:#6b716e;stroke-width:3}
+.dc-soil{fill:#ded3b8}
+.dc-trench{fill:#fafbfa;stroke:#857965;stroke-width:3}
+.dc-bedding{fill:#d8bd82;stroke:#a68c55;stroke-width:2}
+.dc-ductbank{fill:#d9d9d4;stroke:#727875;stroke-width:3}
+.dc-conduits circle{fill:#f8faf9;stroke:#4c7165;stroke-width:4}
+.dc-backfill{fill:#cdb889}
+.dc-shoring{fill:none;stroke:#465a5f;stroke-width:6}
+.dc-title{font:700 17px system-ui,sans-serif;fill:#29383e}
+.dc-note{font:500 11px system-ui,sans-serif;fill:#75828a}
+.dc-callout circle{fill:#1c6b52;stroke:white;stroke-width:3}
+.dc-callout text{font:700 14px system-ui,sans-serif;fill:white;text-anchor:middle}
