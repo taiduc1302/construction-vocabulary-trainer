@@ -202,8 +202,9 @@ function renderDictionaryDetail(t){
       <p>${escapeHtml(t.definition_en)}</p>
     </section>
     <div class="dictionary-detail-language">
-      <section><strong>RU</strong><p>${escapeHtml((t.translation_ru||[]).join(', '))}</p></section>
-      <section><strong>VI</strong><p>${escapeHtml((t.translation_vi||[]).join(', '))}</p></section>
+      <section class="translation-ru"><strong>RU</strong><p lang="ru">${escapeHtml((t.translation_ru||[]).join(', '))}</p></section>
+      <section class="translation-uk"><strong>UA</strong><p lang="uk">${escapeHtml((t.translation_uk||[]).join(', '))}</p></section>
+      <section class="translation-vi"><strong>VI</strong><p lang="vi">${escapeHtml((t.translation_vi||[]).join(', '))}</p></section>
     </div>
     <section>
       <p class="dictionary-detail-label">Example</p>
@@ -266,7 +267,9 @@ function renderDictionary(){
     node.querySelector('.definition').textContent=t.definition_en;
     node.querySelector('.ru-text').textContent=t.translation_ru.join(', ');
     node.querySelector('.vi-text').textContent=t.translation_vi.join(', ');
+    node.querySelector('.uk-text').textContent=(t.translation_uk||[]).join(', ');
     node.querySelector('.ru-explanation').textContent=t.explanation_ru;
+    node.querySelector('.uk-explanation').textContent=t.explanation_uk||'';
     node.querySelector('.related-text').textContent=`Related: ${t.related_terms?.length?t.related_terms.join(', '):'—'}`;
     node.querySelector('.mistakes-text').textContent=t.common_mistakes?.length?`Watch out: ${t.common_mistakes.join(' ')}`:'No common mistake note yet.';
     node.querySelector('.example-text').textContent=t.example_en;
@@ -455,7 +458,8 @@ function renderChoiceQuestion({t,prompt,answer,mode,options,extra='',compareWith
 }
 
 function renderTypedQuestion(t){
-  const recallPrompt=pickTypedPrompt(t);
+  // A translation prompt is asked only in the learner's own support language.
+  const recallPrompt=pickTypedPrompt(t,Math.random,loadProfile()?.supportLanguage||'en');
   currentQuestion={term:t,answer:t.term,mode:'typed',compareWith:null,promptKind:recallPrompt.kind};
   markSessionTerm(t);
   els.quiz.dataset.answered='no';
@@ -530,6 +534,7 @@ function makeQuestion(){
     t=pickPracticeTerm(pool);
     if(mode==='en-ru'){prompt=`What does “${t.term}” mean in Russian?`;answer=t.translation_ru[0];field=x=>x.translation_ru[0]}
     else if(mode==='ru-en'){prompt=`What is the English term for “${t.translation_ru[0]}”?`;answer=t.term;field=x=>x.term}
+    else if(mode==='uk-en'){prompt=`What is the English construction term for “${t.translation_uk[0]}”?`;answer=t.term;field=x=>x.term}
     else if(mode==='vi-en'){prompt=`What is the English construction term for “${t.translation_vi[0]}”?`;answer=t.term;field=x=>x.term}
     else if(mode==='definition'){prompt=maskDefinitionAnswer(t);answer=t.term;field=x=>x.term}
     else if(mode==='scenario'){prompt=t.scenario;answer=t.term;field=x=>x.term}

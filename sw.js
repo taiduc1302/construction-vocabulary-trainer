@@ -1,4 +1,4 @@
-const CACHE='construction-vocab-v30';
+const CACHE='construction-vocab-v31';
 const ASSETS=[
   './',
   './index.html',

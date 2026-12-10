@@ -33,10 +33,10 @@ Rules:
 - Maintainer Mode may expose the repository-aware ChatGPT bridge, Vocabulary Inbox, and global Focus. These controls must remain hidden in default Learner Mode.
 - New public term pages must use generic educational content already stored in the vocabulary and must not expose confidential project context.
 - The public "Explain with ChatGPT" prompt is generic and must not instruct another user to modify this repository.
-- Learner support languages currently implemented are English-only, Russian support, and Vietnamese support. Do not offer untranslated languages as if full support exists.
+- Learner support languages currently implemented are English-only, Russian support, Ukrainian support, and Vietnamese support. Do not offer untranslated languages as if full support exists.
 - Keep the public learner UX useful without authentication or a backend; account sync can be a later product layer.
 - Pack progress is derived from the canonical spaced-repetition state. Do not create a second progress store just for packs.
-- Public work-term lookup must remain multilingual and tolerant of partial input: canonical term, legitimate aliases, drawing labels, Russian/Vietnamese translations and definition text may be used for ranking. Exact matches should still win.
+- Public work-term lookup must remain multilingual and tolerant of partial input: canonical term, legitimate aliases, drawing labels, Russian/Ukrainian/Vietnamese translations and definition text may be used for ranking. Exact matches should still win.
 - Search normalization must preserve Unicode letters/diacritics; do not regress to ASCII-only matching.
 - Progress export/import must carry learner profile and personal My Words in addition to quiz/spaced-repetition state, while remaining backward-compatible with older progress exports.
 - A learner answer should notify the public UI so visible pack progress updates without requiring a page reload.
@@ -99,6 +99,8 @@ Every full card must include:
 - `definition_en`;
 - `explanation_ru` — practical explanation, not only literal translation;
 - `translation_ru` — non-empty array;
+- `explanation_uk` — the same explanation in standard Ukrainian (no ы, э, ё, ъ);
+- `translation_uk` — non-empty array;
 - `translation_vi` — non-empty array;
 - `example_en` — realistic construction sentence;
 - `scenario` — recall clue;
@@ -117,6 +119,7 @@ For normal new vocabulary, append to `data/terms-expansion.json` and add the dia
 - Do not fabricate code requirements, prices, dimensions, project facts or bid assumptions.
 - Distinguish confusing concepts explicitly (`RFI/RFQ`, `allowance/contingency`, `subgrade/subbase`, etc.).
 - Russian should sound natural to a Russian-speaking construction professional.
+- Ukrainian must be standard Ukrainian as used in construction, not transliterated Russian; where the Russian text keeps an English trade word in Latin letters, keep it the same way.
 - Vietnamese should use practical modern construction wording.
 - `scenario` must not reveal the answer term or an obvious grammatical variant.
 - Fill practice requires a source sentence containing the exact canonical term. If natural `example_en` intentionally uses an inflected form, add an exercise-only override to `data/fill-examples.json` instead of making the example unnatural.
@@ -213,7 +216,7 @@ Rules:
 - Focus, Due, Weak and New are **strict scopes**; never silently substitute unrelated terms after filtering.
 - Smart/Focus may use adaptive weighting.
 - Typed recall normalizes punctuation, hyphens, capitalization and spacing and accepts only legitimate aliases.
-- Typed active recall may use Russian, Vietnamese, definition, scenario or drawing-label prompts. Prompt generation must avoid leaking the canonical answer.
+- Typed active recall may use the learner's support language (Russian, Ukrainian or Vietnamese), definition, scenario or drawing-label prompts. Prompt generation must avoid leaking the canonical answer.
 - Drawing-abbreviation mode must keep the project-legend warning visible.
 - Estimator mode must only use challenges whose linked term is inside the current practice pool.
 - Multiple-choice options must be unique and should provide four choices when possible.

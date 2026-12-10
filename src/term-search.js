@@ -26,7 +26,7 @@ function searchableAliases(term){
 }
 
 function translations(term){
-  return cleanStrings([...(term?.translation_ru||[]),...(term?.translation_vi||[])]);
+  return cleanStrings([...(term?.translation_ru||[]),...(term?.translation_uk||[]),...(term?.translation_vi||[])]);
 }
 
 export function findExactVocabularyTerm(terms,value){

@@ -34,10 +34,10 @@ assert.ok(Math.abs(report.netConcrete_m3_per_m-net)<1e-3,'net concrete per metre
 assert.ok(Math.abs(net*40-7.99)<0.02,'lesson step 7 expects about 7.99 m3 for a 40 m run');
 assert.match(lesson,/7\.99/,'lesson states the worked concrete volume');
 
-// 3. Parts: stable numbers, three languages, a definition and an estimating note each.
+// 3. Parts: stable numbers, four languages, a definition and an estimating note each.
 assert.equal(new Set(parts.map(part=>part.n)).size,parts.length,'callout numbers are unique');
 for(const part of parts){
-  for(const field of ['id','n','en','ru','vi','def_en','def_ru','def_vi','est'])assert.ok(part[field],`part ${part.id} is missing ${field}`);
+  for(const field of ['id','n','en','ru','uk','vi','def_en','def_ru','def_uk','def_vi','est'])assert.ok(part[field],`part ${part.id} is missing ${field}`);
   assert.ok(Array.isArray(part.abbr),`part ${part.id} needs drawing abbreviations`);
 }
 
@@ -96,4 +96,4 @@ for(const asset of ['./explorer.html','./lesson.html','./figures/duct-bank/figur
   assert.ok(existsSync(asset),`missing file: ${asset}`);
 }
 
-console.log('Duct Bank system OK: sourced model, consistent geometry, 15 trilingual parts drawn in 5 figures, dictionary wiring, Explorer study mode, nine-step lesson and offline assets.');
+console.log('Duct Bank system OK: sourced model, consistent geometry, 15 parts in four languages drawn in 5 figures, dictionary wiring, Explorer study mode, nine-step lesson and offline assets.');

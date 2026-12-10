@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Five drawings of one duct bank: section, cutaway, profile, spacer and coupling detail, build sequence. Tap a part to name it in English, Russian or Vietnamese.">
+<meta name="description" content="Five drawings of one duct bank: section, cutaway, profile, spacer and coupling detail, build sequence. Tap a part to name it in English, Russian, Ukrainian or Vietnamese.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Construction English">
 <meta property="og:title" content="Duct bank Explorer · Construction English">
-<meta property="og:description" content="Five drawings of one duct bank: section, cutaway, profile, spacer and coupling detail, build sequence. Tap a part to name it in English, Russian or Vietnamese.">
+<meta property="og:description" content="Five drawings of one duct bank: section, cutaway, profile, spacer and coupling detail, build sequence. Tap a part to name it in English, Russian, Ukrainian or Vietnamese.">
 <meta property="og:image" content="https://taiduc1302.github.io/construction-vocabulary-trainer/assets/promo/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -125,7 +125,7 @@
     <button id="mExplore" aria-pressed="true">Explore</button><button id="mStudy" aria-pressed="false">Study</button>
   </div>
   <div class="cea-seg" role="group" aria-label="Support language">
-    <button data-lang="ru" aria-pressed="true">RU</button><button data-lang="vi" aria-pressed="false">VI</button><button data-lang="en" aria-pressed="false">EN only</button>
+    <button data-lang="ru" aria-pressed="false">RU</button><button data-lang="uk" aria-pressed="false">UA</button><button data-lang="vi" aria-pressed="false">VI</button><button data-lang="en" aria-pressed="false">EN only</button>
   </div>
 </header>
 
@@ -187,18 +187,22 @@ const FIGS = [
   { id:'longitudinal', n:'Fig. 3', t:'Along the run' }, { id:'detail', n:'Fig. 4', t:'Spacers and couplings' }, { id:'sequence', n:'Fig. 5', t:'Build sequence' },
 ];
 const SEQ = [
-  { verb:'excavate', t:'Excavate the trench', d:'Dig to the line and depth on the drawings. Walls are sloped or shored as the depth and soil require.', ru:'Отрыть траншею по оси и на проектную глубину.', vi:'Đào mương đúng tuyến và đúng độ sâu thiết kế.' },
-  { verb:'grade · bed', t:'Prepare the trench bottom', d:'Level and compact the base so the ducts will sit on an even grade.', ru:'Выровнять и уплотнить основание.', vi:'San phẳng và đầm chặt đáy mương.' },
-  { verb:'set · lay', t:'Set base spacers, lay the first tier', d:'Base spacers lift the bottom row off the floor. Ducts are joined as they are laid.', ru:'Установить нижние спейсеры и уложить первый ряд труб.', vi:'Đặt đệm đế và rải hàng ống thứ nhất.' },
-  { verb:'stack · tie down', t:'Add spacers and the next tier, then tie down', d:'Joints are staggered between rows. The assembly is secured so empty ducts cannot float in wet concrete.', ru:'Добавить промежуточные спейсеры и следующий ряд; закрепить от всплытия.', vi:'Thêm đệm trung gian và hàng ống kế tiếp; neo chống nổi.' },
-  { verb:'inspect · pour', t:'Inspect, then place concrete', d:'Many owners inspect spacing and supports before the pour. Concrete is placed so it flows under and between the ducts.', ru:'Предъявить к осмотру, затем уложить бетон.', vi:'Nghiệm thu, sau đó đổ bê tông.' },
-  { verb:'cure', t:'Finish and cure the encasement', d:'The concrete gains strength before any load or compaction goes on top.', ru:'Выдержать бетон до набора прочности.', vi:'Bảo dưỡng bê tông cho đủ cường độ.' },
-  { verb:'tape · backfill · compact', t:'Lay warning tape and backfill in lifts', d:'Backfill goes in layers, each one compacted. The tape sits above the bank where a future excavator meets it first.', ru:'Уложить сигнальную ленту, засыпать и уплотнить слоями.', vi:'Rải băng cảnh báo, lấp và đầm theo từng lớp.' },
-  { verb:'restore · proof', t:'Restore the surface, prove the ducts', d:'A mandrel is pulled through every duct to prove it is clear. A pull string is left inside and the ends are capped.', ru:'Восстановить покрытие; проверить трубы калибром, оставить шнур.', vi:'Hoàn trả mặt đường; thông ống bằng mandrel, để lại dây mồi.' },
+  { verb:'excavate', t:'Excavate the trench', d:'Dig to the line and depth on the drawings. Walls are sloped or shored as the depth and soil require.', ru:'Отрыть траншею по оси и на проектную глубину.', uk:'Відрити траншею по осі та на проєктну глибину.', vi:'Đào mương đúng tuyến và đúng độ sâu thiết kế.' },
+  { verb:'grade · bed', t:'Prepare the trench bottom', d:'Level and compact the base so the ducts will sit on an even grade.', ru:'Выровнять и уплотнить основание.', uk:'Вирівняти й ущільнити основу.', vi:'San phẳng và đầm chặt đáy mương.' },
+  { verb:'set · lay', t:'Set base spacers, lay the first tier', d:'Base spacers lift the bottom row off the floor. Ducts are joined as they are laid.', ru:'Установить нижние спейсеры и уложить первый ряд труб.', uk:'Встановити нижні спейсери та укласти перший ряд труб.', vi:'Đặt đệm đế và rải hàng ống thứ nhất.' },
+  { verb:'stack · tie down', t:'Add spacers and the next tier, then tie down', d:'Joints are staggered between rows. The assembly is secured so empty ducts cannot float in wet concrete.', ru:'Добавить промежуточные спейсеры и следующий ряд; закрепить от всплытия.', uk:'Додати проміжні спейсери та наступний ряд; закріпити від спливання.', vi:'Thêm đệm trung gian và hàng ống kế tiếp; neo chống nổi.' },
+  { verb:'inspect · pour', t:'Inspect, then place concrete', d:'Many owners inspect spacing and supports before the pour. Concrete is placed so it flows under and between the ducts.', ru:'Предъявить к осмотру, затем уложить бетон.', uk:'Показати інспектору, потім укласти бетон.', vi:'Nghiệm thu, sau đó đổ bê tông.' },
+  { verb:'cure', t:'Finish and cure the encasement', d:'The concrete gains strength before any load or compaction goes on top.', ru:'Выдержать бетон до набора прочности.', uk:'Витримати бетон до набору міцності.', vi:'Bảo dưỡng bê tông cho đủ cường độ.' },
+  { verb:'tape · backfill · compact', t:'Lay warning tape and backfill in lifts', d:'Backfill goes in layers, each one compacted. The tape sits above the bank where a future excavator meets it first.', ru:'Уложить сигнальную ленту, засыпать и уплотнить слоями.', uk:'Укласти сигнальну стрічку, засипати й ущільнити шарами.', vi:'Rải băng cảnh báo, lấp và đầm theo từng lớp.' },
+  { verb:'restore · proof', t:'Restore the surface, prove the ducts', d:'A mandrel is pulled through every duct to prove it is clear. A pull string is left inside and the ends are capped.', ru:'Восстановить покрытие; проверить трубы калибром, оставить шнур.', uk:'Відновити покриття; перевірити труби калібром, залишити шнур.', vi:'Hoàn trả mặt đường; thông ống bằng mandrel, để lại dây mồi.' },
 ];
 const CORE = { crossSection:'70 100 940 1000', axonometric:'330 80 1090 1060', longitudinal:'320 170 1070 560', detail:'40 110 1420 720' };  // phone: drawing only, names come from the list
 const THIN = ['warning-tape', 'pull-string', 'tie-down', 'trench'], phone = () => matchMedia('(max-width:700px)').matches;
-const S = { fig:'crossSection', sel:null, lang:'ru', labels:true, labelLang:'en', mode:'explore', step:0, vb:null, base:null, study:null };
+const START_LANG = (() => { const ok = ['en', 'ru', 'uk', 'vi'], q = new URLSearchParams(location.search).get('lang'); if (ok.includes(q)) return q;
+  try { const p = JSON.parse(localStorage.getItem('construction-vocab-learner-profile-v1') || 'null'); if (p && ok.includes(p.supportLanguage)) return p.supportLanguage; } catch (e) {}
+  const n = (navigator.language || '').slice(0, 2).toLowerCase(); return ['ru', 'uk', 'vi'].includes(n) ? n : 'en'; })();  // URL, then the learner's saved choice, then the browser's language
+const LL = { en:'EN', ru:'RU', uk:'UA', vi:'VI' };
+const S = { fig:'crossSection', sel:null, lang:START_LANG, labels:true, labelLang:'en', mode:'explore', step:0, vb:null, base:null, study:null };
 const $ = s => document.querySelector(s), canvas = $('#canvas'), panel = $('#panel'), list = $('#list');
 const dark = () => false;  // figures keep the light drawing style in both colour schemes
 const PART_TERM = { surface:'pavement-restoration', 'granular-base':'crushed-granular-base', backfill:'backfill', concrete:'concrete-encasement', duct:'conduit', 'intermediate-spacer':'intermediate-interlock-spacer', 'base-spacer':'base-spacer', bedding:'bedding', 'pull-string':'pull-string', coupling:'duct-coupling', trench:'trench', manhole:'manhole' };
@@ -252,7 +256,7 @@ function side() {
   const here = S.fig === 'sequence' ? new Set(PARTS.map(p => p.id)) : present();
   const p = S.sel && byId[S.sel];
   panel.innerHTML = p ? `<div class="x-card"><h2><span class="num">${p.n}</span>${p.en}</h2>
-    <dl class="tr">${S.lang !== 'en' ? `<dt>${S.lang.toUpperCase()}</dt><dd lang="${S.lang}">${p[S.lang]}</dd>` : ''}<dt>DWG</dt><dd class="cea-mono">${p.abbr.join(' · ')} <span style="color:var(--cea-ink-3);font-size:var(--cea-t-12)">check the legend</span></dd></dl>
+    <dl class="tr">${S.lang !== 'en' ? `<dt>${LL[S.lang]}</dt><dd lang="${S.lang}">${p[S.lang]}</dd>` : ''}<dt>DWG</dt><dd class="cea-mono">${p.abbr.join(' · ')} <span style="color:var(--cea-ink-3);font-size:var(--cea-t-12)">check the legend</span></dd></dl>
     <p class="def">${p.def_en}</p>${S.lang !== 'en' ? `<p class="def2" lang="${S.lang}">${p['def_' + S.lang]}</p>` : ''}
     <h3>For the estimate</h3><p class="est">${p.est}</p>${PART_TERM[p.id] ? `<p style="margin-top:14px"><a class="cea-btn" href="term.html?term=${PART_TERM[p.id]}">Open the term</a></p>` : ''}</div>`
     : `<div class="x-card"><div class="cea-eyebrow">Select a part</div><h2 style="margin-top:10px">Fifteen words, one trench</h2><p class="def" style="margin-top:12px">Every number means the same part in every figure. Pick one here or on the drawing, then switch figures to see it from another side.</p></div>`;
@@ -321,14 +325,14 @@ function pan(svg) {
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.fig = b.dataset.fig; if (S.mode === 'study') S.study = null; draw(); });
 $('#tabs').addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const i = FIGS.findIndex(f => f.id === S.fig), n = (i + (e.key === 'ArrowRight' ? 1 : FIGS.length - 1)) % FIGS.length; S.fig = FIGS[n].id; if (S.mode === 'study') S.study = null; draw(); $('#tabs').children[n].focus(); });
 $('#mExplore').onclick = () => setMode('explore'); $('#mStudy').onclick = () => setMode('study');
-document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { S.lang = b.dataset.lang; document.querySelectorAll('[data-lang]').forEach(x => x.setAttribute('aria-pressed', x === b)); if (S.labelLang !== 'en') { S.labelLang = S.lang; } $('#tLang').textContent = 'Label language: ' + S.labelLang.toUpperCase(); draw(); });
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { S.lang = b.dataset.lang; document.querySelectorAll('[data-lang]').forEach(x => x.setAttribute('aria-pressed', x === b)); if (S.labelLang !== 'en') { S.labelLang = S.lang; } $('#tLang').textContent = 'Label language: ' + LL[S.labelLang]; draw(); });
 $('#tLabels').onclick = e => { S.labels = !S.labels; e.target.setAttribute('aria-pressed', S.labels); e.target.textContent = S.labels ? 'Names on' : 'Names off'; draw(); };
-$('#tLang').onclick = e => { S.labelLang = S.labelLang === 'en' && S.lang !== 'en' ? S.lang : 'en'; e.target.setAttribute('aria-pressed', S.labelLang !== 'en'); e.target.textContent = 'Label language: ' + S.labelLang.toUpperCase(); draw(); };
+$('#tLang').onclick = e => { S.labelLang = S.labelLang === 'en' && S.lang !== 'en' ? S.lang : 'en'; e.target.setAttribute('aria-pressed', S.labelLang !== 'en'); e.target.textContent = 'Label language: ' + LL[S.labelLang]; draw(); };
 $('#zIn').onclick = () => zoom(.7); $('#zOut').onclick = () => zoom(1 / .7); $('#zFit').onclick = () => { S.vb = [...S.base]; setVB(canvas.querySelector('svg')); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.mode === 'explore') select(null); });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(draw, 150); });
 const q = new URLSearchParams(location.search);
-if (q.get('fig')) S.fig = q.get('fig'); if (q.get('sel')) S.sel = q.get('sel'); if (q.get('step')) S.step = +q.get('step'); if (q.get('lang')) { S.lang = q.get('lang'); document.querySelectorAll('[data-lang]').forEach(x => x.setAttribute('aria-pressed', x.dataset.lang === S.lang)); }
+if (q.get('fig')) S.fig = q.get('fig'); if (q.get('sel')) S.sel = q.get('sel'); if (q.get('step')) S.step = +q.get('step'); document.querySelectorAll('[data-lang]').forEach(x => x.setAttribute('aria-pressed', x.dataset.lang === S.lang));
 if (q.get('mode') === 'study') setMode('study'); else draw();
 })();
 </script>

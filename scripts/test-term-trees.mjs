@@ -83,7 +83,7 @@ assert.ok(validateTermTrees(cyclic,terms).some(message=>message.includes('cycle'
 for(const file of ["./src/term-tree.js","./src/field-manual.css","./data/term-trees.json"]){
   assert.ok(sw.includes("'"+file+"'"),file+' must be cached for offline term pages');
 }
-assert.ok(sw.includes("const CACHE='construction-vocab-v30'"),'new content must bump PWA cache');
+assert.ok(sw.includes("const CACHE='construction-vocab-v31'"),'new content must bump PWA cache');
 assert.ok(detail.includes('src/field-manual.css'),'term detail must load tree styles');
 assert.ok(home.includes('src/field-manual.css'),'home explorer must load tree styles');
 assert.ok(termPage.includes("fetchJson('data/term-trees.json')"),'term detail loads curated tree data');

@@ -1,20 +1,253 @@
 {
-  "_readme": "Component vocabulary for the Duct Bank figures. n = callout number, stable across all figures. RU and VI need review by a native-speaking construction professional before release.",
+  "_readme": "Component vocabulary for the Duct Bank figures. n = callout number, stable across all figures. RU, UK and VI need review by a native-speaking construction professional before release.",
   "parts": [
-    {"id":"surface","n":1,"en":"surface restoration","ru":"восстановление покрытия","vi":"hoàn trả mặt đường","abbr":["REST.","A/C"],"def_en":"The pavement, sidewalk or landscaping rebuilt over the trench after backfilling.","def_ru":"Покрытие, тротуар или благоустройство, восстановленные над траншеей после засыпки.","def_vi":"Mặt đường, vỉa hè hoặc cảnh quan được làm lại phía trên mương sau khi lấp.","est":"Usually its own pay item (m² or lump sum). Check the restoration width: it is often wider than the trench."},
-    {"id":"granular-base","n":2,"en":"granular base","ru":"щебёночное основание","vi":"lớp móng cấp phối","abbr":["GBC","GRAN."],"def_en":"Compacted crushed gravel under the pavement that spreads the load.","def_ru":"Уплотнённый щебень под покрытием, распределяющий нагрузку.","def_vi":"Lớp đá dăm đầm chặt dưới mặt đường để phân tán tải trọng.","est":"Measured by area and thickness, or by tonne. Part of restoration, not of the duct bank item, unless the contract says so."},
-    {"id":"backfill","n":3,"en":"backfill","ru":"обратная засыпка","vi":"đất lấp lại","abbr":["B/F"],"def_en":"Material placed and compacted in layers (lifts) to refill the trench above the duct bank.","def_ru":"Материал, уложенный и уплотнённый слоями для засыпки траншеи над кабельным блоком.","def_vi":"Vật liệu được đổ và đầm theo từng lớp để lấp lại mương phía trên khối ống.","est":"Native or imported? Imported backfill adds supply, trucking and disposal of the excavated soil."},
-    {"id":"warning-tape","n":4,"en":"warning tape","ru":"сигнальная лента","vi":"băng cảnh báo","abbr":["WARN. TAPE"],"def_en":"A bright buried tape above the duct bank that warns future excavators before they reach it.","def_ru":"Яркая лента, уложенная в грунт над блоком; предупреждает тех, кто будет копать позже.","def_vi":"Dải băng màu sáng chôn phía trên khối ống để cảnh báo người đào sau này.","est":"Low cost, easy to forget. Count it per metre of trench, and per row if the bank is wide."},
-    {"id":"concrete","n":5,"en":"concrete encasement","ru":"бетонная обойма","vi":"lớp bê tông bọc ống","abbr":["C.E.","CONC. ENC."],"def_en":"Concrete placed around the ducts to protect them and hold them in position.","def_ru":"Бетон, уложенный вокруг труб для их защиты и фиксации в проектном положении.","def_vi":"Bê tông đổ bao quanh các ống để bảo vệ và giữ ống đúng vị trí.","est":"Volume = (bank width × bank height − area of the ducts) × length. Add waste. Check strength, colour and pour method in the spec."},
-    {"id":"duct","n":6,"en":"duct (conduit)","ru":"труба кабельной канализации","vi":"ống luồn cáp","abbr":["DB2","PVC","Ø"],"def_en":"A pipe that cables are pulled through. On utility drawings it is usually called a duct; in building electrical work, a conduit.","def_ru":"Труба, через которую протягивают кабель. На чертежах сетей — duct, в электрике зданий — conduit.","def_vi":"Ống để kéo cáp qua. Trên bản vẽ hạ tầng thường gọi là duct; trong điện công trình gọi là conduit.","est":"Length of ONE duct = run length. Total duct = run length × number of ducts. Do not confuse metres of bank with metres of duct."},
-    {"id":"intermediate-spacer","n":7,"en":"intermediate spacer","ru":"промежуточный спейсер","vi":"đệm trung gian","abbr":["SPCR"],"def_en":"A spacer that sits on the lower row of ducts and carries the next row at the set separation.","def_ru":"Прокладка, которая ставится на нижний ряд труб и держит следующий ряд на заданном расстоянии.","def_vi":"Miếng đệm đặt trên hàng ống dưới và đỡ hàng ống kế tiếp theo khoảng cách quy định.","est":"Count = spacer locations × (rows − 1). Often incidental to the duct bank price; confirm in the payment clause."},
-    {"id":"base-spacer","n":8,"en":"base spacer","ru":"опорный (нижний) спейсер","vi":"đệm đế","abbr":["SPCR"],"def_en":"The bottom spacer. It lifts the first row of ducts off the trench bottom so concrete can flow underneath.","def_ru":"Нижняя прокладка: поднимает первый ряд труб над дном траншеи, чтобы бетон прошёл под трубы.","def_vi":"Miếng đệm dưới cùng, nâng hàng ống đầu tiên khỏi đáy mương để bê tông chảy xuống dưới ống.","est":"Count = run length ÷ spacer interval + 1, per run. The interval comes from the utility standard or manufacturer."},
-    {"id":"bedding","n":9,"en":"bedding","ru":"подготовка дна (выравнивающий слой)","vi":"lớp đệm đáy mương","abbr":["BED."],"def_en":"A levelled layer on the trench bottom that gives the duct bank an even, firm support.","def_ru":"Выровненный слой на дне траншеи, дающий блоку ровную и прочную опору.","def_vi":"Lớp vật liệu san phẳng ở đáy mương, tạo nền đỡ đều và chắc cho khối ống.","est":"Not every standard asks for it. If shown, it is a separate thickness of imported material across the trench width."},
-    {"id":"native","n":10,"en":"native soil","ru":"естественный грунт","vi":"đất tự nhiên","abbr":["EXIST. GROUND","O.G."],"def_en":"The original, undisturbed ground that the trench is cut into.","def_ru":"Исходный ненарушенный грунт, в котором вырыта траншея.","def_vi":"Nền đất nguyên trạng, chưa bị xáo trộn, nơi đào mương.","est":"Soil type drives excavation production, shoring and whether the material can be reused as backfill."},
-    {"id":"pull-string","n":11,"en":"pull string","ru":"протяжной шнур","vi":"dây mồi kéo cáp","abbr":["PULL STR.","P.S."],"def_en":"A light line left inside an empty duct so the cable crew can pull in a rope and then the cable.","def_ru":"Лёгкий шнур, оставленный в пустой трубе, чтобы затем протянуть трос и кабель.","def_vi":"Sợi dây nhẹ để lại trong ống trống, dùng để kéo dây thừng rồi kéo cáp.","est":"One per duct, slightly longer than the duct. Often specified with a minimum strength."},
-    {"id":"coupling","n":12,"en":"coupling","ru":"соединительная муфта","vi":"khớp nối ống","abbr":["CPLG"],"def_en":"The fitting, or the bell end of the duct itself, that joins two lengths of duct.","def_ru":"Фитинг или раструб самой трубы, соединяющий два отрезка.","def_vi":"Phụ kiện, hoặc chính đầu loe của ống, dùng để nối hai đoạn ống.","est":"Bell-end duct needs no separate coupling on straight runs. Count loose couplings at cut lengths, bends and repairs."},
-    {"id":"tie-down","n":13,"en":"tie-down","ru":"крепление от всплытия","vi":"neo chống nổi","abbr":["HOLD-DOWN"],"def_en":"Anchoring that stops the empty ducts from floating up while wet concrete is placed.","def_ru":"Крепление, не дающее пустым трубам всплыть при укладке бетонной смеси.","def_vi":"Neo giữ để các ống rỗng không bị nổi lên khi đổ bê tông ướt.","est":"Means and methods: rarely drawn, but it costs labour and material. Ask how the crew holds the ducts down."},
-    {"id":"trench","n":14,"en":"trench wall","ru":"стенка траншеи","vi":"vách mương","abbr":["TR."],"def_en":"The side of the excavation. It may be vertical with shoring, or sloped back, depending on depth and soil.","def_ru":"Боковая поверхность выемки: вертикальная с креплением или с откосом — зависит от глубины и грунта.","def_vi":"Mặt bên của hố đào: thẳng đứng có chống đỡ hoặc đào taluy, tuỳ độ sâu và loại đất.","est":"Excavation volume = trench width × depth × length for vertical walls. Sloped walls and shoring change both volume and cost."},
-    {"id":"manhole","n":15,"en":"manhole wall","ru":"стенка кабельного колодца","vi":"vách hố ga cáp","abbr":["MH","VAULT"],"def_en":"The wall of the underground chamber where ducts end and cables are pulled, spliced or turned.","def_ru":"Стенка подземной камеры, где заканчиваются трубы и где протягивают, соединяют или поворачивают кабель.","def_vi":"Vách của buồng ngầm nơi các ống kết thúc và cáp được kéo, nối hoặc đổi hướng.","est":"Each chamber is its own pay item. The duct bank length is usually measured between chamber walls."}
+    {
+      "id": "surface",
+      "n": 1,
+      "en": "surface restoration",
+      "ru": "восстановление покрытия",
+      "uk": "відновлення покриття",
+      "vi": "hoàn trả mặt đường",
+      "abbr": [
+        "REST.",
+        "A/C"
+      ],
+      "def_en": "The pavement, sidewalk or landscaping rebuilt over the trench after backfilling.",
+      "def_ru": "Покрытие, тротуар или благоустройство, восстановленные над траншеей после засыпки.",
+      "def_uk": "Покриття, тротуар або благоустрій, відновлені над траншеєю після засипки.",
+      "def_vi": "Mặt đường, vỉa hè hoặc cảnh quan được làm lại phía trên mương sau khi lấp.",
+      "est": "Usually its own pay item (m² or lump sum). Check the restoration width: it is often wider than the trench."
+    },
+    {
+      "id": "granular-base",
+      "n": 2,
+      "en": "granular base",
+      "ru": "щебёночное основание",
+      "uk": "щебенева основа",
+      "vi": "lớp móng cấp phối",
+      "abbr": [
+        "GBC",
+        "GRAN."
+      ],
+      "def_en": "Compacted crushed gravel under the pavement that spreads the load.",
+      "def_ru": "Уплотнённый щебень под покрытием, распределяющий нагрузку.",
+      "def_uk": "Ущільнений щебінь під покриттям, що розподіляє навантаження.",
+      "def_vi": "Lớp đá dăm đầm chặt dưới mặt đường để phân tán tải trọng.",
+      "est": "Measured by area and thickness, or by tonne. Part of restoration, not of the duct bank item, unless the contract says so."
+    },
+    {
+      "id": "backfill",
+      "n": 3,
+      "en": "backfill",
+      "ru": "обратная засыпка",
+      "uk": "зворотна засипка",
+      "vi": "đất lấp lại",
+      "abbr": [
+        "B/F"
+      ],
+      "def_en": "Material placed and compacted in layers (lifts) to refill the trench above the duct bank.",
+      "def_ru": "Материал, уложенный и уплотнённый слоями для засыпки траншеи над кабельным блоком.",
+      "def_uk": "Матеріал, укладений і ущільнений шарами для засипки траншеї над кабельним блоком.",
+      "def_vi": "Vật liệu được đổ và đầm theo từng lớp để lấp lại mương phía trên khối ống.",
+      "est": "Native or imported? Imported backfill adds supply, trucking and disposal of the excavated soil."
+    },
+    {
+      "id": "warning-tape",
+      "n": 4,
+      "en": "warning tape",
+      "ru": "сигнальная лента",
+      "uk": "сигнальна стрічка",
+      "vi": "băng cảnh báo",
+      "abbr": [
+        "WARN. TAPE"
+      ],
+      "def_en": "A bright buried tape above the duct bank that warns future excavators before they reach it.",
+      "def_ru": "Яркая лента, уложенная в грунт над блоком; предупреждает тех, кто будет копать позже.",
+      "def_uk": "Яскрава стрічка, укладена в ґрунт над блоком; попереджає тих, хто копатиме пізніше.",
+      "def_vi": "Dải băng màu sáng chôn phía trên khối ống để cảnh báo người đào sau này.",
+      "est": "Low cost, easy to forget. Count it per metre of trench, and per row if the bank is wide."
+    },
+    {
+      "id": "concrete",
+      "n": 5,
+      "en": "concrete encasement",
+      "ru": "бетонная обойма",
+      "uk": "бетонна обойма",
+      "vi": "lớp bê tông bọc ống",
+      "abbr": [
+        "C.E.",
+        "CONC. ENC."
+      ],
+      "def_en": "Concrete placed around the ducts to protect them and hold them in position.",
+      "def_ru": "Бетон, уложенный вокруг труб для их защиты и фиксации в проектном положении.",
+      "def_uk": "Бетон, укладений навколо труб для їх захисту та фіксації в проєктному положенні.",
+      "def_vi": "Bê tông đổ bao quanh các ống để bảo vệ và giữ ống đúng vị trí.",
+      "est": "Volume = (bank width × bank height − area of the ducts) × length. Add waste. Check strength, colour and pour method in the spec."
+    },
+    {
+      "id": "duct",
+      "n": 6,
+      "en": "duct (conduit)",
+      "ru": "труба кабельной канализации",
+      "uk": "труба кабельної каналізації",
+      "vi": "ống luồn cáp",
+      "abbr": [
+        "DB2",
+        "PVC",
+        "Ø"
+      ],
+      "def_en": "A pipe that cables are pulled through. On utility drawings it is usually called a duct; in building electrical work, a conduit.",
+      "def_ru": "Труба, через которую протягивают кабель. На чертежах сетей — duct, в электрике зданий — conduit.",
+      "def_uk": "Труба, через яку протягують кабель. На кресленнях мереж — duct, в електриці будівель — conduit.",
+      "def_vi": "Ống để kéo cáp qua. Trên bản vẽ hạ tầng thường gọi là duct; trong điện công trình gọi là conduit.",
+      "est": "Length of ONE duct = run length. Total duct = run length × number of ducts. Do not confuse metres of bank with metres of duct."
+    },
+    {
+      "id": "intermediate-spacer",
+      "n": 7,
+      "en": "intermediate spacer",
+      "ru": "промежуточный спейсер",
+      "uk": "проміжний спейсер",
+      "vi": "đệm trung gian",
+      "abbr": [
+        "SPCR"
+      ],
+      "def_en": "A spacer that sits on the lower row of ducts and carries the next row at the set separation.",
+      "def_ru": "Прокладка, которая ставится на нижний ряд труб и держит следующий ряд на заданном расстоянии.",
+      "def_uk": "Прокладка, яку ставлять на нижній ряд труб; тримає наступний ряд на заданій відстані.",
+      "def_vi": "Miếng đệm đặt trên hàng ống dưới và đỡ hàng ống kế tiếp theo khoảng cách quy định.",
+      "est": "Count = spacer locations × (rows − 1). Often incidental to the duct bank price; confirm in the payment clause."
+    },
+    {
+      "id": "base-spacer",
+      "n": 8,
+      "en": "base spacer",
+      "ru": "опорный (нижний) спейсер",
+      "uk": "опорний (нижній) спейсер",
+      "vi": "đệm đế",
+      "abbr": [
+        "SPCR"
+      ],
+      "def_en": "The bottom spacer. It lifts the first row of ducts off the trench bottom so concrete can flow underneath.",
+      "def_ru": "Нижняя прокладка: поднимает первый ряд труб над дном траншеи, чтобы бетон прошёл под трубы.",
+      "def_uk": "Нижня прокладка: піднімає перший ряд труб над дном траншеї, щоб бетон пройшов під труби.",
+      "def_vi": "Miếng đệm dưới cùng, nâng hàng ống đầu tiên khỏi đáy mương để bê tông chảy xuống dưới ống.",
+      "est": "Count = run length ÷ spacer interval + 1, per run. The interval comes from the utility standard or manufacturer."
+    },
+    {
+      "id": "bedding",
+      "n": 9,
+      "en": "bedding",
+      "ru": "подготовка дна (выравнивающий слой)",
+      "uk": "підготовка дна (вирівнювальний шар)",
+      "vi": "lớp đệm đáy mương",
+      "abbr": [
+        "BED."
+      ],
+      "def_en": "A levelled layer on the trench bottom that gives the duct bank an even, firm support.",
+      "def_ru": "Выровненный слой на дне траншеи, дающий блоку ровную и прочную опору.",
+      "def_uk": "Вирівняний шар на дні траншеї, що дає блоку рівну й міцну опору.",
+      "def_vi": "Lớp vật liệu san phẳng ở đáy mương, tạo nền đỡ đều và chắc cho khối ống.",
+      "est": "Not every standard asks for it. If shown, it is a separate thickness of imported material across the trench width."
+    },
+    {
+      "id": "native",
+      "n": 10,
+      "en": "native soil",
+      "ru": "естественный грунт",
+      "uk": "природний ґрунт",
+      "vi": "đất tự nhiên",
+      "abbr": [
+        "EXIST. GROUND",
+        "O.G."
+      ],
+      "def_en": "The original, undisturbed ground that the trench is cut into.",
+      "def_ru": "Исходный ненарушенный грунт, в котором вырыта траншея.",
+      "def_uk": "Початковий непорушений ґрунт, у якому вирито траншею.",
+      "def_vi": "Nền đất nguyên trạng, chưa bị xáo trộn, nơi đào mương.",
+      "est": "Soil type drives excavation production, shoring and whether the material can be reused as backfill."
+    },
+    {
+      "id": "pull-string",
+      "n": 11,
+      "en": "pull string",
+      "ru": "протяжной шнур",
+      "uk": "протяжний шнур",
+      "vi": "dây mồi kéo cáp",
+      "abbr": [
+        "PULL STR.",
+        "P.S."
+      ],
+      "def_en": "A light line left inside an empty duct so the cable crew can pull in a rope and then the cable.",
+      "def_ru": "Лёгкий шнур, оставленный в пустой трубе, чтобы затем протянуть трос и кабель.",
+      "def_uk": "Легкий шнур, залишений у порожній трубі, щоб потім протягнути трос і кабель.",
+      "def_vi": "Sợi dây nhẹ để lại trong ống trống, dùng để kéo dây thừng rồi kéo cáp.",
+      "est": "One per duct, slightly longer than the duct. Often specified with a minimum strength."
+    },
+    {
+      "id": "coupling",
+      "n": 12,
+      "en": "coupling",
+      "ru": "соединительная муфта",
+      "uk": "з'єднувальна муфта",
+      "vi": "khớp nối ống",
+      "abbr": [
+        "CPLG"
+      ],
+      "def_en": "The fitting, or the bell end of the duct itself, that joins two lengths of duct.",
+      "def_ru": "Фитинг или раструб самой трубы, соединяющий два отрезка.",
+      "def_uk": "Фітинг або розтруб самої труби, що з'єднує два відрізки.",
+      "def_vi": "Phụ kiện, hoặc chính đầu loe của ống, dùng để nối hai đoạn ống.",
+      "est": "Bell-end duct needs no separate coupling on straight runs. Count loose couplings at cut lengths, bends and repairs."
+    },
+    {
+      "id": "tie-down",
+      "n": 13,
+      "en": "tie-down",
+      "ru": "крепление от всплытия",
+      "uk": "кріплення від спливання",
+      "vi": "neo chống nổi",
+      "abbr": [
+        "HOLD-DOWN"
+      ],
+      "def_en": "Anchoring that stops the empty ducts from floating up while wet concrete is placed.",
+      "def_ru": "Крепление, не дающее пустым трубам всплыть при укладке бетонной смеси.",
+      "def_uk": "Кріплення, яке не дає порожнім трубам спливти під час укладання бетонної суміші.",
+      "def_vi": "Neo giữ để các ống rỗng không bị nổi lên khi đổ bê tông ướt.",
+      "est": "Means and methods: rarely drawn, but it costs labour and material. Ask how the crew holds the ducts down."
+    },
+    {
+      "id": "trench",
+      "n": 14,
+      "en": "trench wall",
+      "ru": "стенка траншеи",
+      "uk": "стінка траншеї",
+      "vi": "vách mương",
+      "abbr": [
+        "TR."
+      ],
+      "def_en": "The side of the excavation. It may be vertical with shoring, or sloped back, depending on depth and soil.",
+      "def_ru": "Боковая поверхность выемки: вертикальная с креплением или с откосом — зависит от глубины и грунта.",
+      "def_uk": "Бічна поверхня виїмки: вертикальна з кріпленням або з укосом — залежить від глибини та ґрунту.",
+      "def_vi": "Mặt bên của hố đào: thẳng đứng có chống đỡ hoặc đào taluy, tuỳ độ sâu và loại đất.",
+      "est": "Excavation volume = trench width × depth × length for vertical walls. Sloped walls and shoring change both volume and cost."
+    },
+    {
+      "id": "manhole",
+      "n": 15,
+      "en": "manhole wall",
+      "ru": "стенка кабельного колодца",
+      "uk": "стінка кабельного колодязя",
+      "vi": "vách hố ga cáp",
+      "abbr": [
+        "MH",
+        "VAULT"
+      ],
+      "def_en": "The wall of the underground chamber where ducts end and cables are pulled, spliced or turned.",
+      "def_ru": "Стенка подземной камеры, где заканчиваются трубы и где протягивают, соединяют или поворачивают кабель.",
+      "def_uk": "Стінка підземної камери, де закінчуються труби і де протягують, з'єднують або повертають кабель.",
+      "def_vi": "Vách của buồng ngầm nơi các ống kết thúc và cáp được kéo, nối hoặc đổi hướng.",
+      "est": "Each chamber is its own pay item. The duct bank length is usually measured between chamber walls."
+    }
   ]
 }

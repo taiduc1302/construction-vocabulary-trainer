@@ -7,7 +7,7 @@ const ROLE_LABELS={
   estimator:'Estimator',coordinator:'Project Coordinator',field:'Field / Superintendent',
   engineer:'Civil Engineer',student:'Student / New to Civil'
 };
-const LANGUAGE_LABELS={en:'English only',ru:'Russian support',vi:'Vietnamese support'};
+const LANGUAGE_LABELS={en:'English only',ru:'Russian support',uk:'Ukrainian support',vi:'Vietnamese support'};
 const DEFAULT_PACK_BY_ROLE={
   estimator:'estimator-starter',coordinator:'civil-starter',field:'civil-starter',
   engineer:'drawing-english',student:'civil-starter'
@@ -177,6 +177,7 @@ function openOnboarding(edit=false){
   const languageOptions=[
     {id:'en',label:'English only',note:'Definitions and examples in English'},
     {id:'ru',label:'Russian support',note:'Show Russian explanation while learning'},
+    {id:'uk',label:'Ukrainian support',note:'Show Ukrainian explanation while learning'},
     {id:'vi',label:'Vietnamese support',note:'Show Vietnamese translation while learning'}
   ];
   document.body.insertAdjacentHTML('beforeend',`
@@ -298,7 +299,7 @@ function renderCaptureMatches(raw){
         <span>${escapeHtml(match||term.category)}</span>
         <strong>${escapeHtml(term.term)}</strong>
         <p>${escapeHtml(term.definition_en)}</p>
-        <small>RU: ${escapeHtml((term.translation_ru||[]).join(', '))} · VI: ${escapeHtml((term.translation_vi||[]).join(', '))}</small>
+        <small>RU: ${escapeHtml((term.translation_ru||[]).join(', '))} · UA: ${escapeHtml((term.translation_uk||[]).join(', '))} · VI: ${escapeHtml((term.translation_vi||[]).join(', '))}</small>
       </div>
       <div class="capture-match-actions">
         <button type="button" data-capture-add="${escapeHtml(term.id)}">${myWords.has(term.id)?'✓ My Words':'+ My Words'}</button>

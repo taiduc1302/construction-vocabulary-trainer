@@ -85,7 +85,7 @@
 <header class="l-top">
   <a class="t" href="./" style="text-decoration:none" aria-label="Back to Today">← <span>Today / </span><b>4.2 Duct bank</b></a>
   <div class="l-pegs" id="pegs" role="group" aria-label="Lesson steps"></div>
-  <div class="cea-seg" role="group" aria-label="Support language"><button data-lang="ru" aria-pressed="true">RU</button><button data-lang="vi" aria-pressed="false">VI</button><button data-lang="en" aria-pressed="false">EN</button></div>
+  <div class="cea-seg" role="group" aria-label="Support language"><button data-lang="ru" aria-pressed="false">RU</button><button data-lang="uk" aria-pressed="false">UA</button><button data-lang="vi" aria-pressed="false">VI</button><button data-lang="en" aria-pressed="false">EN</button></div>
 </header>
 <main class="l-main" id="main" aria-live="polite"></main>
 <nav class="l-nav" aria-label="Lesson navigation">
@@ -99,7 +99,10 @@
 <script>
 (() => {
 const F = window.CEA_FIGURES, PARTS = window.CEA_PARTS.parts, P = Object.fromEntries(PARTS.map(p => [p.id, p]));
-const S = { i: 0, lang: 'ru', done: {}, missed: new Set(), seen: new Set(), score: {} };
+const START_LANG = (() => { const ok = ['en', 'ru', 'uk', 'vi'], q = new URLSearchParams(location.search).get('lang'); if (ok.includes(q)) return q;
+  try { const p = JSON.parse(localStorage.getItem('construction-vocab-learner-profile-v1') || 'null'); if (p && ok.includes(p.supportLanguage)) return p.supportLanguage; } catch (e) {}
+  const n = (navigator.language || '').slice(0, 2).toLowerCase(); return ['ru', 'uk', 'vi'].includes(n) ? n : 'en'; })();  // URL, then the learner's saved choice, then the browser's language
+const S = { i: 0, lang: START_LANG, done: {}, missed: new Set(), seen: new Set(), score: {} };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const main = $('#main');
 const T = id => `<span class="term" title="${P[id][S.lang] || ''}">${P[id].en}</span>` + (S.lang !== 'en' ? ` <span lang="${S.lang}" style="color:var(--cea-ink-3)">(${P[id][S.lang]})</span>` : '');
@@ -123,7 +126,7 @@ function mcq(host, q, opts, after) {  // opts: [{t, ok, why, miss:[ids]}]
 
 const STEPS = [
 // 1 ---------------------------------------------------------------
-{ k: 'Purpose', t: 'Why build a duct bank?', ru: 'Зачем нужен кабельный блок: защита, фиксация и возможность заменить кабель без раскопок.', vi: 'Vì sao cần khối ống cáp: bảo vệ, giữ đúng vị trí và thay cáp mà không phải đào lại.',
+{ k: 'Purpose', t: 'Why build a duct bank?', ru: 'Зачем нужен кабельный блок: защита, фиксация и возможность заменить кабель без раскопок.', uk: 'Навіщо потрібен кабельний блок: захист, фіксація та можливість замінити кабель без розкопок.', vi: 'Vì sao cần khối ống cáp: bảo vệ, giữ đúng vị trí và thay cáp mà không phải đào lại.',
   render(tx, fg, ok) {
     fig(fg, 'axonometric', { names: false });
     tx.insertAdjacentHTML('beforeend', `<p class="lead">Six power cables have to cross under a road to a new building. The drawing shows a ${T('duct')} for each cable, grouped into one <span class="term">duct bank</span> — not cable laid straight in the ground.</p>`);
@@ -135,7 +138,7 @@ const STEPS = [
     ], good => good && ok());
   } },
 // 2 ---------------------------------------------------------------
-{ k: 'Parts', t: 'Name the six parts that matter most', ru: 'Нажмите на каждую из шести частей на разрезе, чтобы открыть её название.', vi: 'Chạm vào từng bộ phận trong sáu bộ phận trên mặt cắt để mở tên gọi.',
+{ k: 'Parts', t: 'Name the six parts that matter most', ru: 'Нажмите на каждую из шести частей на разрезе, чтобы открыть её название.', uk: 'Натисніть на кожну з шести частин на розрізі, щоб відкрити її назву.', vi: 'Chạm vào từng bộ phận trong sáu bộ phận trên mặt cắt để mở tên gọi.',
   render(tx, fg, ok) {
     const core = ['duct', 'concrete', 'base-spacer', 'intermediate-spacer', 'warning-tape', 'backfill'], open = new Set();
     tx.insertAdjacentHTML('beforeend', `<p class="lead">This is a section: the trench cut straight across. Tap each part, or its number, to open the name.</p><div class="cards">${core.map(id => `<div class="c" data-c="${id}"><span class="n">${P[id].n}</span><b>?</b><span></span></div>`).join('')}</div><p class="why" style="margin-top:10px;color:var(--cea-ink-3)" id="cnt">0 of 6 opened</p>`);
@@ -144,7 +147,7 @@ const STEPS = [
       $('#cnt').textContent = `${open.size} of 6 opened`; if (open.size === 6) ok(); } });
   } },
 // 3 ---------------------------------------------------------------
-{ k: 'Structure', t: 'Look inside, layer by layer', ru: 'Слои сняты один за другим. Найдите часть по её назначению.', vi: 'Các lớp được bóc dần. Tìm bộ phận theo công dụng của nó.',
+{ k: 'Structure', t: 'Look inside, layer by layer', ru: 'Слои сняты один за другим. Найдите часть по её назначению.', uk: 'Шари знято один за одним. Знайдіть частину за її призначенням.', vi: 'Các lớp được bóc dần. Tìm bộ phận theo công dụng của nó.',
   render(tx, fg, ok) {
     tx.insertAdjacentHTML('beforeend', `<p class="lead">The same trench, with each layer peeled back toward you. Numbers match the section.</p><p class="q">Years later someone digs here. Tap the part that is meant to stop the bucket <em>before</em> it reaches the concrete.</p><div class="fbx"></div>`);
     const box = $('.fbx', tx); let solved = false;
@@ -154,7 +157,7 @@ const STEPS = [
       else { miss('warning-tape'); fb(box, 'no', `That is the ${P[id] ? P[id].en : 'drawing'}.`, 'Look for something bright, lying flat above the bank. Try again.'); } } });
   } },
 // 4 ---------------------------------------------------------------
-{ k: 'Sequence', t: 'Put the work in order', ru: 'Расставьте операции в порядке выполнения.', vi: 'Sắp xếp các công việc theo đúng trình tự thi công.', wide: 0,
+{ k: 'Sequence', t: 'Put the work in order', ru: 'Расставьте операции в порядке выполнения.', uk: 'Розставте операції в порядку виконання.', vi: 'Sắp xếp các công việc theo đúng trình tự thi công.', wide: 0,
   render(tx, fg, ok) {
     const right = ['Excavate the trench', 'Level and compact the trench bottom', 'Set base spacers and lay the first tier of ducts', 'Add intermediate spacers and the next tier; tie the ducts down', 'Place the concrete encasement', 'Lay warning tape, backfill and compact in lifts', 'Pull a mandrel through each duct; leave a pull string'];
     let cur = [3, 6, 0, 4, 2, 5, 1];
@@ -171,7 +174,7 @@ const STEPS = [
         fb(box, 'no', `${bad} line${bad > 1 ? 's are' : ' is'} out of place.`, tie ? 'Hint: empty ducts float in wet concrete. What has to happen before the pour?' : man ? 'Hint: the mandrel proves the finished duct. Can it come before the concrete?' : 'Hint: nothing can be laid until the trench bottom is ready.'); } };
   } },
 // 5 ---------------------------------------------------------------
-{ k: 'Similar words', t: 'Same trench, different word', ru: 'Выберите слово, которое подходит по смыслу. Эти пары путают чаще всего.', vi: 'Chọn từ đúng nghĩa. Đây là những cặp từ hay bị nhầm nhất.', wide: 1,
+{ k: 'Similar words', t: 'Same trench, different word', ru: 'Выберите слово, которое подходит по смыслу. Эти пары путают чаще всего.', uk: 'Виберіть слово, яке підходить за змістом. Ці пари плутають найчастіше.', vi: 'Chọn từ đúng nghĩa. Đây là những cặp từ hay bị nhầm nhất.', wide: 1,
   render(tx, fg, ok) {
     const items = [
       { s: 'Pull the cable through the {0}.', o: [['duct bank', 'duct', 'trench']], a: [1], why: 'A cable goes through one <b>duct</b>. The <b>duct bank</b> is the whole group; the <b>trench</b> is the hole it was built in.', m: ['duct'] },
@@ -189,7 +192,7 @@ const STEPS = [
         else { miss(...it.m); fb(box, 'no', 'Not quite.', it.why + ' Change your choice.'); } }); });
   } },
 // 6 ---------------------------------------------------------------
-{ k: 'Drawings', t: 'Read it off the drawing', ru: 'Примечание на плане и два вида: что говорит каждый из них.', vi: 'Ghi chú trên mặt bằng và hai hình chiếu: mỗi hình cho biết điều gì.',
+{ k: 'Drawings', t: 'Read it off the drawing', ru: 'Примечание на плане и два вида: что говорит каждый из них.', uk: 'Примітка на плані та два види: що каже кожен із них.', vi: 'Ghi chú trên mặt bằng và hai hình chiếu: mỗi hình cho biết điều gì.',
   render(tx, fg, ok) {
     fig(fg, 'longitudinal', { names: true }); let n = 0; const step = g => { if (g && ++n === 3) ok(); };
     tx.insertAdjacentHTML('beforeend', `<p class="lead">A plan rarely draws every duct. It gives a note and points to a section.</p><div class="note-dwg">2x3 – 100 mm DB2 DUCTS, CONC. ENCASED<br>SEE SECTION</div>`);
@@ -198,7 +201,7 @@ const STEPS = [
     mcq(tx, 'Now look at Fig. 3. What does a longitudinal section show that the cross-section cannot?', [{ t: 'The spacing between ducts, S', why: 'S is read on the cross-section.' }, { t: 'Where spacers, joints and the manhole fall along the run', ok: 1, why: 'Anything that changes along the length — spacer interval, staggered joints, the entry into a manhole, the grade — only appears along the run.' }, { t: 'The width of the bank', why: 'Width is read on the cross-section.' }], step);
   } },
 // 7 ---------------------------------------------------------------
-{ k: 'Estimating', t: 'Take it off', ru: 'Посчитайте длину труб, объём бетона и число комплектов спейсеров.', vi: 'Tính tổng chiều dài ống, khối lượng bê tông và số bộ đệm.',
+{ k: 'Estimating', t: 'Take it off', ru: 'Посчитайте длину труб, объём бетона и число комплектов спейсеров.', uk: 'Порахуйте довжину труб, обсяг бетону та кількість комплектів спейсерів.', vi: 'Tính tổng chiều dài ống, khối lượng bê tông và số bộ đệm.',
   render(tx, fg, ok) {
     fig(fg, 'crossSection', { names: false, crop: true });
     tx.insertAdjacentHTML('beforeend', `<div class="given">Run between manhole walls: <b>40.0 m</b><br>Bank: <b>W = 0.590 m</b>, <b>H = 0.430 m</b>, <b>6</b> ducts, outside diameter <b>0.107 m</b><br>Spacer sets: <b>every 1.5 m</b> (this job’s spec — an example, not a rule)</div>
@@ -217,7 +220,7 @@ const STEPS = [
       const [kind, h, body, m] = rules[k](v); fb(box, kind, h, body); if (m) miss(...m); if (kind === 'ok') { got.add(k); if (got.size === 3) ok(); } });
   } },
 // 8 ---------------------------------------------------------------
-{ k: 'Check', t: 'Five questions, no hints', ru: 'Пять вопросов без подсказок. Ошибки попадут в повторение.', vi: 'Năm câu hỏi không gợi ý. Câu sai sẽ được đưa vào phần ôn tập.',
+{ k: 'Check', t: 'Five questions, no hints', ru: 'Пять вопросов без подсказок. Ошибки попадут в повторение.', uk: 'Кілька запитань без підказок. Помилки потраплять у повторення.', vi: 'Năm câu hỏi không gợi ý. Câu sai sẽ được đưa vào phần ôn tập.',
   render(tx, fg, ok) {
     let n = 0, right = 0; const total = 5, bump = g => { n++; if (g) right++; $('#sc', tx).textContent = `${n} of ${total} answered`; if (n === total) { S.score = { right, total }; ok(); } };
     tx.insertAdjacentHTML('beforeend', `<p class="lead">One try each. What you miss goes into tomorrow’s review.</p><p class="q">1 · Tap the base spacer on the section.</p><div class="fbx" id="q1"></div>`);
@@ -236,7 +239,7 @@ const STEPS = [
     tx.insertAdjacentHTML('beforeend', `<p class="why" id="sc" style="margin-top:14px;color:var(--cea-ink-3);font-family:var(--cea-font-mono)">0 of ${total} answered</p>`);
   } },
 // 9 ---------------------------------------------------------------
-{ k: 'Review', t: 'What comes back, and when', ru: 'План повторения: ошибки вернутся завтра, остальное позже.', vi: 'Kế hoạch ôn tập: câu sai quay lại vào ngày mai, phần còn lại muộn hơn.', wide: 1,
+{ k: 'Review', t: 'What comes back, and when', ru: 'План повторения: ошибки вернутся завтра, остальное позже.', uk: 'План повторення: помилки повернуться завтра, решта пізніше.', vi: 'Kế hoạch ôn tập: câu sai quay lại vào ngày mai, phần còn lại muộn hơn.', wide: 1,
   render(tx, fg, ok) {
     const sc = S.score.total ? `${S.score.right} of ${S.score.total}` : 'not taken';
     const rows = PARTS.map(p => { const m = S.missed.has(p.id); return `<tr><td class="cea-mono">${String(p.n).padStart(2, '0')}</td><td><b>${p.en}</b>${S.lang !== 'en' ? `<br><span lang="${S.lang}" style="color:var(--cea-ink-2)">${p[S.lang]}</span>` : ''}</td><td><span class="st ${m ? 'miss' : 'good'}">${m ? 'missed in this lesson' : 'no miss'}</span></td><td class="cea-mono">${m ? 'tomorrow' : 'in 3 days'}</td><td>${m ? 'find it on the drawing' : 'recall the word from a site sentence'}</td></tr>`; }).join('');
@@ -259,6 +262,7 @@ function go(i) {
 }
 $('#prev').onclick = () => go(S.i - 1); $('#next').onclick = () => go(S.i + 1); $('#skip').onclick = () => { S.done[S.i] = true; go(S.i + 1); };
 $$('[data-lang]').forEach(b => b.onclick = () => { S.lang = b.dataset.lang; $$('[data-lang]').forEach(x => x.setAttribute('aria-pressed', x === b)); go(S.i); });
+$$('[data-lang]').forEach(x => x.setAttribute('aria-pressed', x.dataset.lang === S.lang));
 go((parseInt(location.hash.slice(1)) || 1) - 1);
 })();
 </script>
