@@ -25,6 +25,26 @@
     "status": "PASS"
   },
   {
+    "engine": "chromium",
+    "viewport": "dark home, dictionary, practice at 390px",
+    "status": "PASS"
+  },
+  {
+    "engine": "chromium",
+    "viewport": "200% zoom (195px) reflow",
+    "status": "PASS"
+  },
+  {
+    "engine": "chromium",
+    "viewport": "search field stays visible with a short viewport",
+    "status": "PASS"
+  },
+  {
+    "engine": "chromium",
+    "viewport": "offline reload",
+    "status": "PASS"
+  },
+  {
     "engine": "firefox",
     "viewport": "320",
     "status": "PASS"

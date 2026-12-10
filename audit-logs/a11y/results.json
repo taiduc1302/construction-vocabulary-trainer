@@ -1,5 +1,5 @@
 {
-  "origin": "http://127.0.0.1:3000",
+  "origin": "http://127.0.0.1:8793",
   "results": [
     {
       "name": "Onboarding keyboard trap, Escape, return focus",
@@ -23,6 +23,22 @@
     },
     {
       "name": "Reduced-motion process illustration",
+      "status": "PASS"
+    },
+    {
+      "name": "Explorer keyboard: callout is a named button, Enter selects, focus stays, Escape clears",
+      "status": "PASS"
+    },
+    {
+      "name": "Lesson keyboard: options are buttons, feedback is announced, Continue is reachable",
+      "status": "PASS"
+    },
+    {
+      "name": "320px Explorer, lesson and system term page reflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Dark colour scheme: Explorer, lesson and term page text contrast",
       "status": "PASS"
     },
     {

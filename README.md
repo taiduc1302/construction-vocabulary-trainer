@@ -279,10 +279,12 @@ The app combines the two term files into one live dictionary; its size grows as 
 - `src/learning-state.js` — state migration, scheduling, adaptive weighting, daily goals/streaks and sessions.
 - `src/drawing-challenges.js` — multi-feature drawing exercises.
 - `src/visuals.js`, `src/visuals-extra.js`, `src/visuals-all.js` — term diagrams and quiz-safe rendering.
-- `src/styles.css`, `src/quiz.css`, `src/progress.css` — core interface styling.
-- `src/ux.css` — Today-first/mobile interaction layer.
-- `src/dark.css` — automatic system dark-theme overrides.
-- `src/onboarding.css` — install/chat bridge styling and responsive behavior.
+- `src/field-manual.css` — the interface stylesheet: tokens, light and dark colours, every screen, responsive rules. See `docs/design/FIELD_MANUAL.md`.
+- `src/term-visuals.css` — colours of the small per-term diagrams. `src/fonts.css` / `assets/fonts/` — self-hosted IBM Plex (SIL OFL 1.1).
+- `src/systems.js` — systems (currently Duct bank): which terms belong to one, and mounting of the generated figures.
+- `src/today.js` — Today hero and figure plate, system preview in the dictionary, `?view=` deep link.
+- `explorer.html` / `lesson.html` — Duct bank Explorer (five figures, study mode) and the nine-step lesson.
+- `figures/duct-bank/` — model with sources, part names (EN, RU, VI) and the generated figures; rebuilt by `tools/build-figures.mjs`.
 - `AI_INSTRUCTIONS.md` — maintenance contract for AI agents.
 - `sw.js` / `manifest.webmanifest` — PWA/offline support.
 

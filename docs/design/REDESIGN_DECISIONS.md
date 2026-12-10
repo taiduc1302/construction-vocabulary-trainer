@@ -1,5 +1,7 @@
 # Redesign Decisions
 
+> Historical record of the earlier "Professional Learning Workspace" pass. The interface that shipped is described in [FIELD_MANUAL.md](FIELD_MANUAL.md).
+
 ## Concepts evaluated
 
 ### A. Modern Technical Handbook

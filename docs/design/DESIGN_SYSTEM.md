@@ -1,5 +1,7 @@
 # Design System
 
+> Historical record of the earlier "Professional Learning Workspace" pass. The interface that shipped is described in [FIELD_MANUAL.md](FIELD_MANUAL.md).
+
 ## Direction
 
 **Professional Learning Workspace** is the selected visual direction. It combines a persistent desktop rail, a compact mobile navigation bar, neutral surfaces and restrained construction green. Technical diagrams remain central and are not replaced by decorative artwork.

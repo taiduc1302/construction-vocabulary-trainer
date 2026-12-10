@@ -1,5 +1,7 @@
 # Before / First pass / Second pass
 
+> Historical record of the earlier "Professional Learning Workspace" pass. The interface that shipped is described in [FIELD_MANUAL.md](FIELD_MANUAL.md).
+
 ## Sources
 
 All comparison evidence was captured with Chromium at 1440x900 and mobile viewport sizes where noted.

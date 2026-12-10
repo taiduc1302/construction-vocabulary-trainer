@@ -21,7 +21,8 @@
 .l-text .k .n{font:600 var(--cea-t-60)/.85 var(--cea-font-head);color:var(--cea-accent-ink)}
 .l-text h1{font-size:var(--cea-t-44);margin-bottom:14px}
 .l-text .lead{font-size:var(--cea-t-20);line-height:1.5;margin-bottom:12px}
-.l-text .gloss{color:var(--cea-ink-2);border-left:3px solid var(--cea-line-2);padding-left:12px;margin:0 0 18px}
+.l-text .l-note{font:400 var(--cea-t-12)/1.45 var(--cea-font-mono);color:var(--cea-ink-3);margin:28px 0 0;max-width:70ch}
+.gloss{color:var(--cea-ink-2);border-left:3px solid var(--cea-line-2);padding-left:12px;margin:0 0 18px}
 .l-fig{position:sticky;top:74px}
 .l-fig .cap{font:500 var(--cea-t-12)/1.4 var(--cea-font-mono);color:var(--cea-ink-3);margin-top:8px}
 .l-fig svg{max-height:calc(100vh - 150px)}
@@ -243,6 +244,7 @@ function go(i) {
   S.i = Math.max(0, Math.min(STEPS.length - 1, i)); const s = STEPS[S.i];
   main.innerHTML = `<section class="l-step${s.wide ? ' wide' : ''}"><div class="l-text"><div class="k"><span class="n">${S.i + 1}</span><span class="cea-eyebrow">${s.k} · step ${S.i + 1} of ${STEPS.length}</span></div><h1>${s.t}</h1>${S.lang !== 'en' ? `<p class="gloss" lang="${S.lang}">${s[S.lang]}</p>` : ''}</div>${s.wide ? '' : '<div class="l-fig"><div class="cea-plate" id="fg"></div></div>'}</section>`;
   s.render($('.l-text'), $('#fg') || document.createElement('div'), () => { S.done[S.i] = true; pegs(); nav(); });
+  main.insertAdjacentHTML('beforeend', `<p class="l-note">Learning example, not a design. The project drawings and the owner\'s standard govern. No engineer has reviewed this content.</p>`);
   pegs(); nav(); scrollTo(0, 0); history.replaceState(null, '', '#' + (S.i + 1));
 }
 $('#prev').onclick = () => go(S.i - 1); $('#next').onclick = () => go(S.i + 1); $('#skip').onclick = () => { S.done[S.i] = true; go(S.i + 1); };

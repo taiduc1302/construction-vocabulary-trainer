@@ -1,5 +1,7 @@
 # Premium First Pass
 
+> Historical record of the earlier "Professional Learning Workspace" pass. The interface that shipped is described in [FIELD_MANUAL.md](FIELD_MANUAL.md).
+
 ## Objective
 
 Present a selectable design direction and one working educational vertical slice. This is not a claim that the entire vocabulary has been redesign or technically revalidated.

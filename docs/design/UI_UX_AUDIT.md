@@ -1,5 +1,7 @@
 # UI/UX Audit
 
+> Historical record of the earlier "Professional Learning Workspace" pass. The interface that shipped is described in [FIELD_MANUAL.md](FIELD_MANUAL.md).
+
 ## Scope
 
 Audited the current worktree against `main`, repository instructions, the five-tab public learner flow, term detail page, dictionary, practice, drawing challenges, onboarding, progress, PWA behavior and existing accessibility contracts.
