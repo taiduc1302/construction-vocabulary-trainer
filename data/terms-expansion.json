@@ -412,7 +412,7 @@
     "translation_ru": [
       "насыпь",
       "подсыпка",
-      "заполняющий грунт"
+      "насыпной грунт"
     ],
     "translation_uk": [
       "насип",
@@ -737,7 +737,7 @@
     "pronunciation": "PLAN view",
     "category": "drawings",
     "definition_en": "A drawing viewed from above that shows horizontal locations, dimensions, alignments, and relationships between site features.",
-    "explanation_ru": "Вид сверху на объект, где показывают плановое положение дорог, сетей, зданий, размеров и привязок.",
+    "explanation_ru": "Вид сверху на объект, где показывают плановое положение дорог, сетей и зданий, а также размеры и привязки.",
     "explanation_uk": "Вигляд зверху на об'єкт, де показують планове положення доріг, мереж, будівель, а також розміри та прив'язки.",
     "translation_ru": [
       "вид в плане",
@@ -1511,7 +1511,7 @@
     "pronunciation": "KON-kreet SIDE-wawk",
     "category": "concrete",
     "definition_en": "A pedestrian walkway constructed of cast-in-place concrete, typically placed beside a curb, boulevard, roadway, or building frontage.",
-    "explanation_ru": "Бетонный тротуар для пешеходов, обычно устраиваемый вдоль бордюра, бульвара, дороги или здания. В смете обычно учитываются площадь бетона, подготовка основания, формы, швы и восстановление примыканий.",
+    "explanation_ru": "Бетонный тротуар для пешеходов, обычно устраиваемый вдоль бордюра, бульвара, дороги или здания. В смете обычно учитываются площадь бетона, подготовка основания, опалубка, швы и восстановление примыканий.",
     "explanation_uk": "Бетонний тротуар для пішоходів, який зазвичай улаштовують уздовж бордюру, бульвару, дороги або будівлі. У кошторисі зазвичай враховують площу бетону, підготовку основи, опалубку, шви та відновлення примикань.",
     "translation_ru": [
       "бетонный тротуар",
@@ -2239,7 +2239,7 @@
     "pronunciation": "DROPT FOOT-ing",
     "category": "concrete",
     "definition_en": "A footing whose bearing elevation is locally lowered or stepped to maintain support, avoid interference, or satisfy required separation from adjacent deep utilities or excavations.",
-    "explanation_ru": "Пониженный footing — участок фундамента опускают глубже, например рядом с глубоким manhole, chamber или utility trench, чтобы сохранить безопасную зону влияния и не подмыть основание.",
+    "explanation_ru": "Пониженный footing — участок фундамента опускают глубже, например рядом с глубоким manhole, chamber или utility trench, чтобы сохранить безопасную зону влияния и не подкопать основание.",
     "explanation_uk": "Понижений footing — ділянку фундаменту опускають глибше, наприклад поруч із глибоким manhole, chamber або utility trench, щоб зберегти безпечну зону впливу й не підкопати основу.",
     "translation_ru": [
       "пониженный фундамент",
@@ -3080,7 +3080,7 @@
     "explanation_ru": "Разноуровневая схема: соседние части здания или parkade находятся на разных отметках. Для excavation это важно, потому что один footing может начинаться от P2, а другой от P3, и глубина будет разной.",
     "explanation_uk": "Різнорівнева схема: сусідні частини будівлі або parkade розташовані на різних позначках. Для excavation це важливо, бо один footing може починатися від P2, а інший від P3, і глибина буде різною.",
     "translation_ru": [
-      "разноуровневый уровень",
+      "разноуровневая схема",
       "перепад уровней"
     ],
     "translation_uk": [
@@ -3655,7 +3655,7 @@
     "pronunciation": "EL-uh-vay-ter PIT",
     "category": "concrete",
     "definition_en": "A depressed structural pit below the lowest elevator landing that provides required space beneath the elevator car and equipment.",
-    "explanation_ru": "Elevator pit — углубление ниже самого нижнего уровня лифта. Для estimator это отдельная глубокая excavation внутри core, обычно с более низкой bottom elevation, стенами и slab.",
+    "explanation_ru": "Elevator pit — углубление ниже нижней остановки лифта. Для estimator это отдельная глубокая excavation внутри core, обычно с более низкой bottom elevation, стенами и slab.",
     "explanation_uk": "Elevator pit — заглиблення нижче найнижчої зупинки ліфта. Для estimator це окрема глибока excavation всередині core, зазвичай із нижчою bottom elevation, стінами та slab.",
     "translation_ru": [
       "лифтовый приямок",
@@ -5486,8 +5486,8 @@
     "pronunciation": "SHEET PYLE",
     "category": "safety",
     "definition_en": "A long interlocking structural section, commonly steel, driven or installed vertically to form a retaining, shoring, cutoff, or temporary excavation wall.",
-    "explanation_ru": "Sheet pile — шпунтовая свая/шпунтина. Интерlocking sections образуют стену для удержания грунта и иногда воды. Для estimate считают perimeter/area, length, installation/extraction, bracing and design requirements.",
-    "explanation_uk": "Sheet pile — шпунтова паля/шпунтина. Interlocking sections утворюють стінку для утримання ґрунту, а іноді й води. Для estimate рахують perimeter/area, length, installation/extraction, bracing and design requirements.",
+    "explanation_ru": "Sheet pile — шпунтовая свая/шпунтина. Шпунтины, соединённые замками, образуют стену для удержания грунта и иногда воды. Для estimate считают perimeter/area, length, installation/extraction, bracing and design requirements.",
+    "explanation_uk": "Sheet pile — шпунтова паля/шпунтина. Шпунтини, з'єднані замками, утворюють стінку для утримання ґрунту, а іноді й води. Для estimate рахують perimeter/area, length, installation/extraction, bracing and design requirements.",
     "translation_ru": [
       "шпунт",
       "шпунтовая свая"
@@ -8671,7 +8671,7 @@
     "pronunciation": "eye-suh-LAY-shun joynt",
     "category": "concrete",
     "definition_en": "A full-depth separation between a concrete slab and a fixed element so the two can move independently.",
-    "explanation_ru": "Полноразмерный разделительный шов вокруг колонны, стены или фундамента, исключающий жёсткое сцепление.",
+    "explanation_ru": "Разделительный шов на всю толщину плиты вокруг колонны, стены или фундамента, исключающий жёсткое сцепление.",
     "explanation_uk": "Розділювальний шов на всю товщину плити навколо колони, стіни чи фундаменту, що унеможливлює жорстке зчеплення.",
     "translation_ru": [
       "разделительный шов примыкания"
@@ -10837,7 +10837,7 @@
     "pronunciation": "PUN-ching SHEER",
     "category": "concrete",
     "definition_en": "A localized two-way shear failure mode near a concentrated column or support load in a slab or footing.",
-    "explanation_ru": "Продавливание — локальная опасная работа плиты вокруг колонны или опоры; проверяют расчёт, толщину и специальные элементы армирования.",
+    "explanation_ru": "Продавливание — локальное разрушение плиты срезом вокруг колонны или опоры; проверяют расчёт, толщину и специальные элементы армирования.",
     "explanation_uk": "Продавлювання — локальне руйнування плити зрізом навколо колони або опори; перевіряють розрахунок, товщину та спеціальні елементи армування.",
     "translation_ru": [
       "продавливание плиты колонной"
@@ -12007,7 +12007,7 @@
     "pronunciation": "PYPE em-BED-ment",
     "category": "excavation",
     "definition_en": "Specified support and protective materials directly below and around a buried pipe.",
-    "explanation_ru": "Обсыпка в зоне трубы включает подготовку и боковую поддержку согласно разрезу траншеи.",
+    "explanation_ru": "Обсыпка в зоне трубы включает подстилающий слой (подготовку) и боковую обсыпку согласно разрезу траншеи.",
     "explanation_uk": "Обсипка в зоні труби включає підстильний шар і бічну підтримку згідно з розрізом траншеї.",
     "translation_ru": [
       "зона основания и обсыпки трубы"
@@ -12400,7 +12400,7 @@
     "explanation_ru": "Соединение собирают осевой подачей гладкого конца в раструб с уплотнением.",
     "explanation_uk": "З'єднання збирають осьовою подачею гладкого кінця в розтруб з ущільненням.",
     "translation_ru": [
-      "натяжное раструбное соединение"
+      "раструбное соединение на уплотнительном кольце"
     ],
     "translation_uk": [
       "насувне розтрубне з'єднання"
@@ -13028,7 +13028,7 @@
     "category": "utilities",
     "definition_en": "Trenchless method using a steerable bore to install suitable pipe along a controlled curved path.",
     "explanation_ru": "ГНБ формирует управляемую скважину и затягивает рабочую трубу, часто ПНД.",
-    "explanation_uk": "ГНБ формує керовану свердловину й затягує в неї робочу трубу, часто поліетиленову (ПЕ).",
+    "explanation_uk": "ГНБ формує керовану свердловину й затягує в неї робочу трубу, часто з ПНТ.",
     "translation_ru": [
       "горизонтально-направленное бурение (ГНБ)"
     ],
@@ -13120,7 +13120,7 @@
     "explanation_ru": "Подрезка трубы на месте с сохранением правильной формы торца и его подготовки к стыку.",
     "explanation_uk": "Підрізання труби на місці зі збереженням правильної форми торця та його підготовкою до стику.",
     "translation_ru": [
-      "резка трубы по длине"
+      "резка трубы в размер"
     ],
     "translation_uk": [
       "різання труби до потрібної довжини"
@@ -13660,7 +13660,7 @@
     "explanation_ru": "Плоская сборная плита перекрывает колодец или камеру и содержит отверстие для люка.",
     "explanation_uk": "Плоска збірна плита перекриває колодязь або камеру й має отвір для люка.",
     "translation_ru": [
-      "плоская железобетонная плита покрытия колодца"
+      "плоская железобетонная плита перекрытия колодца"
     ],
     "translation_uk": [
       "плоска залізобетонна плита перекриття колодязя"
@@ -13807,7 +13807,7 @@
     "pronunciation": "MAN-hohl SUMP",
     "category": "drainage",
     "definition_en": "Depressed portion of a manhole or chamber designed to collect sediment or liquids where specified.",
-    "explanation_ru": "Сумп ниже лотка нужен только там, где предусмотрен проектом для сбора осадка или воды.",
+    "explanation_ru": "Приямок ниже лотка нужен только там, где предусмотрен проектом для сбора осадка или воды.",
     "explanation_uk": "Приямок нижче лотка потрібен лише там, де він передбачений проєктом для збирання осаду або води.",
     "translation_ru": [
       "приямок в колодце"
