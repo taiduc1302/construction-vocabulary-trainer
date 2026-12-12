@@ -55,6 +55,10 @@ The word list comes from day-to-day estimating and tender work on civil projects
 
 Found a wrong term, a bad translation or an unclear drawing? [Open an issue](https://github.com/taiduc1302/construction-vocabulary-trainer/issues).
 
+## Licence
+
+Code, vocabulary and drawings: [MIT](LICENSE). The IBM Plex fonts in `assets/fonts/` keep their own licence, the SIL Open Font License 1.1 ([OFL.txt](assets/fonts/OFL.txt)). Standards and documents cited in the docs belong to their owners; the duct bank figures are new drawings, not copies of any standard drawing.
+
 ---
 
 # Reference for maintainers
