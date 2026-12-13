@@ -112,7 +112,7 @@ Four optional public learning packs cover the end-to-end workflow at warehouses 
 - **Truck Court Civil Works** — 25 words covering grading, surface drainage, concrete pavement, joints and dock structures.
 - **Dock Operations & Safety** — 25 words covering material handling, shipping, receiving, load control and safe truck-yard operations.
 
-The new packs teach 100 additional terms plus the two existing anchor terms `dolly pad` and `loading dock`. New term cards include English/Russian/Vietnamese content and a keyed educational SVG. All 100 additions also appear in the maintainer's global Focus list. The dedicated `scripts/test-dock-vocabulary.mjs` check guards the pack coverage, multilingual fields, focus linkage, diagram rendering and quiz answer masking.
+The new packs teach 100 additional terms plus the two existing anchor terms `dolly pad` and `loading dock`. New term cards include English, Russian, Ukrainian and Vietnamese content and a keyed educational SVG. All 100 additions also appear in the maintainer's global Focus list. The dedicated `scripts/test-dock-vocabulary.mjs` check guards the pack coverage, multilingual fields, focus linkage, diagram rendering and quiz answer masking.
 
 ### Work-to-learning capture
 
@@ -167,7 +167,7 @@ v2 keeps the fast phone flow but makes the default experience learner-first:
 ## Learning features
 
 - Search and category filters.
-- EN → RU, RU → EN and VI → EN practice.
+- EN → RU, RU → EN, UK → EN and VI → EN practice.
 - **Typed active recall** with prompts that can come from the learner's support language (Russian, Ukrainian or Vietnamese), an English definition, a work scenario or a drawing abbreviation.
 - Legitimate English aliases are accepted; punctuation, hyphens, capitalization and spacing are normalized.
 - **Drawing abbreviations** practice for common labels such as `CB`, `MH`, `STM`, `SAN`, `WM`, `INV`, `STA`, `FM` and others. These are learning aids, not universal standards — always verify the project legend/specifications.

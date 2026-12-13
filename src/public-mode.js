@@ -190,8 +190,10 @@ function openOnboarding(edit=false){
         <fieldset><legend>1. What do you do?</legend><div class="onboarding-grid" data-choice-group="role">${optionButtons(roleOptions,role,'role')}</div></fieldset>
         <fieldset><legend>2. What do you work with most?</legend><div class="onboarding-grid onboarding-grid-focus" data-choice-group="focus">${optionButtons(focusOptions,focus,'focus')}</div></fieldset>
         <fieldset><legend>3. Learning support</legend><div class="onboarding-grid" data-choice-group="supportLanguage">${optionButtons(languageOptions,language,'supportLanguage')}</div></fieldset>
-        <div class="onboarding-recommendation" id="onboardingRecommendation"></div>
-        <button id="finishOnboarding" class="onboarding-primary" type="submit">Start learning</button>
+        <div class="onboarding-actions">
+          <div class="onboarding-recommendation" id="onboardingRecommendation" aria-live="polite"></div>
+          <button id="finishOnboarding" class="onboarding-primary" type="submit">Start learning</button>
+        </div>
       </form>
     </div>`);
   const overlay=document.querySelector('#learnerOnboarding');
