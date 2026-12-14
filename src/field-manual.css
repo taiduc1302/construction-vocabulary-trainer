@@ -331,6 +331,10 @@ body[data-support-language="en"] .term-card .definition,body:not([data-support-l
 .onboarding-choice.selected strong::after{content:" ✓"}
 .onboarding-recommendation{margin-top:18px;padding:12px 14px;border-left:4px solid var(--cea-accent);background:var(--cea-paper-2)}
 .app .onboarding-primary{margin-top:16px;min-height:50px;width:100%}
+/* The choices are preselected, so Start stays in view while the list scrolls (it sat about three screens down on a phone). */
+.onboarding-actions{position:sticky;bottom:-24px;z-index:2;margin:18px -28px -24px;padding:12px 28px 24px;background:var(--cea-paper);border-top:1px solid var(--cea-line-2)}
+.onboarding-actions .onboarding-recommendation{margin:0 0 10px;padding:0 0 0 10px;border-left-width:3px;background:none}
+.app .onboarding-actions .onboarding-primary{margin-top:0}
 
 /* ---------- 13. Term page: the spread ---------- */
 .term-shell,main.term-page{max-width:1320px;margin:0 auto;padding:0 28px 80px}
@@ -464,6 +468,7 @@ body[data-support-language="en"] .term-card .definition,body:not([data-support-l
   .section-intro h2,.catalog-head h2,.onboarding-head h2{font-size:var(--cea-t-32)}
   .app .home-primary,.app #learnActivePack,.app .onboarding-primary{min-height:50px}
   .learner-onboarding{padding:0;place-items:end stretch}.onboarding-panel{max-height:92vh;padding:20px 16px;border-left:0;border-right:0;border-bottom:0}
+  .onboarding-actions{bottom:-20px;margin:18px -16px -20px;padding:10px 16px calc(20px + env(safe-area-inset-bottom))}
   .pack-card{grid-template-columns:36px minmax(0,1fr)}.pack-actions{grid-column:2;grid-row:5}
   .app #searchInput{font-size:var(--cea-t-24)}
 }
