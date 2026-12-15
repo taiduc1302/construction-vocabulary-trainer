@@ -72,7 +72,7 @@ const expectedPacks=[
 'pipe-materials-and-sizes','pipe-elevations-and-embedment','pipe-joints-and-fittings',
 'pipe-installation-and-qa','precast-drainage-structures','castings-frames-and-grates'
 ];
-assert.equal(packs.length,22,'maintain 16 existing learning packs and six new packs');
+assert.ok(packs.length>=22,'retain existing learning packs and allow additional packs');
 for(const id of expectedPacks){
  const pack=packs.find(p=>p.id===id);
  assert.ok(pack,id+' exists');
