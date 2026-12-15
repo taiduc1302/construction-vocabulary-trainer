@@ -28,5 +28,10 @@
     "id": "risk",
     "priority": "medium",
     "reason": "Referenced by contingency; useful for estimating and tender review."
+  },
+  {
+    "id": "native-backfill",
+    "priority": "high",
+    "reason": "Distinguish reuse of suitable site soil in a trench from imported material."
   }
 ]
