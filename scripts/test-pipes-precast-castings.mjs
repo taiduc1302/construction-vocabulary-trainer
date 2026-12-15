@@ -43,7 +43,7 @@ const newIds=[
 ];
 assert.equal(newIds.length,129,'new vocabulary baseline');
 assert.equal(new Set(newIds).size,newIds.length,'new unique IDs');
-assert.equal(vocabulary.length,priorCount+newIds.length,'existing words and newly added terms');
+assert.ok(vocabulary.length>=priorCount+newIds.length,'retain the previous vocabulary baseline and allow subsequent additions');
 assert.equal(new Set(vocabulary.map(t=>t.id)).size,vocabulary.length,'global vocabulary unique IDs');
 
 for(const id of newIds){
