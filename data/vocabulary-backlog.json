@@ -20,11 +20,6 @@
     "reason": "Referenced by RFQ; useful for supplier and subcontractor pricing workflows."
   },
   {
-    "id": "utility-locate",
-    "priority": "high",
-    "reason": "Referenced by daylighting; common underground-utility workflow vocabulary."
-  },
-  {
     "id": "crew",
     "priority": "high",
     "reason": "Referenced by production rate; central to HeavyBid and estimating productivity."
@@ -33,5 +28,10 @@
     "id": "risk",
     "priority": "medium",
     "reason": "Referenced by contingency; useful for estimating and tender review."
+  },
+  {
+    "id": "native-backfill",
+    "priority": "high",
+    "reason": "Distinguish reuse of suitable site soil in a trench from imported material."
   }
 ]

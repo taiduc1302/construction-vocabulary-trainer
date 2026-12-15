@@ -15245,5 +15245,965 @@
       "A pipe for conveying fluid is not automatically interchangeable with an electrical conduit, and pipe size alone does not define joint or strength class."
     ],
     "difficulty": 1
+  },
+  {
+    "id": "tender",
+    "term": "tender",
+    "pronunciation": "TEN-der",
+    "category": "tendering",
+    "definition_en": "A formal submission offering to carry out specified work on the stated commercial terms.",
+    "explanation_ru": "Подрядчик подаёт цену и другие требуемые сведения на выполнение работ в установленные сроки подачи.",
+    "explanation_uk": "Підрядник подає ціну та інші потрібні відомості щодо виконання робіт у визначений строк.",
+    "translation_ru": [
+      "тендерное предложение"
+    ],
+    "translation_uk": [
+      "тендерна пропозиція"
+    ],
+    "translation_vi": [
+      "hồ sơ dự thầu"
+    ],
+    "example_en": "The contractor submitted its tender before the closing time.",
+    "scenario": "A contractor submits a formal offer to the owner before bid closing.",
+    "visual": "A sealed submission moving from a contractor to an owner before a deadline.",
+    "related_terms": [
+      "scope-of-work",
+      "bid-item",
+      "addendum"
+    ],
+    "common_mistakes": [
+      "In Canadian practice the same word can also refer to the procurement process; check the context."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "schedule-of-quantities-and-prices",
+    "term": "schedule of quantities and prices",
+    "pronunciation": "SKED-jool of KWON-ti-teez and PRY-siz",
+    "category": "tendering",
+    "definition_en": "A bid schedule listing work items, units, quantities and corresponding prices for the contract submission.",
+    "explanation_ru": "По каждой позиции указывают единицу, объём и цену; сметчик сверяет итог с условиями оплаты.",
+    "explanation_uk": "Для кожної позиції вказують одиницю, обсяг та ціну; кошторисник звіряє підсумок з умовами оплати.",
+    "translation_ru": [
+      "ведомость объёмов и цен"
+    ],
+    "translation_uk": [
+      "відомість обсягів і цін"
+    ],
+    "translation_vi": [
+      "bảng khối lượng và đơn giá dự thầu"
+    ],
+    "example_en": "Check the schedule of quantities and prices against the latest addendum.",
+    "scenario": "The owner provides rows of measured work for a bidder to enter rates and amounts.",
+    "visual": "A bid table with columns for item, unit, quantity, rate and amount.",
+    "related_terms": [
+      "bid-item",
+      "unit-price",
+      "quantity-takeoff"
+    ],
+    "common_mistakes": [
+      "A listed quantity is not automatically the contractor's independently measured takeoff."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "unit-rate-contract",
+    "term": "unit rate contract",
+    "pronunciation": "YOO-nit rayt KON-trakt",
+    "category": "tendering",
+    "definition_en": "A contract in which payment for designated measured work is based on accepted quantities multiplied by agreed unit rates.",
+    "explanation_ru": "Стоимость отдельных работ рассчитывают по фактически принятым объёмам и договорным расценкам согласно условиям договора.",
+    "explanation_uk": "Вартість окремих робіт визначають за прийнятими обсягами та договірними розцінками відповідно до умов договору.",
+    "translation_ru": [
+      "договор с оплатой по единичным расценкам"
+    ],
+    "translation_uk": [
+      "договір з оплатою за одиничними розцінками"
+    ],
+    "translation_vi": [
+      "hợp đồng theo đơn giá"
+    ],
+    "example_en": "The unit rate contract defines how measured quantities are paid.",
+    "scenario": "Payment varies when the accepted measured quantity changes even though the agreed rate stays the same.",
+    "visual": "A quantity measurement multiplied by an agreed rate to produce a payment amount.",
+    "related_terms": [
+      "unit-price",
+      "lump-sum",
+      "bid-item"
+    ],
+    "common_mistakes": [
+      "Not all costs are separately payable; consult the measurement and payment clauses."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "bid-bond",
+    "term": "bid bond",
+    "pronunciation": "BID bond",
+    "category": "tendering",
+    "definition_en": "A surety instrument supporting a bidder's obligations if its offer is accepted, subject to the bond conditions.",
+    "explanation_ru": "Поручитель обеспечивает обязательства участника торгов в пределах условий гарантии, например заключение договора после принятия предложения.",
+    "explanation_uk": "Поручитель забезпечує зобов'язання учасника торгів у межах умов гарантії, зокрема укладення договору після прийняття пропозиції.",
+    "translation_ru": [
+      "тендерная гарантия поручителя"
+    ],
+    "translation_uk": [
+      "тендерна гарантія поручителя"
+    ],
+    "translation_vi": [
+      "bảo lãnh dự thầu"
+    ],
+    "example_en": "The tender instructions require a bid bond in the prescribed form.",
+    "scenario": "The owner requires a surety-backed undertaking with the submission to cover specified bidder defaults.",
+    "visual": "A triangular relationship between bidder, owner and surety with a document at the centre.",
+    "related_terms": [
+      "tender",
+      "qualification",
+      "scope-of-work"
+    ],
+    "common_mistakes": [
+      "It is not the same as a performance bond or cash deposit; requirements vary by tender."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "incidentals",
+    "term": "incidentals",
+    "pronunciation": "in-si-DEN-tulz",
+    "category": "estimating",
+    "definition_en": "Ancillary tasks or costs included in the price of another item rather than measured and paid separately under the applicable contract.",
+    "explanation_ru": "Небольшие вспомогательные операции учитывают в расценке основной позиции, если отдельная оплата не предусмотрена.",
+    "explanation_uk": "Допоміжні операції враховують у розцінці основної позиції, якщо окрема оплата не передбачена.",
+    "translation_ru": [
+      "сопутствующие работы и затраты"
+    ],
+    "translation_uk": [
+      "супутні роботи та витрати"
+    ],
+    "translation_vi": [
+      "công việc và chi phí phụ đã bao gồm"
+    ],
+    "example_en": "Include the incidentals required to complete the pipe installation in its price.",
+    "scenario": "A pay item covers installation as well as specified minor supporting tasks with no separate payment row.",
+    "visual": "One priced work item containing several smaller cost components.",
+    "related_terms": [
+      "bid-item",
+      "unit-price",
+      "scope-gap"
+    ],
+    "common_mistakes": [
+      "Incidental does not mean free or optional; read the payment requirements."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "tender-extension",
+    "term": "tender extension",
+    "pronunciation": "TEN-der ik-STEN-shun",
+    "category": "tendering",
+    "definition_en": "A formal change moving the deadline for receipt of bids to a later date or time.",
+    "explanation_ru": "Заказчик официально переносит закрытие торгов; участники обновляют график подготовки и проверяют уведомление.",
+    "explanation_uk": "Замовник офіційно переносить закриття торгів; учасники оновлюють графік підготовки та перевіряють повідомлення.",
+    "translation_ru": [
+      "продление срока подачи тендера"
+    ],
+    "translation_uk": [
+      "продовження строку подання пропозицій"
+    ],
+    "translation_vi": [
+      "gia hạn thời điểm đóng thầu"
+    ],
+    "example_en": "The tender extension allows additional time to obtain supplier quotations.",
+    "scenario": "An official notice moves the bid-closing deadline from an earlier to a later date.",
+    "visual": "A timeline showing the original closing point and the revised closing point.",
+    "related_terms": [
+      "tender",
+      "addendum",
+      "price-validity"
+    ],
+    "common_mistakes": [
+      "A request to extend the deadline is not an approved extension."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "construction-plan",
+    "term": "construction plan",
+    "pronunciation": "kun-STRUK-shun plan",
+    "category": "estimating",
+    "definition_en": "A planned approach to carrying out the work, covering sequence, access, resources and major execution constraints.",
+    "explanation_ru": "Описывает, как подрядчик собирается выполнить работы: этапы, доступ, ресурсы и ограничения площадки.",
+    "explanation_uk": "Описує, як підрядник планує виконати роботи: етапи, доступ, ресурси та обмеження майданчика.",
+    "translation_ru": [
+      "план организации строительства"
+    ],
+    "translation_uk": [
+      "план організації будівництва"
+    ],
+    "translation_vi": [
+      "kế hoạch tổ chức thi công"
+    ],
+    "example_en": "Review the construction plan before finalizing equipment and labour costs.",
+    "scenario": "The estimator outlines access, equipment and order of tasks before pricing the work.",
+    "visual": "A flow diagram from site access through excavation, installation and restoration.",
+    "related_terms": [
+      "construction-sequencing",
+      "mobilization",
+      "temporary-works"
+    ],
+    "common_mistakes": [
+      "A schedule gives timing; an execution plan also describes how the work is performed."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "utility-locate",
+    "term": "utility locate",
+    "pronunciation": "yoo-TIL-i-tee LOH-kayt",
+    "category": "utilities",
+    "definition_en": "A process or resulting record identifying the indicated positions of existing underground utilities before work.",
+    "explanation_ru": "Перед земляными работами получают сведения и разметку сетей; при необходимости положение подтверждают вскрытием.",
+    "explanation_uk": "Перед земляними роботами отримують дані й розмітку мереж; за потреби положення підтверджують розкриттям.",
+    "translation_ru": [
+      "определение местоположения подземных коммуникаций"
+    ],
+    "translation_uk": [
+      "визначення місця підземних комунікацій"
+    ],
+    "translation_vi": [
+      "xác định vị trí công trình ngầm"
+    ],
+    "example_en": "Arrange a utility locate before planning the excavation.",
+    "scenario": "Before digging, marked lines and records indicate buried services that must be protected.",
+    "visual": "A plan with two marked service alignments and a proposed crossing.",
+    "related_terms": [
+      "daylighting",
+      "utility-conflict",
+      "excavation"
+    ],
+    "common_mistakes": [
+      "Paint markings are not a guarantee of depth or precise position."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "site-setup",
+    "term": "site setup",
+    "pronunciation": "SYT SET-up",
+    "category": "site-logistics",
+    "definition_en": "Initial arrangements that make a construction site ready for operations, such as access, fencing, facilities and laydown areas.",
+    "explanation_ru": "До основных работ организуют въезд, ограждение, бытовые помещения и зоны размещения материалов.",
+    "explanation_uk": "До основних робіт організовують в'їзд, огорожу, побутові приміщення та зони складування.",
+    "translation_ru": [
+      "обустройство строительной площадки"
+    ],
+    "translation_uk": [
+      "облаштування будівельного майданчика"
+    ],
+    "translation_vi": [
+      "chuẩn bị mặt bằng công trường"
+    ],
+    "example_en": "Allow for site setup before the excavation crew starts.",
+    "scenario": "Temporary access, barriers and storage are organized before production begins.",
+    "visual": "A plan of a fenced work area with gate, site office and material storage.",
+    "related_terms": [
+      "mobilization",
+      "construction-gate",
+      "temporary-fencing"
+    ],
+    "common_mistakes": [
+      "Do not assume all initial facilities are covered by equipment mobilization."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "backhauling",
+    "term": "backhauling",
+    "pronunciation": "BAK-haw-ling",
+    "category": "estimating",
+    "definition_en": "Using a vehicle's return leg to carry material or another load instead of returning empty, where logistics permit.",
+    "explanation_ru": "После доставки самосвал на обратном пути перевозит подходящий груз, если позволяют маршрут, сроки и условия перевозки.",
+    "explanation_uk": "Після доставки самоскид на зворотному шляху перевозить придатний вантаж, якщо дозволяють маршрут, строки та умови перевезення.",
+    "translation_ru": [
+      "обратная загрузка транспорта"
+    ],
+    "translation_uk": [
+      "зворотне завантаження транспорту"
+    ],
+    "translation_vi": [
+      "chở hàng chiều về"
+    ],
+    "example_en": "The estimator considered backhauling to reduce empty truck travel.",
+    "scenario": "A truck delivering aggregate returns with an eligible load instead of running empty.",
+    "visual": "Two locations joined by arrows in both directions, each with a loaded truck.",
+    "related_terms": [
+      "trucking",
+      "haul-distance",
+      "truck-cycle-time"
+    ],
+    "common_mistakes": [
+      "Do not assume the return load is available or compatible; verify the cycle."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "activity",
+    "term": "activity",
+    "pronunciation": "ak-TIV-i-tee",
+    "category": "estimating",
+    "definition_en": "A defined work operation used to organize an estimate or schedule, often with its own quantity, resources and production assumptions.",
+    "explanation_ru": "Сметчик разбивает позицию на отдельные операции и назначает каждой ресурсы и производительность.",
+    "explanation_uk": "Кошторисник розбиває позицію на окремі операції та призначає кожній ресурси й продуктивність.",
+    "translation_ru": [
+      "рабочая операция"
+    ],
+    "translation_uk": [
+      "робоча операція"
+    ],
+    "translation_vi": [
+      "công tác thi công"
+    ],
+    "example_en": "Create a separate activity for excavating the utility trench.",
+    "scenario": "An estimator breaks a single pipe item into digging, bedding, laying and filling operations.",
+    "visual": "One pay item branching into four work operations with resource rows.",
+    "related_terms": [
+      "bid-item",
+      "production-rate",
+      "construction-sequencing"
+    ],
+    "common_mistakes": [
+      "A work operation in an estimate is not necessarily a separate contractual pay item."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "labour-equipment-materials",
+    "term": "labour, equipment and materials",
+    "pronunciation": "LAY-ber, ee-KWIP-ment and muh-TEER-ee-ulz",
+    "category": "estimating",
+    "definition_en": "The labour, equipment and material resource groups used to build up the cost of an operation; often abbreviated LEM.",
+    "explanation_ru": "При расчёте операции отдельно учитывают труд рабочих, эксплуатацию техники и стоимость материалов.",
+    "explanation_uk": "Під час розрахунку операції окремо враховують працю робітників, експлуатацію техніки та вартість матеріалів.",
+    "translation_ru": [
+      "труд, техника и материалы"
+    ],
+    "translation_uk": [
+      "праця, техніка та матеріали"
+    ],
+    "translation_vi": [
+      "nhân công, thiết bị và vật liệu"
+    ],
+    "example_en": "Review labour, equipment and materials when building the operation cost.",
+    "scenario": "The estimator combines worker hours, machine hours and purchased quantities into a direct cost.",
+    "visual": "Three resource columns converging into the cost of one operation.",
+    "related_terms": [
+      "activity",
+      "production-rate",
+      "bid-item"
+    ],
+    "common_mistakes": [
+      "Subcontracts, indirects and other cost groups may need separate treatment."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "clearing",
+    "term": "clearing",
+    "pronunciation": "KLEER-ing",
+    "category": "earthworks",
+    "definition_en": "Removing specified above-ground vegetation, trees or other surface obstructions from an area before construction.",
+    "explanation_ru": "С площадки удаляют указанную растительность и препятствия; удаление корней может быть отдельной работой.",
+    "explanation_uk": "З майданчика видаляють зазначену рослинність і перешкоди; видалення коренів може бути окремою роботою.",
+    "translation_ru": [
+      "расчистка территории"
+    ],
+    "translation_uk": [
+      "розчищення території"
+    ],
+    "translation_vi": [
+      "phát quang mặt bằng"
+    ],
+    "example_en": "Complete clearing within the specified limits before earthworks.",
+    "scenario": "Trees and brush are removed from the designated area, with stump work addressed separately.",
+    "visual": "A before-and-after site view showing above-ground vegetation removed but roots remaining.",
+    "related_terms": [
+      "grubbing",
+      "stripping",
+      "demolition"
+    ],
+    "common_mistakes": [
+      "Do not automatically include stump removal or topsoil removal in this operation."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "grubbing",
+    "term": "grubbing",
+    "pronunciation": "GRUB-ing",
+    "category": "earthworks",
+    "definition_en": "Removing stumps, roots and other specified below-ground vegetation remains from the construction area.",
+    "explanation_ru": "После удаления деревьев извлекают пни и корни, чтобы подготовить грунт к дальнейшим работам.",
+    "explanation_uk": "Після видалення дерев витягують пні та корені, щоб підготувати ґрунт до подальших робіт.",
+    "translation_ru": [
+      "корчевание пней и корней"
+    ],
+    "translation_uk": [
+      "корчування пнів і коренів"
+    ],
+    "translation_vi": [
+      "đào bỏ gốc cây và rễ"
+    ],
+    "example_en": "Include grubbing where existing tree roots must be removed.",
+    "scenario": "After trees are cut, the crew excavates the buried stumps and roots.",
+    "visual": "An excavated stump and roots beside the hole left in the ground.",
+    "related_terms": [
+      "clearing",
+      "excavation",
+      "stripping"
+    ],
+    "common_mistakes": [
+      "Cutting vegetation at ground level does not remove its root system."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "stripping",
+    "term": "stripping",
+    "pronunciation": "STRIP-ing",
+    "category": "earthworks",
+    "definition_en": "Removing a designated surface layer, typically organic soil, before grading or construction.",
+    "explanation_ru": "Верхний слой грунта снимают на требуемую глубину и вывозят или складируют по условиям проекта.",
+    "explanation_uk": "Верхній шар ґрунту знімають на потрібну глибину та вивозять або складують за умовами проєкту.",
+    "translation_ru": [
+      "снятие растительного слоя"
+    ],
+    "translation_uk": [
+      "зняття рослинного шару"
+    ],
+    "translation_vi": [
+      "bóc lớp đất mặt"
+    ],
+    "example_en": "Calculate stripping separately from the deeper earth excavation.",
+    "scenario": "The upper organic layer is removed over a measured site area before bulk cut starts.",
+    "visual": "A ground cross-section with the thin organic layer removed from the underlying soil.",
+    "related_terms": [
+      "topsoil",
+      "bulk-excavation",
+      "stockpile"
+    ],
+    "common_mistakes": [
+      "Do not count the same removed layer again in the deeper earthwork volume."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "topsoil",
+    "term": "topsoil",
+    "pronunciation": "TOP-soyl",
+    "category": "earthworks",
+    "definition_en": "The upper soil layer containing organic matter and supporting vegetation, often managed separately during earthworks.",
+    "explanation_ru": "Верхний плодородный грунт обычно отделяют от минерального грунта и используют или утилизируют согласно требованиям.",
+    "explanation_uk": "Верхній родючий ґрунт зазвичай відділяють від мінерального ґрунту та використовують або утилізують за вимогами.",
+    "translation_ru": [
+      "растительный грунт"
+    ],
+    "translation_uk": [
+      "рослинний ґрунт"
+    ],
+    "translation_vi": [
+      "đất mặt màu mỡ"
+    ],
+    "example_en": "Stockpile suitable topsoil for later landscape restoration.",
+    "scenario": "The excavator separates the dark organic soil at the surface for potential reuse in planted areas.",
+    "visual": "A section of grass and organic-rich surface soil over mineral subsoil.",
+    "related_terms": [
+      "stripping",
+      "growing-medium",
+      "stockpile"
+    ],
+    "common_mistakes": [
+      "Vegetation-supporting soil is not automatically suitable as structural fill."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "growing-medium",
+    "term": "growing medium",
+    "pronunciation": "GROH-ing MEE-dee-um",
+    "category": "earthworks",
+    "definition_en": "A specified natural or blended soil-like material designed to support plant growth in landscaping.",
+    "explanation_ru": "Для озеленения используют грунтовую смесь с подходящими характеристиками, а не любой доступный грунт.",
+    "explanation_uk": "Для озеленення використовують ґрунтову суміш з потрібними властивостями, а не будь-який доступний ґрунт.",
+    "translation_ru": [
+      "грунт для выращивания растений"
+    ],
+    "translation_uk": [
+      "субстрат для вирощування рослин"
+    ],
+    "translation_vi": [
+      "giá thể trồng cây"
+    ],
+    "example_en": "Price the growing medium specified for the landscaped area.",
+    "scenario": "A landscape detail calls for a suitable planting mixture with defined properties around the roots.",
+    "visual": "A planted bed with a distinct root-supporting soil layer over subsoil.",
+    "related_terms": [
+      "topsoil",
+      "finish-grade",
+      "imported-fill"
+    ],
+    "common_mistakes": [
+      "Existing topsoil does not necessarily meet the specified planting-medium requirements."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "test-pit",
+    "term": "test pit",
+    "pronunciation": "TEST pit",
+    "category": "earthworks",
+    "definition_en": "A small investigation excavation used to inspect soil strata, groundwater or buried conditions at a particular location.",
+    "explanation_ru": "Пробную выемку делают для изучения слоёв грунта и подземных условий; результат отражают в журнале обследования.",
+    "explanation_uk": "Пробну виїмку роблять для вивчення шарів ґрунту та підземних умов; результат фіксують у журналі обстеження.",
+    "translation_ru": [
+      "разведочный шурф"
+    ],
+    "translation_uk": [
+      "розвідувальний шурф"
+    ],
+    "translation_vi": [
+      "hố đào khảo sát"
+    ],
+    "example_en": "Review the test pit information before assessing excavation conditions.",
+    "scenario": "A small investigation opening reveals several soil layers and possible groundwater before design or estimating.",
+    "visual": "A small open excavation exposing layered soil with sample positions.",
+    "related_terms": [
+      "groundwater",
+      "geotechnical-report",
+      "bearing-capacity"
+    ],
+    "common_mistakes": [
+      "One investigation location does not establish conditions across the entire site."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "bearing-capacity",
+    "term": "bearing capacity",
+    "pronunciation": "BAIR-ing kuh-PAS-i-tee",
+    "category": "earthworks",
+    "definition_en": "The ability of soil or rock to support applied foundation pressure under defined conditions without unacceptable failure.",
+    "explanation_ru": "Характеристика грунта, определяющая допустимость нагрузки от фундамента; учитывают расчёт и рекомендации геотехника.",
+    "explanation_uk": "Характеристика ґрунту, що визначає допустимість навантаження від фундаменту; враховують розрахунок і рекомендації геотехніка.",
+    "translation_ru": [
+      "несущая способность грунта"
+    ],
+    "translation_uk": [
+      "несуча здатність ґрунту"
+    ],
+    "translation_vi": [
+      "sức chịu tải của đất nền"
+    ],
+    "example_en": "Confirm the bearing capacity requirements with the geotechnical recommendations.",
+    "scenario": "A foundation load must be supported by the ground without a bearing failure; settlement must also be checked.",
+    "visual": "A footing transferring downward load into a spreading zone in the soil.",
+    "related_terms": [
+      "footing",
+      "geotechnical-report",
+      "soil-stabilization"
+    ],
+    "common_mistakes": [
+      "Allowable bearing pressure may also be controlled by settlement; do not infer it from soil appearance."
+    ],
+    "difficulty": 4
+  },
+  {
+    "id": "geotechnical-report",
+    "term": "geotechnical report",
+    "pronunciation": "jee-oh-TEK-ni-kul ree-PORT",
+    "category": "earthworks",
+    "definition_en": "An engineering investigation report describing subsurface conditions, findings and recommendations for design and construction.",
+    "explanation_ru": "Документ описывает исследования грунта и рекомендации по земляным работам, основаниям и другим геотехническим вопросам.",
+    "explanation_uk": "Документ описує дослідження ґрунту та рекомендації щодо земляних робіт, основ і інших геотехнічних питань.",
+    "translation_ru": [
+      "геотехнический отчёт"
+    ],
+    "translation_uk": [
+      "геотехнічний звіт"
+    ],
+    "translation_vi": [
+      "báo cáo khảo sát địa kỹ thuật"
+    ],
+    "example_en": "Review the geotechnical report for excavation, fill and groundwater constraints.",
+    "scenario": "A specialist document combines investigation logs with recommendations affecting the estimate.",
+    "visual": "A report sheet beside a soil log and groundwater indicator.",
+    "related_terms": [
+      "test-pit",
+      "bearing-capacity",
+      "groundwater"
+    ],
+    "common_mistakes": [
+      "The investigation is limited to its scope; check limitations and project-specific requirements."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "rough-grading",
+    "term": "rough grading",
+    "pronunciation": "RUF GRAY-ding",
+    "category": "earthworks",
+    "definition_en": "Shaping the site to approximate planned elevations and slopes before detailed trimming and finishing.",
+    "explanation_ru": "Грунт перемещают до приблизительных проектных отметок, оставляя последующую точную доводку.",
+    "explanation_uk": "Ґрунт переміщують до приблизних проєктних відміток, залишаючи подальше точне доведення.",
+    "translation_ru": [
+      "черновая планировка"
+    ],
+    "translation_uk": [
+      "чорнове планування"
+    ],
+    "translation_vi": [
+      "san gạt sơ bộ"
+    ],
+    "example_en": "Complete rough grading before placing the final surface materials.",
+    "scenario": "Earthmoving creates the approximate designed ground shape before fine trimming.",
+    "visual": "An irregular existing profile compared with an approximate graded profile and target line.",
+    "related_terms": [
+      "finish-grade",
+      "cut",
+      "fill"
+    ],
+    "common_mistakes": [
+      "Approximate shaping is not the final tolerance or acceptance of finished grades."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "embankment",
+    "term": "embankment",
+    "pronunciation": "em-BANK-ment",
+    "category": "earthworks",
+    "definition_en": "A raised mass of placed fill built to support a road, structure or other designed level above surrounding ground.",
+    "explanation_ru": "Грунт или другой разрешённый материал укладывают и уплотняют слоями для получения проектной высоты.",
+    "explanation_uk": "Ґрунт або інший дозволений матеріал укладають та ущільнюють шарами для отримання проєктної висоти.",
+    "translation_ru": [
+      "насыпь"
+    ],
+    "translation_uk": [
+      "насип"
+    ],
+    "translation_vi": [
+      "nền đắp"
+    ],
+    "example_en": "Construct the embankment with suitable fill in accordance with the project requirements.",
+    "scenario": "A roadway must be raised above the existing terrain using placed material with side slopes.",
+    "visual": "A raised trapezoidal fill section with several horizontal lifts.",
+    "related_terms": [
+      "fill",
+      "lift",
+      "compaction"
+    ],
+    "common_mistakes": [
+      "Not every fill quantity is embankment; verify the defined work limits and material."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "borrow",
+    "term": "borrow",
+    "pronunciation": "BOR-oh",
+    "category": "earthworks",
+    "definition_en": "Suitable earth material obtained from a separate source to make up a fill deficit; the term can also refer to its excavation.",
+    "explanation_ru": "Когда на площадке не хватает подходящего грунта, материал получают из разрешённого внешнего или отдельного источника.",
+    "explanation_uk": "Коли на майданчику бракує придатного ґрунту, матеріал отримують з дозволеного зовнішнього або окремого джерела.",
+    "translation_ru": [
+      "привозной грунт из карьера или резерва"
+    ],
+    "translation_uk": [
+      "ґрунт із кар'єру або резерву"
+    ],
+    "translation_vi": [
+      "đất mượn từ mỏ hoặc nguồn ngoài"
+    ],
+    "example_en": "Allow for borrow where the available suitable cut cannot satisfy fill demand.",
+    "scenario": "The earthwork balance has a shortage, so suitable soil must come from a separate approved source.",
+    "visual": "A material source outside the work area supplying a raised fill section.",
+    "related_terms": [
+      "imported-fill",
+      "cut",
+      "fill"
+    ],
+    "common_mistakes": [
+      "Check suitability and the volume basis; source and hauling costs may be separate."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "common-excavation",
+    "term": "common excavation",
+    "pronunciation": "KOM-un eks-kuh-VAY-shun",
+    "category": "earthworks",
+    "definition_en": "A contract excavation classification generally covering ordinary excavatable materials as defined by the project specifications.",
+    "explanation_ru": "Категория земляных работ для материалов, отнесённых договором к обычной выемке; проверяют границы и исключения.",
+    "explanation_uk": "Категорія земляних робіт для матеріалів, віднесених договором до звичайної виїмки; перевіряють межі та винятки.",
+    "translation_ru": [
+      "выемка обычного грунта"
+    ],
+    "translation_uk": [
+      "виїмка звичайного ґрунту"
+    ],
+    "translation_vi": [
+      "đào đất thông thường"
+    ],
+    "example_en": "Confirm how common excavation is classified for payment.",
+    "scenario": "The bid separates routine soil removal from other excavation classes defined by the contract.",
+    "visual": "A soil excavation cross-section contrasted with a separate rock zone.",
+    "related_terms": [
+      "bulk-excavation",
+      "excavation",
+      "unsuitable-material"
+    ],
+    "common_mistakes": [
+      "Do not assume a universal definition or that rock and unsuitable material are paid the same way."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "gradation",
+    "term": "gradation",
+    "pronunciation": "gray-DAY-shun",
+    "category": "earthworks",
+    "definition_en": "The distribution of aggregate or soil particle sizes, commonly reported as percentages passing a series of sieves.",
+    "explanation_ru": "По результатам просеивания определяют долю частиц разных размеров и сравнивают с требованиями к материалу.",
+    "explanation_uk": "За результатами просіювання визначають частку частинок різних розмірів і порівнюють з вимогами до матеріалу.",
+    "translation_ru": [
+      "гранулометрический состав"
+    ],
+    "translation_uk": [
+      "гранулометричний склад"
+    ],
+    "translation_vi": [
+      "thành phần cấp phối hạt"
+    ],
+    "example_en": "Check the gradation of the aggregate against the project specification.",
+    "scenario": "A laboratory reports percent passing several sieve openings to assess the material's particle-size distribution.",
+    "visual": "A particle-size distribution graph beside stacked sieve openings.",
+    "related_terms": [
+      "aggregate",
+      "crushed-granular-base",
+      "subbase"
+    ],
+    "common_mistakes": [
+      "A maximum particle size alone does not establish the complete distribution."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "fractured-face",
+    "term": "fractured face",
+    "pronunciation": "FRAK-cherd fays",
+    "category": "earthworks",
+    "definition_en": "A broken angular surface of an aggregate particle, assessed under the applicable test definition.",
+    "explanation_ru": "У щебня оценивают долю зёрен с требуемыми поверхностями излома по установленному методу испытания.",
+    "explanation_uk": "У щебеню оцінюють частку зерен з потрібними поверхнями зламу за визначеним методом випробування.",
+    "translation_ru": [
+      "дроблёная грань зерна"
+    ],
+    "translation_uk": [
+      "дроблена грань зерна"
+    ],
+    "translation_vi": [
+      "mặt vỡ của hạt cốt liệu"
+    ],
+    "example_en": "Verify the fractured face requirement for the granular material.",
+    "scenario": "An aggregate specification distinguishes angular broken particle surfaces from rounded natural surfaces.",
+    "visual": "Rounded gravel and an angular aggregate particle with a highlighted broken surface.",
+    "related_terms": [
+      "aggregate",
+      "gradation",
+      "crushed-granular-base"
+    ],
+    "common_mistakes": [
+      "Angularity by appearance is not a substitute for the specified test method."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "pit-run-gravel",
+    "term": "pit run gravel",
+    "pronunciation": "PIT run GRAV-ul",
+    "category": "earthworks",
+    "definition_en": "Gravel obtained from a natural deposit with limited processing, whose particle distribution varies with the source.",
+    "explanation_ru": "Материал из карьера с ограниченной переработкой; его состав и пригодность проверяют перед использованием.",
+    "explanation_uk": "Матеріал з кар'єру з обмеженим обробленням; його склад і придатність перевіряють перед використанням.",
+    "translation_ru": [
+      "природная гравийно-песчаная смесь"
+    ],
+    "translation_uk": [
+      "природна гравійно-піщана суміш"
+    ],
+    "translation_vi": [
+      "sỏi cát nguyên khai"
+    ],
+    "example_en": "Obtain a supplier quote for pit run gravel and verify its suitability.",
+    "scenario": "A supplier offers naturally excavated gravel with varied particle sizes and little processing.",
+    "visual": "A natural gravel deposit showing mixed coarse and fine particles.",
+    "related_terms": [
+      "aggregate",
+      "gradation",
+      "imported-fill"
+    ],
+    "common_mistakes": [
+      "Unprocessed gravel is not automatically equivalent to specified crushed granular base."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "clear-crush",
+    "term": "clear crush",
+    "pronunciation": "KLEER krush",
+    "category": "earthworks",
+    "definition_en": "Crushed aggregate with relatively little fine material, commonly selected for drainage or other specified uses.",
+    "explanation_ru": "Щебень с небольшим количеством мелких частиц используют, например, в дренирующих слоях при соответствии требованиям.",
+    "explanation_uk": "Щебінь з невеликою кількістю дрібних частинок використовують, наприклад, у дренувальних шарах за відповідності вимогам.",
+    "translation_ru": [
+      "чистый щебень с малым содержанием мелочи"
+    ],
+    "translation_uk": [
+      "чистий щебінь з малим вмістом дрібних частинок"
+    ],
+    "translation_vi": [
+      "đá dăm sạch ít hạt mịn"
+    ],
+    "example_en": "Confirm the required size and gradation of clear crush before pricing.",
+    "scenario": "A drainage layer requires open voids between angular stones with limited fines.",
+    "visual": "A section of angular stones with visible voids and downward water arrows.",
+    "related_terms": [
+      "aggregate",
+      "gradation",
+      "bedding"
+    ],
+    "common_mistakes": [
+      "The supplier's trade name does not replace the specified size and fines limits."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "native-material",
+    "term": "native material",
+    "pronunciation": "NAY-tiv muh-TEER-ee-ul",
+    "category": "earthworks",
+    "definition_en": "Soil or rock naturally present at a site, as distinguished from brought-in material.",
+    "explanation_ru": "Грунт естественного залегания на участке; после выемки его можно использовать только при подтверждённой пригодности.",
+    "explanation_uk": "Ґрунт природного залягання на ділянці; після виїмки його можна використовувати лише за підтвердженої придатності.",
+    "translation_ru": [
+      "местный грунт"
+    ],
+    "translation_uk": [
+      "місцевий ґрунт"
+    ],
+    "translation_vi": [
+      "đất đá tại chỗ"
+    ],
+    "example_en": "Determine whether the native material is suitable for reuse.",
+    "scenario": "The existing soil comes from the site rather than a delivery truck or an external source.",
+    "visual": "An original soil section contrasted with a separate delivered aggregate pile.",
+    "related_terms": [
+      "native-backfill",
+      "imported-fill",
+      "unsuitable-material"
+    ],
+    "common_mistakes": [
+      "On-site origin does not prove the material meets fill specifications."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "modified-proctor-density",
+    "term": "Modified Proctor density",
+    "pronunciation": "MOD-i-fyd PROK-ter DEN-si-tee",
+    "category": "earthworks",
+    "definition_en": "The reference dry density obtained from a laboratory moisture-density test using a specified modified compactive effort, typically used for field compaction comparison.",
+    "explanation_ru": "Лабораторное испытание определяет максимальную сухую плотность и оптимальную влажность; полевые результаты сравнивают с заданной базой.",
+    "explanation_uk": "Лабораторне випробування визначає максимальну суху щільність та оптимальну вологість; польові результати порівнюють із заданою базою.",
+    "translation_ru": [
+      "плотность по модифицированному Проктору"
+    ],
+    "translation_uk": [
+      "щільність за модифікованим Проктором"
+    ],
+    "translation_vi": [
+      "khối lượng thể tích khô theo Proctor cải tiến"
+    ],
+    "example_en": "Compare the field dry density with the applicable Modified Proctor density reference.",
+    "scenario": "A laboratory compaction curve establishes the dry density reference used when checking field compaction.",
+    "visual": "A moisture versus dry density curve with the peak and optimum moisture point indicated.",
+    "related_terms": [
+      "compaction",
+      "lift",
+      "gradation"
+    ],
+    "common_mistakes": [
+      "Do not confuse maximum dry density with wet density or a required percentage of the reference."
+    ],
+    "difficulty": 4
+  },
+  {
+    "id": "in-place-volume",
+    "term": "in-place volume",
+    "pronunciation": "IN plays VOL-yoom",
+    "category": "estimating",
+    "definition_en": "Material volume measured in its existing or installed position, rather than its loose transport condition.",
+    "explanation_ru": "Объём определяют по геометрии материала на месте; состояние до выемки или после укладки уточняют по контексту.",
+    "explanation_uk": "Обсяг визначають за геометрією матеріалу на місці; стан до виїмки чи після укладання уточнюють за контекстом.",
+    "translation_ru": [
+      "объём материала в массиве или в уложенном состоянии"
+    ],
+    "translation_uk": [
+      "обсяг матеріалу на місці"
+    ],
+    "translation_vi": [
+      "thể tích vật liệu tại chỗ"
+    ],
+    "example_en": "Use the in-place volume as the starting quantity for the specified measurement basis.",
+    "scenario": "The measured geometry of soil on the ground differs from the space occupied after loading into trucks.",
+    "visual": "A measured soil block next to a larger loose pile with a conversion arrow.",
+    "related_terms": [
+      "bank-cubic-metre",
+      "loose-cubic-metre",
+      "swell-factor"
+    ],
+    "common_mistakes": [
+      "Always distinguish original ground volume from compacted installed volume and loose truck volume."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "weigh-ticket",
+    "term": "weigh ticket",
+    "pronunciation": "WAY TIK-it",
+    "category": "estimating",
+    "definition_en": "A scale record documenting a vehicle or material weight, commonly including gross, tare and net weight.",
+    "explanation_ru": "По талону весовой фиксируют массу груза; чистую массу определяют с учётом массы автомобиля без груза.",
+    "explanation_uk": "За талоном вагової фіксують масу вантажу; чисту масу визначають з урахуванням маси автомобіля без вантажу.",
+    "translation_ru": [
+      "весовой талон"
+    ],
+    "translation_uk": [
+      "ваговий талон"
+    ],
+    "translation_vi": [
+      "phiếu cân"
+    ],
+    "example_en": "Reconcile each weigh ticket with the delivery records.",
+    "scenario": "A truck scale prints a record showing loaded weight, empty weight and net material weight.",
+    "visual": "A truck on a weighbridge beside a three-row weight record.",
+    "related_terms": [
+      "trucking",
+      "aggregate",
+      "unit-price"
+    ],
+    "common_mistakes": [
+      "Weight is not a volume without a justified density and agreed measurement basis."
+    ],
+    "difficulty": 2
   }
 ]
