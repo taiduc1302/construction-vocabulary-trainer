@@ -20,11 +20,6 @@
     "reason": "Referenced by RFQ; useful for supplier and subcontractor pricing workflows."
   },
   {
-    "id": "utility-locate",
-    "priority": "high",
-    "reason": "Referenced by daylighting; common underground-utility workflow vocabulary."
-  },
-  {
     "id": "crew",
     "priority": "high",
     "reason": "Referenced by production rate; central to HeavyBid and estimating productivity."
