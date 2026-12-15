@@ -10,10 +10,10 @@
 
 | | |
 |---|---|
-| **Look a term up** | 516 terms in 12 areas (utilities, concrete, drainage, roadworks, earthworks, electrical, estimating, tendering and more). Each has a plain definition, Russian, Ukrainian and Vietnamese translations, an example from work, common mix-ups and its own drawing. Search works in all four languages and by drawing abbreviation. |
+| **Look a term up** | 548 terms in 12 areas (utilities, concrete, drainage, roadworks, earthworks, electrical, estimating, tendering and more). Each has a plain definition, Russian, Ukrainian and Vietnamese translations, an example from work, common mix-ups and its own drawing. Search works in all four languages and by drawing abbreviation. |
 | **See how parts fit together** | The [Duct bank Explorer](https://taiduc1302.github.io/construction-vocabulary-trainer/explorer.html) shows one assembly in five drawings: section, cutaway, profile, spacer and coupling detail, and the build sequence. Pick a part in one drawing and it stays selected in the others. Study mode hides the names and asks for them. |
 | **Take a lesson** | [Lesson 4.2: Duct bank](https://taiduc1302.github.io/construction-vocabulary-trainer/lesson.html) goes from purpose to parts, build sequence, look-alike terms, reading the drawing and a first quantity, in nine steps. A wrong answer gets an explanation, not just a red mark. |
-| **Practise** | Short sessions with spaced review (1, 3, 7, 14, 30, 60 days): recognise the drawing, type the term, tell similar terms apart, read drawing abbreviations, answer estimator scenarios. 22 packs by role and work area. |
+| **Practise** | Short sessions with spaced review (1, 3, 7, 14, 30, 60 days): recognise the drawing, type the term, tell similar terms apart, read drawing abbreviations, answer estimator scenarios. 24 packs by role and work area. |
 | **Keep your own list** | Add words you met at work to My Words. Progress stays in your browser; it can be exported and restored. |
 
 <p>
