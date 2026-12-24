@@ -19,7 +19,7 @@ assert.deepEqual(validateTermTrees(graph,terms),[],'concept trees must be well f
 assert.equal(graph.version,1);
 assert.equal(graph.families.length,8,'four existing and four new pipe, geometry, precast and casting trees');
 const byId=new Map(terms.map(t=>[t.id,t]));
-assert.equal(terms.length,516,'preserve all 516 vocabulary items');
+assert.ok(terms.length>=516,'keep the 516 vocabulary items published on 2026-12-12; new cards may be added');
 assert.equal(byId.get('suspended-slab')?.term,'suspended slab','canonical suspended slab term is present');
 assert.equal(matchesDictionaryTerm(byId.get('suspended-slab'),'suspended slab'),true);
 assert.equal(matchesDictionaryTerm(byId.get('suspended-slab'),'structural slab'),true);
@@ -89,4 +89,4 @@ assert.ok(home.includes('src/field-manual.css'),'home explorer must load tree st
 assert.ok(termPage.includes("fetchJson('data/term-trees.json')"),'term detail loads curated tree data');
 assert.ok(termPage.includes('renderTermTrees(treeData,terms,term.id)'),'term detail renders the actual tree');
 assert.ok(termPage.includes("catch(error=>{console.warn('Term trees unavailable; showing standard term page.'"),'missing optional tree data must not break term details');
-console.log('Concept tree tests OK: 516 words, discoverable Suspended slab, eight validated trees, typed relationships, navigation, integrity checks and offline assets.');
+console.log(`Concept tree tests OK: ${terms.length} words, discoverable Suspended slab, eight validated trees, typed relationships, navigation, integrity checks and offline assets.`);
