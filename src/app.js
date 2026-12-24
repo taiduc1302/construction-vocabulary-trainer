@@ -3,7 +3,7 @@ import {renderConstructionSequence,installSequenceControls} from './visual-seque
 import {getDrawingScenes,randomDrawingTarget,renderDrawingScene} from './drawing-challenges.js';
 import {
   recallMatches,selectPracticePool,preferUnseen,buildUniqueOptions,mergeTermMetadata,
-  pickTypedPrompt,drawingLabelTerms,pickDrawingLabel,estimatorChallengesForPool,pickEstimatorChallenge,focusRecencyMultiplier
+  pickTypedPrompt,drawingLabelTerms,pickDrawingLabel,estimatorChallengesForPool,pickEstimatorChallenge,focusRecencyMultiplier,mixedPracticeModes
 } from './practice-engine.js';
 import {
   loadLearningState,saveLearningState,recordFor,dueNow,recordAnswer,weaknessScore,
@@ -503,7 +503,7 @@ function makeQuestion(){
 
   let mode=els.practiceMode.value;
   const mixed=mode==='mixed';
-  if(mixed)mode=shuffle(['typed','drawing-label','estimator','en-ru','ru-en','vi-en','definition','scenario','visual','fill','contrast'])[0];
+  if(mixed)mode=shuffle(mixedPracticeModes(loadProfile()?.supportLanguage||'en'))[0];
 
   if(mode==='typed'){
     const t=pickPracticeTerm(pool);

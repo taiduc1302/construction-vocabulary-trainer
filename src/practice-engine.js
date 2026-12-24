@@ -79,6 +79,14 @@ export function pickTypedPrompt(term,random=Math.random,language){
   return candidates[Math.floor(value*candidates.length)];
 }
 
+const MIXED_MODES=['typed','drawing-label','estimator','definition','scenario','visual','fill','contrast'];
+const MIXED_TRANSLATION_MODES={ru:['en-ru','ru-en'],uk:['uk-en'],vi:['vi-en']};
+
+// Mixed practice asks only in the language the learner chose; English only gets no translation questions.
+export function mixedPracticeModes(language){
+  return [...MIXED_MODES,...(MIXED_TRANSLATION_MODES[language]||[])];
+}
+
 export function drawingLabelTerms(pool=[]){
   return pool.filter(term=>Array.isArray(term.drawing_labels)&&term.drawing_labels.length>0);
 }

@@ -68,6 +68,7 @@ assert.ok(app.includes("fetchJson('data/estimator-challenges.json')"),'app must 
 assert.ok(app.includes('makeDrawingLabelQuestion'),'app must wire Drawing abbreviations practice');
 assert.ok(app.includes('makeEstimatorQuestion'),'app must wire Estimator scenarios practice');
 assert.ok(app.includes('pickTypedPrompt'),'app must use varied typed active recall prompts');
+assert.ok(app.includes("mixedPracticeModes(loadProfile()?.supportLanguage||'en')"),'mixed practice must follow the support language');
 for(const asset of ['./data/term-meta.json','./data/estimator-challenges.json']){
   assert.ok(sw.includes(`'${asset}'`),`service worker must precache ${asset}`);
 }
