@@ -372,6 +372,9 @@ body[data-support-language="en"] .term-card .definition,body:not([data-support-l
 .term-public-visual{position:relative;padding:14px}
 .term-public-visual .technical-visual svg{max-height:420px}
 .app .term-public-visual .diagram-expand{position:absolute;right:10px;top:10px;min-height:44px;background:#fbfaf7;color:#17202b;border-color:#17202b;font-size:var(--cea-t-14)}
+/* Under the drawing until it is opened: on top of it the button hid a label on 35 of 543 cards at 390px and on 7 at 1280px. */
+.term-public-visual:not(.is-expanded){display:flex;flex-direction:column}
+.app .term-public-visual:not(.is-expanded) .diagram-expand{position:static;order:1;align-self:flex-end;margin-top:10px}
 .term-public-visual.is-expanded{position:fixed;inset:0;z-index:300;background:#fbfaf7;display:grid;place-items:center;padding:24px}
 .term-public-visual.is-expanded .technical-visual svg{max-height:86vh}
 .term-not-found{padding:60px 0;display:grid;gap:12px;justify-items:start}

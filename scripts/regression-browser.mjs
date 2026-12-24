@@ -339,6 +339,22 @@ await scenario('390px mobile process diagram: no horizontal overflow, buttons re
 },{mobile:true});
 
 
+await scenario('Term drawing: Expand hides no part of it, on a phone and on a wide screen',async({page})=>{
+  // As an overlay the button hid labels on 35 cards at 390px; these are three of them.
+  for(const width of [390,1280]){
+    await page.setViewportSize({width,height:844});
+    for(const id of ['native-backfill','cement-stabilized-base','statement-of-qualifications']){
+      await page.goto(origin+'/term.html?term='+id,{waitUntil:'domcontentloaded'});
+      await page.locator('.term-public-visual svg').first().waitFor();
+      const at=await page.evaluate(()=>({
+        drawing:document.querySelector('.term-public-visual svg').getBoundingClientRect().bottom,
+        button:document.querySelector('.diagram-expand').getBoundingClientRect().top
+      }));
+      assert.ok(at.button>=at.drawing,id+' at '+width+'px: the button covers the drawing '+JSON.stringify(at));
+    }
+  }
+});
+
 await scenario('Unicode dictionary search supports Russian, Vietnamese, aliases and punctuation',async({page})=>{
   await openApp(page);
   await page.locator('.tabs .tab[data-view="dictionary"]').click();
