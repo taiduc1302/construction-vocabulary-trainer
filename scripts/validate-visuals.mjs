@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import {getDrawingScenes} from '../src/drawing-challenges.js';
+import {renderTermVisual} from '../src/visuals-all.js';
 
 const terms=[
   ...JSON.parse(fs.readFileSync(new URL('../data/terms.json',import.meta.url),'utf8')),
@@ -70,6 +71,29 @@ function containsPhrase(text,phrase){
 const definedTv=classesDefined(cssSources,'tv-');
 const missingTv=[...classesUsed(visualSources,'tv-')].filter(name=>!definedTv.has(name));
 if(missingTv.length)errors.push(`Visual SVG classes missing CSS definitions: ${missingTv.join(', ')}`);
+
+// A class can be defined and still give its shape no fill, when the rule is written for child elements only.
+// SVG then paints the shape solid black. Each shape needs a fill of its own or from the group around it.
+const fillSelectors=new Set();
+for(const [,selectors,body] of cssSources.matchAll(/([^{}]+)\{([^{}]*)\}/g)){
+  if(/(?:^|;)\s*fill\s*:/.test(body))for(const selector of selectors.split(','))fillSelectors.add(selector.trim());
+}
+function shapesWithoutFill(html){
+  const open=[],found=[];
+  for(const [,closing,tag,attributes,selfClosing] of html.matchAll(/<(\/?)([a-z]+)([^>]*?)(\/?)>/gi)){
+    if(closing){open.pop();continue}
+    const classes=(attributes.match(/class="([^"]*)"/)?.[1]||'').split(/\s+/).filter(Boolean);
+    const filled=/\bfill="/.test(attributes)||classes.some(name=>fillSelectors.has(`.${name}`));
+    const filledByGroup=open.some(group=>group.filled||group.classes.some(name=>fillSelectors.has(`.${name} ${tag}`)));
+    if(/^(?:path|rect|circle|ellipse|polygon)$/.test(tag)&&!filled&&!filledByGroup)found.push(classes.length?`${tag}.${classes.join('.')}`:`${tag} without a class`);
+    if(!selfClosing)open.push({classes,filled});
+  }
+  return found;
+}
+for(const term of terms){
+  const black=shapesWithoutFill(renderTermVisual(term));
+  if(black.length)errors.push(`${term.id}: shapes without a fill render solid black: ${[...new Set(black)].join(', ')}`);
+}
 
 const sceneIds=new Set();
 let drawingTargets=0;
