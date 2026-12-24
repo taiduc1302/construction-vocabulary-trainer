@@ -18,6 +18,24 @@ export function recallMatches(input,answer,aliases=[]){
   });
 }
 
+// A question that shows an abbreviation asks for the full term, so copying the label is not an answer.
+export function typedAnswerMatches(input,term,promptKind){
+  const labels=new Set((term.drawing_labels||[]).map(normalizeRecall));
+  const aliases=(term.aliases_en||[]).filter(alias=>promptKind!=='drawing-label'||!labels.has(normalizeRecall(alias)));
+  return recallMatches(input,term.term,aliases);
+}
+
+// A related term can be an equally right answer (pavement, pavement structure), so it is not
+// offered as a wrong option. "Similar terms" practice compares such pairs on purpose.
+export function distractorPool(correct,terms=[]){
+  const names=term=>[normalizeRecall(term.id),normalizeRecall(term.term)];
+  const related=term=>new Set((term.related_terms||[]).map(normalizeRecall));
+  const own=related(correct);
+  return terms.filter(term=>term.id!==correct.id
+    &&!names(term).some(name=>own.has(name))
+    &&!names(correct).some(name=>related(term).has(name)));
+}
+
 function cleanStrings(values=[]){
   const source=Array.isArray(values)?values:[];
   const seen=new Set();

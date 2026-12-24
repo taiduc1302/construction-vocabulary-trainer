@@ -24,6 +24,7 @@ const ASSETS=[
   './src/onboarding.js',
   './src/vocab-inbox.js',
   './src/learning-state.js',
+  './src/clipboard.js',
   './src/lesson-progress.js',
   './src/progress-backup.js',
   './src/active-session.js',

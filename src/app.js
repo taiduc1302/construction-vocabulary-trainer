@@ -2,7 +2,7 @@ import {renderTermVisual} from './visuals-all.js';
 import {renderConstructionSequence,installSequenceControls} from './visual-sequences.js';
 import {getDrawingScenes,randomDrawingTarget,renderDrawingScene} from './drawing-challenges.js';
 import {
-  recallMatches,selectPracticePool,preferUnseen,buildUniqueOptions,mergeTermMetadata,
+  typedAnswerMatches,distractorPool,selectPracticePool,preferUnseen,buildUniqueOptions,mergeTermMetadata,
   pickTypedPrompt,drawingLabelTerms,pickDrawingLabel,estimatorChallengesForPool,pickEstimatorChallenge,focusRecencyMultiplier,mixedPracticeModes
 } from './practice-engine.js';
 import {
@@ -361,7 +361,7 @@ function shuffle(a){
   return out;
 }
 function unique(values){return [...new Set(values.filter(Boolean))]}
-function chooseDistractors(correct,field,pool=terms){return unique(shuffle(pool.filter(t=>t.id!==correct.id)).map(t=>field(t))).slice(0,3)}
+function chooseDistractors(correct,field,pool=terms){return unique(shuffle(distractorPool(correct,pool)).map(t=>field(t))).slice(0,3)}
 function blankExample(t){
   const source=fillExamples[t.id]||t.example_en;
   const re=new RegExp(t.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
@@ -638,7 +638,7 @@ function submitTypedAnswer(){
   const input=document.querySelector('#typedAnswer');
   const raw=input?.value.trim()||'';
   if(!raw){input?.focus();return}
-  completeAnswer(recallMatches(raw,currentQuestion.answer,currentQuestion.term.aliases_en||[]),{userAnswer:raw});
+  completeAnswer(typedAnswerMatches(raw,currentQuestion.term,currentQuestion.promptKind),{userAnswer:raw});
 }
 
 function nextQuestion(){makeQuestion()}

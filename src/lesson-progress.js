@@ -1,6 +1,6 @@
 // The duct bank lesson: what the learner did is kept on this device, and a missed part is a wrong
 // answer for its dictionary term, so the app's own scheduler decides when it comes back.
-import {loadLearningState,recordAnswer,recordFor,localDateKey} from './learning-state.js';
+import {browserStorage,loadLearningState,recordAnswer,recordFor,localDateKey} from './learning-state.js';
 import {SYSTEMS} from './systems.js';
 
 export const LESSON_KEY='construction-vocab-lesson-duct-bank-v1';
@@ -11,7 +11,7 @@ export function termForPart(partId){
   return Object.prototype.hasOwnProperty.call(PART_TERM,partId)?PART_TERM[partId]:null;
 }
 
-export function loadLesson(partIds,storage=globalThis.localStorage){
+export function loadLesson(partIds,storage=browserStorage()){
   let raw=null;
   try{raw=JSON.parse(storage?.getItem(LESSON_KEY)||'null')}catch{}
   const source=raw&&typeof raw==='object'?raw:{};
@@ -27,12 +27,12 @@ export function loadLesson(partIds,storage=globalThis.localStorage){
   };
 }
 
-export function saveLesson({step,done,missed,score},storage=globalThis.localStorage){
+export function saveLesson({step,done,missed,score},storage=browserStorage()){
   try{storage?.setItem(LESSON_KEY,JSON.stringify({step,done:[...done],missed:[...missed],score}));return Boolean(storage)}
   catch{return false}
 }
 
-export function clearLesson(storage=globalThis.localStorage){
+export function clearLesson(storage=browserStorage()){
   try{storage?.removeItem(LESSON_KEY)}catch{}
 }
 

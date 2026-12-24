@@ -1,3 +1,4 @@
+import {browserStorage} from './learning-state.js';
 export const PROFILE_KEY='construction-vocab-learner-profile-v1';
 export const PERSONAL_FOCUS_KEY='construction-vocab-personal-focus-v1';
 export const MAINTAINER_KEY='construction-vocab-maintainer-v1';
@@ -20,7 +21,7 @@ export function normalizeProfile(raw={}){
   return {version:1,role,focus,supportLanguage,activePackId,createdAt,updatedAt};
 }
 
-export function loadProfile(storage=globalThis.localStorage){
+export function loadProfile(storage=browserStorage()){
   if(!storage?.getItem)return null;
   try{
     const raw=storage.getItem(PROFILE_KEY);
@@ -28,7 +29,7 @@ export function loadProfile(storage=globalThis.localStorage){
   }catch{return null}
 }
 
-export function saveProfile(profile,storage=globalThis.localStorage){
+export function saveProfile(profile,storage=browserStorage()){
   const now=new Date().toISOString();
   const normalized=normalizeProfile({...profile,createdAt:profile?.createdAt||now,updatedAt:now});
   try{storage?.setItem?.(PROFILE_KEY,JSON.stringify(normalized))}catch{}
@@ -57,7 +58,7 @@ export function normalizePersonalFocus(raw){
   return {version:1,terms:[...byId.values()]};
 }
 
-export function loadPersonalFocus(storage=globalThis.localStorage){
+export function loadPersonalFocus(storage=browserStorage()){
   if(!storage?.getItem)return {version:1,terms:[]};
   try{
     const raw=storage.getItem(PERSONAL_FOCUS_KEY);
@@ -65,7 +66,7 @@ export function loadPersonalFocus(storage=globalThis.localStorage){
   }catch{return {version:1,terms:[]}}
 }
 
-export function savePersonalFocus(data,storage=globalThis.localStorage){
+export function savePersonalFocus(data,storage=browserStorage()){
   const normalized=normalizePersonalFocus(data);
   try{storage?.setItem?.(PERSONAL_FOCUS_KEY,JSON.stringify(normalized))}catch{}
   return normalized;
@@ -94,10 +95,10 @@ export function addCapturedFocus(current,id,{date=localDate()}={}){
   return normalizePersonalFocus(data);
 }
 
-export function maintainerEnabled(storage=globalThis.localStorage){
+export function maintainerEnabled(storage=browserStorage()){
   try{return storage?.getItem?.(MAINTAINER_KEY)==='on'}catch{return false}
 }
-export function setMaintainerEnabled(enabled,storage=globalThis.localStorage){
+export function setMaintainerEnabled(enabled,storage=browserStorage()){
   try{
     if(enabled)storage?.setItem?.(MAINTAINER_KEY,'on');
     else storage?.removeItem?.(MAINTAINER_KEY);

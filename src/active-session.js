@@ -1,3 +1,4 @@
+import {browserStorage} from './learning-state.js';
 export const ACTIVE_SESSION_KEY='construction-vocab-active-session-v1';
 const VERSION=1;
 const validId=id=>typeof id==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
@@ -20,7 +21,7 @@ export function normalizeActiveSession(raw,knownIds){
   };
 }
 
-export function saveActiveSession(session,storage=globalThis.localStorage){
+export function saveActiveSession(session,storage=browserStorage()){
   if(!session?.active)return false;
   try{
     storage?.setItem(ACTIVE_SESSION_KEY,JSON.stringify({
@@ -32,13 +33,13 @@ export function saveActiveSession(session,storage=globalThis.localStorage){
   }catch{return false}
 }
 
-export function loadActiveSession(knownIds,storage=globalThis.localStorage){
+export function loadActiveSession(knownIds,storage=browserStorage()){
   try{
     const raw=storage?.getItem(ACTIVE_SESSION_KEY);
     return raw?normalizeActiveSession(JSON.parse(raw),knownIds):null;
   }catch{return null}
 }
 
-export function clearActiveSession(storage=globalThis.localStorage){
+export function clearActiveSession(storage=browserStorage()){
   try{storage?.removeItem(ACTIVE_SESSION_KEY);return true}catch{return false}
 }

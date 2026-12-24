@@ -2340,7 +2340,7 @@
     "term": "mechanical excavation",
     "pronunciation": "meh-KAN-i-kul eks-kuh-VAY-shun",
     "category": "excavation",
-    "definition_en": "Excavation required for below-grade mechanical or plumbing systems such as sanitary, storm, sumps, interceptors, chambers, and service piping.",
+    "definition_en": "On building jobs, the excavation required for below-grade mechanical or plumbing systems such as sanitary, storm, sumps, interceptors, chambers, and service piping.",
     "explanation_ru": "Выемка под mechanical/plumbing системы ниже плиты: трубы, manholes, interceptors, chambers и другие элементы. В takeoff важно измерять линии и отдельные boxes/pits, но исключать пересечения, уже учтённые в footing excavation.",
     "explanation_uk": "Виїмка під mechanical/plumbing системи нижче плити: труби, manholes, interceptors, chambers та інші елементи. У takeoff важливо вимірювати лінії та окремі boxes/pits, але виключати перетини, вже враховані у footing excavation.",
     "translation_ru": [
@@ -2364,6 +2364,7 @@
       "utility-chamber"
     ],
     "common_mistakes": [
+      "In a safety plan or method statement, the same words usually mean digging with a machine instead of by hand. Read which one is meant.",
       "Mechanical excavation is a scope description, not a universal pay item.",
       "Avoid double counting where a trench overlaps footing or chamber excavation already measured."
     ],

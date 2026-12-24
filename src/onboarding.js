@@ -1,8 +1,9 @@
 import {
-  VOCAB_INBOX_LIMIT,normalizeRequestedTerms,addInboxTerms,removeInboxTerm,
+  VOCAB_INBOX_LIMIT,normalizeRequestedTerms,addInboxTerms,termsNotInInbox,removeInboxTerm,
   inboxTerms,loadInbox,saveInbox,clearInbox as clearStoredInbox
 } from './vocab-inbox.js';
 import {maintainerEnabled} from './learner-profile.js';
+import {copyText} from './clipboard.js';
 
 export {normalizeRequestedTerms} from './vocab-inbox.js';
 export const REPO='taiduc1302/construction-vocabulary-trainer';
@@ -12,13 +13,16 @@ const INSTALL_RESHOW_MS=7*24*60*60*1000;
 const MAX_BATCH_TERMS=25;
 let vocabInbox=loadInbox();
 let syncedInboxKeys=new Set();
+let publishedFocus=null;
 
 function isStandalone(){
   return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
 }
 
-function isIos(){
-  return /iphone|ipad|ipod/i.test(navigator.userAgent);
+// Safari on an iPad calls itself a Mac. A real Mac has no touch screen.
+export function isIos(nav=navigator){
+  const agent=nav.userAgent||'';
+  return /iphone|ipad|ipod/i.test(agent)||(/macintosh/i.test(agent)&&nav.maxTouchPoints>1);
 }
 
 function installDismissedRecently(){
@@ -58,24 +62,6 @@ function setStatus(message,type='neutral'){
   status.dataset.state=type;
 }
 
-async function copyPrompt(prompt){
-  if(navigator.clipboard?.writeText){
-    await navigator.clipboard.writeText(prompt);
-    return true;
-  }
-
-  const area=document.createElement('textarea');
-  area.value=prompt;
-  area.setAttribute('readonly','');
-  area.style.position='fixed';
-  area.style.opacity='0';
-  document.body.appendChild(area);
-  area.select();
-  const copied=document.execCommand('copy');
-  area.remove();
-  return copied;
-}
-
 function inputTerms({forSend=false}={}){
   const input=document.querySelector('#addWordInput');
   const terms=normalizeRequestedTerms(input?.value);
@@ -95,8 +81,8 @@ async function shareBuiltPrompt(prompt,{successMessage='Prompt shared. Choose Ch
   if(!prompt)return false;
   if(!navigator.share){
     try{
-      const copied=await copyPrompt(prompt);
-      setStatus(copied?'Copied. Paste it into ChatGPT.':'Could not copy automatically.','success');
+      const copied=await copyText(prompt);
+      setStatus(copied?'Copied. Paste it into ChatGPT.':'Could not copy automatically.',copied?'success':'error');
       return copied;
     }catch{
       setStatus('Could not copy automatically.','error');
@@ -119,8 +105,8 @@ async function handleCopy(){
   if(!terms)return;
   const prompt=buildPrompt(terms.join(', '));
   try{
-    const copied=await copyPrompt(prompt);
-    setStatus(copied?'Copied. Paste it into ChatGPT.':'Could not copy automatically.','success');
+    const copied=await copyText(prompt);
+    setStatus(copied?'Copied. Paste it into ChatGPT.':'Could not copy automatically.',copied?'success':'error');
   }catch{
     setStatus('Could not copy automatically. Try Send now instead.','error');
   }
@@ -141,7 +127,7 @@ function escapeHtml(value=''){
 
 function syncKey(value){
   return String(value||'')
-    .toLocaleLowerCase()
+    .toLowerCase()
     .replace(/&/g,' and ')
     .replace(/[^a-z0-9]+/g,' ')
     .trim()
@@ -241,7 +227,9 @@ function saveCurrentToInbox(){
   const before=vocabInbox.length;
   vocabInbox=saveInbox(addInboxTerms(vocabInbox,terms.join(', ')));
   const added=vocabInbox.length-before;
-  document.querySelector('#addWordInput').value='';
+  // A full inbox takes only some of the terms; the others stay in the field.
+  document.querySelector('#addWordInput').value=termsNotInInbox(vocabInbox,terms).join(', ');
+  if(publishedFocus)syncedInboxKeys=syncedInboxKeysForFocus(...publishedFocus,vocabInbox);
   renderInbox();
   const panel=document.querySelector('#vocabInboxPanel');
   if(panel)panel.open=true;
@@ -270,12 +258,12 @@ async function copyInbox(){
   if(!allTerms.length){setStatus('Your vocabulary inbox is empty.','error');return}
   const terms=allTerms.slice(0,MAX_BATCH_TERMS);
   try{
-    const copied=await copyPrompt(buildPrompt(terms.join(', ')));
+    const copied=await copyText(buildPrompt(terms.join(', ')));
     setStatus(copied
       ?(allTerms.length>MAX_BATCH_TERMS
         ?`Copied the first ${MAX_BATCH_TERMS} of ${allTerms.length} saved terms. Paste into ChatGPT.`
         :'Inbox prompt copied. Paste it into ChatGPT.')
-      :'Could not copy automatically.','success');
+      :'Could not copy automatically.',copied?'success':'error');
   }catch{
     setStatus('Could not copy the inbox prompt.','error');
   }
@@ -393,7 +381,8 @@ async function loadRecentFocus(){
       fetchJsonFresh('data/term-meta.json')
     ]);
     const allTerms=[...core,...expanded];
-    syncedInboxKeys=syncedInboxKeysForFocus(focus,allTerms,termMetadata,vocabInbox);
+    publishedFocus=[focus,allTerms,termMetadata];
+    syncedInboxKeys=syncedInboxKeysForFocus(...publishedFocus,vocabInbox);
     renderInbox();
     const recent=recentFocusItems(focus,allTerms,5);
     list.innerHTML=recent.length
