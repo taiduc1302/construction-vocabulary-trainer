@@ -2,6 +2,7 @@
    Carried over unchanged from the previous stylesheets; the UI itself is in field-manual.css. */
 .tv-label{font:700 11px system-ui,sans-serif;fill:#244f42;letter-spacing:.03em}
 .tv-small{font:600 8px system-ui,sans-serif;fill:#536c64}
+.tv-on-fill{font:600 8px system-ui,sans-serif;fill:#1f3a32}
 .tv-line,.tv-plan-line,.tv-table{fill:none;stroke:#526861;stroke-width:2}
 .tv-ground-line{fill:none;stroke:#6b7d70;stroke-width:3}
 .tv-line-heavy{fill:none;stroke:#344f47;stroke-width:4}

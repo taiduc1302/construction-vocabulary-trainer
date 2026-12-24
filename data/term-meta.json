@@ -2333,6 +2333,200 @@
         "hydraulic gradeline",
         "hydraulic grade elevation"
       ]
+    },
+    "tender": {
+      "aliases_en": [
+        "bid",
+        "tender submission"
+      ]
+    },
+    "schedule-of-quantities-and-prices": {
+      "aliases_en": [
+        "schedule of prices",
+        "bill of quantities",
+        "BOQ"
+      ]
+    },
+    "unit-rate-contract": {
+      "aliases_en": [
+        "unit price contract"
+      ]
+    },
+    "bid-bond": {
+      "aliases_en": [
+        "tender bond"
+      ]
+    },
+    "incidentals": {
+      "aliases_en": [
+        "incidental work",
+        "incidental items"
+      ]
+    },
+    "tender-extension": {
+      "aliases_en": [
+        "bid extension",
+        "closing extension",
+        "extension of closing date"
+      ]
+    },
+    "construction-plan": {
+      "aliases_en": [
+        "construction execution plan"
+      ]
+    },
+    "utility-locate": {
+      "aliases_en": [
+        "locate",
+        "line locate",
+        "utility locating"
+      ]
+    },
+    "site-setup": {
+      "aliases_en": [
+        "site set-up",
+        "site establishment"
+      ]
+    },
+    "backhauling": {
+      "aliases_en": [
+        "backhaul"
+      ]
+    },
+    "activity": {
+      "aliases_en": [
+        "work activity",
+        "cost activity"
+      ]
+    },
+    "labour-equipment-materials": {
+      "aliases_en": [
+        "LEM",
+        "labor, equipment and materials"
+      ]
+    },
+    "clearing": {
+      "aliases_en": [
+        "site clearing",
+        "tree clearing",
+        "land clearing"
+      ]
+    },
+    "grubbing": {
+      "aliases_en": [
+        "stump and root removal"
+      ]
+    },
+    "stripping": {
+      "aliases_en": [
+        "topsoil stripping",
+        "site stripping"
+      ]
+    },
+    "topsoil": {
+      "aliases_en": [
+        "top soil"
+      ]
+    },
+    "growing-medium": {
+      "aliases_en": [
+        "growing media",
+        "planting soil",
+        "planting medium"
+      ]
+    },
+    "test-pit": {
+      "aliases_en": [
+        "trial pit",
+        "exploratory pit"
+      ],
+      "drawing_labels": [
+        "TP"
+      ]
+    },
+    "bearing-capacity": {
+      "aliases_en": [
+        "soil bearing capacity",
+        "bearing resistance"
+      ]
+    },
+    "geotechnical-report": {
+      "aliases_en": [
+        "geotech report",
+        "soils report"
+      ]
+    },
+    "rough-grading": {
+      "aliases_en": [
+        "rough grade"
+      ]
+    },
+    "embankment": {
+      "aliases_en": [
+        "road embankment",
+        "fill embankment"
+      ]
+    },
+    "borrow": {
+      "aliases_en": [
+        "borrow material",
+        "borrow excavation",
+        "borrow fill"
+      ]
+    },
+    "gradation": {
+      "aliases_en": [
+        "grain size distribution",
+        "particle size distribution"
+      ]
+    },
+    "fractured-face": {
+      "aliases_en": [
+        "crushed face",
+        "fracture face"
+      ]
+    },
+    "pit-run-gravel": {
+      "aliases_en": [
+        "pit run",
+        "pitrun"
+      ]
+    },
+    "clear-crush": {
+      "aliases_en": [
+        "clear crush gravel",
+        "clear crushed rock",
+        "clear stone"
+      ]
+    },
+    "native-material": {
+      "aliases_en": [
+        "native soil",
+        "in-situ material",
+        "native ground"
+      ]
+    },
+    "modified-proctor-density": {
+      "aliases_en": [
+        "Modified Proctor",
+        "Modified Proctor maximum dry density",
+        "MPD"
+      ],
+      "drawing_labels": [
+        "MPD"
+      ]
+    },
+    "in-place-volume": {
+      "aliases_en": [
+        "in-situ volume"
+      ]
+    },
+    "weigh-ticket": {
+      "aliases_en": [
+        "scale ticket",
+        "weight ticket",
+        "weighbridge ticket"
+      ]
     }
   }
 }
