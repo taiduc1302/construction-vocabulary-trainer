@@ -33,7 +33,8 @@
       "plan-view",
       "scope-of-work",
       "mobilization",
-      "utility-conflict"
+      "utility-conflict",
+      "survey"
     ]
   },
   {
@@ -71,7 +72,11 @@
       "price-validity",
       "addendum",
       "rfi",
-      "rfq"
+      "rfq",
+      "estimate",
+      "crew",
+      "quotation",
+      "risk"
     ]
   },
   {
@@ -170,7 +175,8 @@
       "manhole-frame-and-cover",
       "catch-basin-grate",
       "pipe-crown",
-      "pipe-invert"
+      "pipe-invert",
+      "connection"
     ]
   },
   {
@@ -1008,7 +1014,8 @@
       "native-material",
       "modified-proctor-density",
       "in-place-volume",
-      "weigh-ticket"
+      "weigh-ticket",
+      "native-backfill"
     ]
   }
 ]

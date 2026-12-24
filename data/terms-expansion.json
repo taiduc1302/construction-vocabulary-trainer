@@ -16489,5 +16489,231 @@
       "Domes mean stop or caution; long raised bars show direction. They are different products."
     ],
     "difficulty": 2
+  },
+  {
+    "id": "estimate",
+    "term": "estimate",
+    "pronunciation": "ES-tuh-mit",
+    "category": "estimating",
+    "definition_en": "A calculated forecast of what defined work will cost, built from quantities, crews, prices and stated assumptions.",
+    "explanation_ru": "Расчёт ожидаемых затрат на работы: объёмы, бригады, цены и записанные допущения. Это ещё не цена предложения: к затратам добавляют накладные расходы и прибыль.",
+    "explanation_uk": "Розрахунок очікуваних витрат на роботи: обсяги, бригади, ціни та записані припущення. Це ще не ціна пропозиції: до витрат додають накладні витрати і прибуток.",
+    "translation_ru": [
+      "смета",
+      "расчёт стоимости работ"
+    ],
+    "translation_uk": [
+      "кошторис",
+      "розрахунок вартості робіт"
+    ],
+    "translation_vi": [
+      "dự toán",
+      "bản dự toán chi phí"
+    ],
+    "example_en": "Update the estimate when an addendum changes the pipe quantities.",
+    "scenario": "Quantities, crew hours, supplier prices and written assumptions are added up to show what the job should cost, before markup turns it into a bid.",
+    "visual": "Cost sheet with rows for pipe, machine and labour that add up to one highlighted total.",
+    "related_terms": [
+      "quantity-takeoff",
+      "production-rate",
+      "contingency"
+    ],
+    "common_mistakes": [
+      "The cost forecast is not the bid price: overhead and profit are added to it, and the final cost can still be different."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "crew",
+    "term": "crew",
+    "pronunciation": "KROO",
+    "category": "estimating",
+    "definition_en": "A group of workers, usually with the equipment they use, planned and priced as one unit for an operation.",
+    "explanation_ru": "Группа рабочих, обычно вместе с техникой, которую в расчёте считают одной единицей: у неё есть стоимость в день и производительность.",
+    "explanation_uk": "Група робітників, зазвичай разом із технікою, яку в розрахунку вважають однією одиницею: вона має вартість за день і продуктивність.",
+    "translation_ru": [
+      "бригада",
+      "звено рабочих"
+    ],
+    "translation_uk": [
+      "бригада",
+      "ланка робітників"
+    ],
+    "translation_vi": [
+      "tổ đội thi công",
+      "đội thi công"
+    ],
+    "example_en": "Check the daily cost of the pipe crew before you change its production rate.",
+    "scenario": "A foreman, an operator, two pipelayers and an excavator are priced together as one daily cost for the sewer work.",
+    "visual": "Three workers and an excavator inside one dashed boundary.",
+    "related_terms": [
+      "production-rate",
+      "labour-equipment-materials",
+      "activity"
+    ],
+    "common_mistakes": [
+      "Some companies count only the workers here and price the equipment separately. Check what the daily rate includes."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "native-backfill",
+    "term": "native backfill",
+    "pronunciation": "NAY-tiv BAK-fil",
+    "category": "earthworks",
+    "definition_en": "Suitable soil dug from the site and placed back into the excavation instead of imported material.",
+    "explanation_ru": "Обратная засыпка грунтом, который вынули здесь же, если он подходит по требованиям. Экономит вывоз и завоз, но под дорогой заказчик может требовать привозной гранулированный материал.",
+    "explanation_uk": "Зворотна засипка ґрунтом, який вийняли тут само, якщо він відповідає вимогам. Заощаджує вивезення і завезення, але під дорогою замовник може вимагати привізний гранульований матеріал.",
+    "translation_ru": [
+      "обратная засыпка местным грунтом"
+    ],
+    "translation_uk": [
+      "зворотна засипка місцевим ґрунтом"
+    ],
+    "translation_vi": [
+      "đắp trả bằng đất đào tại chỗ",
+      "đất đắp trả tại chỗ"
+    ],
+    "example_en": "Use native backfill above the pipe zone only where the specification allows it.",
+    "scenario": "The approved spoil beside the trench goes back in above the pipe zone, so no gravel is trucked in for that part.",
+    "visual": "Trench with a pipe in its bedding and an arrow from the spoil pile back into the trench.",
+    "related_terms": [
+      "native-material",
+      "backfill",
+      "imported-fill"
+    ],
+    "common_mistakes": [
+      "Under a paved road the owner may require imported granular material. Read the trench detail before you plan to reuse the excavated soil."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "survey",
+    "term": "survey",
+    "pronunciation": "SUR-vay",
+    "category": "drawings",
+    "definition_en": "Measurement of positions and elevations on the ground, used to record existing conditions, set out new work and check what was built.",
+    "explanation_ru": "Измерение положения и отметок на местности: съёмка существующего состояния, разбивка новых работ и проверка построенного.",
+    "explanation_uk": "Вимірювання положення та позначок на місцевості: знімання наявного стану, розбивка нових робіт і перевірка збудованого.",
+    "translation_ru": [
+      "геодезическая съёмка",
+      "геодезические измерения"
+    ],
+    "translation_uk": [
+      "геодезичне знімання",
+      "геодезичні вимірювання"
+    ],
+    "translation_vi": [
+      "khảo sát trắc địa",
+      "đo đạc hiện trường"
+    ],
+    "example_en": "Order a survey of the existing manhole inverts before you price the tie-in.",
+    "scenario": "Before design starts, two people with a total station and a rod measure where the road edges, manholes and ground levels are.",
+    "visual": "Instrument on a tripod, a sight line and a person holding a rod on sloping ground.",
+    "related_terms": [
+      "benchmark",
+      "elevation",
+      "stationing"
+    ],
+    "common_mistakes": [
+      "In British Columbia, legal property boundaries are set by a BC Land Surveyor. Construction layout does not replace that work."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "quotation",
+    "term": "quotation",
+    "pronunciation": "kwoh-TAY-shun",
+    "category": "tendering",
+    "definition_en": "A supplier's or subcontractor's written offer to provide stated goods or work at a stated price and on stated conditions.",
+    "explanation_ru": "Письменное предложение поставщика или субподрядчика: что входит, по какой цене, на каких условиях и до какой даты.",
+    "explanation_uk": "Письмова пропозиція постачальника або субпідрядника: що входить, за якою ціною, на яких умовах і до якої дати.",
+    "translation_ru": [
+      "ценовое предложение",
+      "коммерческое предложение"
+    ],
+    "translation_uk": [
+      "цінова пропозиція",
+      "комерційна пропозиція"
+    ],
+    "translation_vi": [
+      "báo giá",
+      "bản báo giá"
+    ],
+    "example_en": "The pipe supplier's quotation covers delivery to site but not unloading.",
+    "scenario": "A pipe supplier answers the request in writing with a price for each size, the delivery terms and the date until which the prices hold.",
+    "visual": "Supplier building sending a priced sheet with pipe sizes and a date to the contractor.",
+    "related_terms": [
+      "rfq",
+      "subcontractor-quote",
+      "price-validity"
+    ],
+    "common_mistakes": [
+      "Delivery, unloading, taxes or fittings can be left out. Read the exclusions before you compare prices."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "risk",
+    "term": "risk",
+    "pronunciation": "RISK",
+    "category": "estimating",
+    "definition_en": "A possible event or condition that would change the cost, time or safety of the work if it happened.",
+    "explanation_ru": "Возможное событие или условие, которое изменит стоимость, срок или безопасность работ. Его записывают, оценивают и решают, кто его несёт.",
+    "explanation_uk": "Можлива подія або умова, яка змінить вартість, строк або безпеку робіт. Її записують, оцінюють і вирішують, хто її несе.",
+    "translation_ru": [
+      "риск"
+    ],
+    "translation_uk": [
+      "ризик"
+    ],
+    "translation_vi": [
+      "rủi ro"
+    ],
+    "example_en": "Rock in the trench is a risk, so decide who pays if it is found.",
+    "scenario": "The two boreholes are far apart, so rock may or may not be met between them; the team writes this down with its likely cost.",
+    "visual": "Trench line between two boreholes with a dashed outline of possible rock and a warning triangle.",
+    "related_terms": [
+      "contingency",
+      "geotechnical-report",
+      "allowance"
+    ],
+    "common_mistakes": [
+      "This is what may happen; the contingency is the money carried for it."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "connection",
+    "term": "connection",
+    "pronunciation": "kuh-NEK-shun",
+    "category": "utilities",
+    "definition_en": "The place or part where two pipes, cables or structures are joined so that flow, power or load can pass between them.",
+    "explanation_ru": "Место или деталь, где соединены две трубы, кабеля или конструкции. В обмере такие места считают штуками, отдельно от длины трубы.",
+    "explanation_uk": "Місце або деталь, де з'єднані дві труби, кабелі чи конструкції. В обмірі такі місця рахують штуками, окремо від довжини труби.",
+    "translation_ru": [
+      "соединение",
+      "подключение"
+    ],
+    "translation_uk": [
+      "з'єднання",
+      "підключення"
+    ],
+    "translation_vi": [
+      "điểm đấu nối",
+      "mối nối"
+    ],
+    "example_en": "Count each connection to the existing main separately from the pipe length.",
+    "scenario": "The pipe length is measured already; now the estimator counts every place where the new line is joined to a main, a manhole or a building.",
+    "visual": "One main with a manhole and a building line; each joining place is ringed.",
+    "related_terms": [
+      "tie-in",
+      "service-connection",
+      "pipe-coupling"
+    ],
+    "common_mistakes": [
+      "On a utility bid the word can mean the fitting, the work or the whole line to a property. Check the pay item."
+    ],
+    "difficulty": 1
   }
 ]

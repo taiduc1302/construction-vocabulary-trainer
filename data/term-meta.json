@@ -2570,6 +2570,46 @@
       "drawing_labels": [
         "TWSI"
       ]
+    },
+    "estimate": {
+      "aliases_en": [
+        "cost estimate",
+        "construction estimate"
+      ]
+    },
+    "crew": {
+      "aliases_en": [
+        "work crew",
+        "construction crew"
+      ]
+    },
+    "native-backfill": {
+      "aliases_en": [
+        "native soil backfill",
+        "native material backfill"
+      ]
+    },
+    "survey": {
+      "aliases_en": [
+        "site survey",
+        "field survey"
+      ]
+    },
+    "quotation": {
+      "aliases_en": [
+        "quote",
+        "price quote"
+      ]
+    },
+    "risk": {
+      "aliases_en": [
+        "project risk"
+      ]
+    },
+    "connection": {
+      "aliases_en": [
+        "utility connection"
+      ]
     }
   }
 }

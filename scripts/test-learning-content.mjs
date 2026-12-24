@@ -74,3 +74,18 @@ for(const asset of ['./data/term-meta.json','./data/estimator-challenges.json'])
 }
 
 console.log(`Learning-content tests OK: ${Object.keys(metadata.terms).length} metadata records, ${labelOwners.size} drawing labels, ${challenges.length} estimator challenges, UI/runtime/PWA wiring verified.`);
+
+// The seven words that other cards already pointed to: full cards, each in a pack, with their own drawing.
+{
+  const {renderTermVisual}=await import('../src/visuals-all.js');
+  const file=path=>JSON.parse(fs.readFileSync(new URL('../data/'+path,import.meta.url),'utf8'));
+  const cards=[...file('terms.json'),...file('terms-expansion.json')];
+  const inPacks=new Set(file('learning-packs.json').flatMap(pack=>pack.term_ids));
+  const shape=term=>renderTermVisual(term,{quiz:true}).match(/<svg[\s\S]*<\/svg>/)[0].replace(/ id="[^"]*"/g,'');
+  for(const id of ['estimate','crew','native-backfill','survey','quotation','risk','connection']){
+    const card=cards.find(term=>term.id===id);
+    assert.ok(card,`missing card: ${id}`);
+    assert.ok(inPacks.has(id),`${id} is in no learning pack`);
+    assert.ok(cards.every(other=>other===card||shape(other)!==shape(card)),`${id} needs its own drawing`);
+  }
+}
