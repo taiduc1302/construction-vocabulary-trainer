@@ -45,7 +45,8 @@ const confusablePairs=[
   ['bedding','backfill'],['duct-bank','conduit'],['unit-price','lump-sum'],
   ['plan-view','profile'],['rfi','rfq'],['cut','fill'],
   ['sanitary-sewer','storm-sewer'],['force-main','sanitary-sewer'],
-  ['base-course','subbase'],['daylighting','excavation']
+  ['base-course','subbase'],['daylighting','excavation'],
+  ['running-slope','cross-slope'],['driveway-letdown','curb-ramp']
 ];
 
 const drawingScenes=getDrawingScenes();
