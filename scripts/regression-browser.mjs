@@ -202,6 +202,32 @@ await scenario('Work-term lookup, multilingual term page and personal My Words',
   assert.ok(focus.terms.some(t=>t.id==='duct-bank'));
 });
 
+await scenario('Phone: a tap on a dictionary row opens its term page',async({page})=>{
+  await openApp(page);
+  await page.locator('.tabs .tab[data-view="dictionary"]').click();
+  await page.locator('#searchInput').fill('culvert');
+  const row=page.locator('#dictionaryGrid .term-card[data-term-id="precast-headwall"]');
+  await row.waitFor();
+  await row.tap();
+  await page.waitForURL(/term\.html\?term=precast-headwall$/,{timeout:8000});
+  await page.locator('#termPage h1').waitFor();
+  assert.match(await page.locator('#termPage h1').innerText(),/precast headwall/i);
+},{mobile:true});
+
+await scenario('Desktop: a dictionary row fills the preview by mouse and by keyboard',async({page})=>{
+  await openApp(page);
+  await page.locator('.tabs .tab[data-view="dictionary"]').click();
+  await page.locator('#searchInput').fill('culvert');
+  const row=id=>page.locator('#dictionaryGrid .term-card[data-term-id="'+id+'"]');
+  await row('precast-headwall').click();
+  assert.match(await page.locator('#dictionaryDetail h2').innerText(),/precast headwall/i);
+  assert.equal(await page.locator('#dictionaryGrid .term-card.is-selected').count(),1);
+  await row('culvert').locator('a.term-open').focus();
+  await page.keyboard.press('Enter');
+  assert.match(await page.locator('#dictionaryDetail h2').innerText(),/^culvert$/i);
+  assert.ok(new URL(page.url()).pathname.endsWith('/'),'the list stays open beside the preview');
+});
+
 await scenario('Offline PWA reload retains shell and dictionary',async({page,context})=>{
   await openApp(page);
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});

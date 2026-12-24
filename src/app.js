@@ -228,6 +228,15 @@ function renderDictionaryDetail(t){
   });
 }
 
+// The dictionary row is a link to the term page. Where the preview panel is shown, a plain click fills the panel instead.
+function openDictionaryTerm(t,event){
+  if(!els.dictionaryDetail?.getClientRects().length||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  event.preventDefault();
+  try{sessionStorage.setItem('construction-vocab-dictionary-selected',t.id)}catch{}
+  renderDictionaryDetail(t);
+  document.querySelectorAll('#dictionaryGrid .term-card').forEach(card=>card.classList.toggle('is-selected',card.dataset.termId===t.id));
+}
+
 function renderDictionary(){
   if(!terms.length)return;
   const q=els.search.value.trim();
@@ -248,7 +257,12 @@ function renderDictionary(){
   filtered.forEach(t=>{
     const node=tpl.content.cloneNode(true);
     node.querySelector('.category-pill').textContent=categoryLabel(t.category);
-    node.querySelector('.term-title').textContent=t.term;
+    const rowLink=document.createElement('a');
+    rowLink.className='term-open';
+    rowLink.href=`term.html?term=${encodeURIComponent(t.id)}`;
+    rowLink.textContent=t.term;
+    rowLink.addEventListener('click',event=>openDictionaryTerm(t,event));
+    node.querySelector('.term-title').append(rowLink);
     const pronunciation=node.querySelector('.pronunciation');
     pronunciation.textContent=t.pronunciation||'';
     if(t.drawing_labels?.length){
@@ -289,18 +303,6 @@ function renderDictionary(){
         }catch{}
       });
     }
-    node.querySelector('.term-preview')?.addEventListener('click',()=>{
-      if(matchMedia('(max-width:760px)').matches){
-        location.href=`term.html?term=${encodeURIComponent(t.id)}`;
-      }else{
-        try{sessionStorage.setItem('construction-vocab-dictionary-selected',t.id)}catch{}
-        renderDictionaryDetail(t);
-        document.querySelectorAll('#dictionaryGrid .term-card').forEach(card=>card.classList.remove('is-selected'));
-        node.querySelector?.('.term-card')?.classList.add('is-selected');
-        const card=document.querySelector(`.term-card[data-term-id="${t.id}"]`);
-        card?.classList.add('is-selected');
-      }
-    });
     const cardArticle=node.querySelector('.term-card');
     cardArticle?.setAttribute('data-term-id',t.id);
     els.grid.appendChild(node);
