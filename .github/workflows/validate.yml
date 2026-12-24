@@ -170,6 +170,7 @@ jobs:
             node --check src/learner-profile.js
             node --check src/term-search.js
             node --check src/learning-state.js
+            node --check src/lesson-progress.js
             node --check src/progress-backup.js
             node --check src/active-session.js
             node --check src/practice-engine.js

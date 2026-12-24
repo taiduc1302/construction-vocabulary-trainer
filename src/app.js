@@ -6,7 +6,7 @@ import {
   pickTypedPrompt,drawingLabelTerms,pickDrawingLabel,estimatorChallengesForPool,pickEstimatorChallenge,focusRecencyMultiplier,mixedPracticeModes
 } from './practice-engine.js';
 import {
-  loadLearningState,saveLearningState,recordFor,dueNow,recordAnswer,weaknessScore,
+  STATE_KEY,loadLearningState,saveLearningState,recordFor,dueNow,recordAnswer,weaknessScore,
   adaptiveWeight,weightedPick,dailySummary,calculateStreak,setDailyGoal,recordSession,
   localDateKey
 } from './learning-state.js';
@@ -115,6 +115,18 @@ function speak(text){
 
 function updateProgress(id,correct){
   recordAnswer(learningState,id,correct,intervals);
+  renderStats();
+  renderDailyGoal();
+  renderReviewLists();
+  renderProgressView();
+  if(viewActive('dictionary'))renderDictionary();
+  window.dispatchEvent(new CustomEvent('trainer-progress-changed'));
+}
+
+// The lesson page, or another tab, writes to the same store. Without this the next answer
+// here would save the old copy over it.
+function reloadStoredProgress(){
+  learningState=loadLearningState();
   renderStats();
   renderDailyGoal();
   renderReviewLists();
@@ -923,6 +935,8 @@ async function init(){
   };
   const loadStatus=document.querySelector('#appLoadStatus');
   if(loadStatus)loadStatus.hidden=true;
+  window.addEventListener('pageshow',event=>{if(event.persisted)reloadStoredProgress()});
+  window.addEventListener('storage',event=>{if(event.key===STATE_KEY)reloadStoredProgress()});
   window.dispatchEvent(new CustomEvent('trainer-ready',{detail:window.ConstructionTrainer}));
   try{
     const savedScroll=Number(sessionStorage.getItem('construction-vocab-dictionary-scroll')||'0');

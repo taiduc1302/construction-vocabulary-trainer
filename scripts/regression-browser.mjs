@@ -583,6 +583,18 @@ await scenario('Duct bank lesson: a wrong answer is explained, the right one unl
   assert.match(await page.locator('#main .cea-eyebrow').innerText(),/step 3 of 9/i);
 });
 
+await scenario('Duct bank lesson: a missed term survives a reload and is in the Due list of the app',async({page})=>{
+  await page.goto(origin+'/lesson.html#8',{waitUntil:'domcontentloaded'});
+  await page.locator('#main .opts').nth(1).locator('button').first().click();
+  assert.match(await page.locator('#main .fb.no').first().innerText(),/Not this one/);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#pegs button').nth(8).click();
+  const row=page.locator('.plan tbody tr',{hasText:'concrete encasement'});
+  assert.match(await row.innerText(),/missed in this lesson[\s\S]*today/);
+  await page.locator('#main a[href="./?view=review"]').click();
+  await page.waitForFunction(()=>/concrete encasement/i.test(document.querySelector('#reviewList')?.textContent||''),null,{timeout:20000});
+});
+
 await scenario('390px mobile Explorer and lesson: no horizontal overflow, 44px controls',async({page})=>{
   for(const path of ['/explorer.html','/explorer.html?mode=study','/lesson.html','/term.html?term=concrete-encasement']){
     await page.goto(origin+path,{waitUntil:'domcontentloaded'});

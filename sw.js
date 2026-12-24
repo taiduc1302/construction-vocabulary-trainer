@@ -1,4 +1,4 @@
-const CACHE='construction-vocab-v32';
+const CACHE='construction-vocab-v33';
 const ASSETS=[
   './',
   './index.html',
@@ -24,6 +24,7 @@ const ASSETS=[
   './src/onboarding.js',
   './src/vocab-inbox.js',
   './src/learning-state.js',
+  './src/lesson-progress.js',
   './src/progress-backup.js',
   './src/active-session.js',
   './src/practice-engine.js',

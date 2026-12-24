@@ -8,6 +8,6 @@ For the Field Manual interface (see [FIELD_MANUAL.md](FIELD_MANUAL.md)).
 - Review with VoiceOver, TalkBack and a desktop screen reader; do a manual keyboard pass of every screen.
 - Review every screen in dark mode by eye (text contrast is automated only for the Explorer, the lesson and two term pages).
 - Verify real browser zoom, not only the 195 px reflow approximation.
-- Save lesson progress and feed missed lesson terms into the review scheduler.
+- Write dictionary cards for warning tape and duct tie-down. The lesson teaches both, but without a card a miss cannot enter the review list.
 - Use system figures in practice questions.
 - Build generated figures for a second system; the other terms still use the small per-term diagrams.
