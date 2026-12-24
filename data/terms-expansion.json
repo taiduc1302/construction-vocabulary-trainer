@@ -11389,7 +11389,7 @@
       "đoạn ống"
     ],
     "example_en": "Check the pipe section length before counting delivery pieces.",
-    "scenario": "Check the the specified item length before counting delivery pieces.",
+    "scenario": "The storm main arrives on the truck in factory-made pieces; the crew lowers them one at a time and joins each one to the last.",
     "visual": "A straight barrel with end joints and length dimension.",
     "related_terms": [
       "pipe-cut-length",
@@ -11419,7 +11419,7 @@
       "ống thoát nước tự chảy"
     ],
     "example_en": "Verify gravity pipe slope between the upstream and downstream manholes.",
-    "scenario": "Verify the specified item slope between the upstream and downstream manholes.",
+    "scenario": "No pump moves the flow in this line; it works only because every length is laid with a steady fall toward the outlet.",
     "visual": "Sloping pipe between chambers with flow direction.",
     "related_terms": [
       "storm-sewer",
@@ -11449,7 +11449,7 @@
       "ống chịu áp lực"
     ],
     "example_en": "Check the pressure pipe rating before pricing a watermain connection.",
-    "scenario": "Check the the specified item rating before pricing a watermain connection.",
+    "scenario": "Water or pumped sewage pushes on the walls and joints of this line all the time, so it is ordered by the rating it must hold, not by its fall.",
     "visual": "Closed pressurized pipe with a pressure gauge.",
     "related_terms": [
       "watermain",
@@ -11479,7 +11479,7 @@
       "ống bê tông cốt thép"
     ],
     "example_en": "Price reinforced concrete pipe by diameter, class and joint type.",
-    "scenario": "Price the specified item by diameter, class and joint type.",
+    "scenario": "The culvert under the highway needs a rigid factory-made line with a steel cage cast inside its wall, ordered by strength class.",
     "visual": "Concrete pipe wall with an internal reinforcement ring.",
     "related_terms": [
       "culvert",
@@ -11509,7 +11509,7 @@
       "ống bê tông không cốt thép"
     ],
     "example_en": "Confirm non-reinforced concrete pipe class before placing the order.",
-    "scenario": "Confirm the specified item class before placing the order.",
+    "scenario": "This small rigid sewer line is cast at the plant with no steel cage in its wall, so it is used only where the design allows it.",
     "visual": "Plain concrete wall in circular pipe section.",
     "related_terms": [
       "reinforced-concrete-pipe",
@@ -11539,7 +11539,7 @@
       "ống gang dẻo"
     ],
     "example_en": "Confirm ductile iron pipe lining and restrained joint requirements.",
-    "scenario": "Confirm the specified item lining and restrained joint requirements.",
+    "scenario": "The watermain is made of a metal that bends a little instead of snapping, with cement mortar lining inside and corrosion protection outside where the soil needs it.",
     "visual": "Metal pipe section with lining and socket end.",
     "related_terms": [
       "pressure-pipe",
@@ -11569,7 +11569,7 @@
       "ống HDPE gân sóng"
     ],
     "example_en": "Check corrugated HDPE pipe stiffness and connection details.",
-    "scenario": "Check the specified item stiffness and connection details.",
+    "scenario": "The storm line is light plastic with ribs around the outside, and the specification sets the minimum stiffness for it.",
     "visual": "Round pipe with raised outside ribs and smooth bore.",
     "related_terms": [
       "hdpe-pipe",
@@ -11599,7 +11599,7 @@
       "ống PVC SDR 35"
     ],
     "example_en": "Use PVC SDR 35 pipe only where the owner's sewer specification permits.",
-    "scenario": "Use the specified item only where the owner's sewer specification permits.",
+    "scenario": "Of the two usual plastic sewer pipes, this is the one with the thinner wall; the owner's specification allows it for the gravity main.",
     "visual": "PVC wall section with an SDR ratio dimension.",
     "related_terms": [
       "pvc-drain-pipe",
@@ -11629,7 +11629,7 @@
       "ống PVC SDR 28"
     ],
     "example_en": "Confirm PVC SDR 28 pipe is required before buying service connections.",
-    "scenario": "Confirm the specified item is required before buying service connections.",
+    "scenario": "Of the two usual plastic sewer pipes, this is the one with the thicker wall; some specifications call for it on small service laterals.",
     "visual": "Side-by-side PVC cross-sections with differing walls.",
     "related_terms": [
       "pvc-sdr35",
@@ -11659,7 +11659,7 @@
       "đường kính danh nghĩa ống"
     ],
     "example_en": "Record nominal pipe diameter separately from outside diameter for a tie-in.",
-    "scenario": "Record the specified item separately from outside diameter for a tie-in.",
+    "scenario": "The plan calls the sewer 200 mm, but neither the bore nor the exterior measures exactly that; it is a size name used for ordering.",
     "visual": "Circular pipe with nominal size label.",
     "related_terms": [
       "pipe-inside-diameter",
@@ -11689,7 +11689,7 @@
       "đường kính trong của ống"
     ],
     "example_en": "Verify pipe inside diameter used for flow capacity calculations.",
-    "scenario": "Verify the specified item used for flow capacity calculations.",
+    "scenario": "The flow calculation uses the real clear bore, measured from inner wall to inner wall, not the size name on the plan.",
     "visual": "Inner diameter dimension spanning pipe opening.",
     "related_terms": [
       "pipe-outside-diameter",
@@ -11719,7 +11719,7 @@
       "đường kính ngoài của ống"
     ],
     "example_en": "Measure the pipe outside diameter before selecting a transition coupling.",
-    "scenario": "Measure the the specified item before selecting a transition coupling.",
+    "scenario": "Before ordering a transition coupling, the crew wraps a tape around the existing main and works out the distance across its exterior.",
     "visual": "Dimension between outer faces of a pipe section.",
     "related_terms": [
       "transition-coupling",
@@ -11749,7 +11749,7 @@
       "chiều dày thành ống"
     ],
     "example_en": "Check pipe wall thickness against the specified SDR.",
-    "scenario": "Check the specified item against the specified SDR.",
+    "scenario": "Take the clear bore away from the size across the exterior and halve the result; for the same exterior size, a higher SDR number makes this smaller.",
     "visual": "Radial dimension across pipe wall.",
     "related_terms": [
       "pipe-inside-diameter",
@@ -11779,7 +11779,7 @@
       "cấp chịu lực của ống"
     ],
     "example_en": "Confirm pipe class from the material schedule and applicable standard.",
-    "scenario": "Confirm the specified item from the material schedule and applicable standard.",
+    "scenario": "Two concrete pipes have the same diameter, but the one under the deeper fill is ordered to a higher strength category in the product standard.",
     "visual": "Pipe with class designation and load arrows.",
     "related_terms": [
       "reinforced-concrete-pipe",
@@ -11809,7 +11809,7 @@
       "độ cứng vòng của ống"
     ],
     "example_en": "Verify pipe stiffness for flexible storm drainage pipe.",
-    "scenario": "Verify the specified item for flexible storm drainage pipe.",
+    "scenario": "Two plastic sewer lines look alike; the specification asks for the one that resists squashing more when it is loaded between two plates in the lab.",
     "visual": "Circular pipe compressed by side and vertical arrows.",
     "related_terms": [
       "corrugated-hdpe-pipe",
@@ -11839,7 +11839,7 @@
       "đáy trong của ống"
     ],
     "example_en": "Check pipe invert at each manhole connection.",
-    "scenario": "Check the specified item at each manhole connection.",
+    "scenario": "At the manhole, the surveyor holds the rod on the lowest point inside the sewer pipe and books that elevation.",
     "visual": "Bottom inside point of circular pipe highlighted.",
     "related_terms": [
       "invert",
@@ -11869,7 +11869,7 @@
       "đỉnh trong của ống"
     ],
     "example_en": "Check the pipe crown against the design hydraulic grade.",
-    "scenario": "Check the the specified item against the design hydraulic grade.",
+    "scenario": "The sewer fills until the water touches the highest point of its inside surface; the designer compares that elevation with the hydraulic grade.",
     "visual": "Top inside point of circular pipe highlighted.",
     "related_terms": [
       "pipe-invert",
@@ -11899,7 +11899,7 @@
       "đường ngang qua tâm ống"
     ],
     "example_en": "Compact the embedment to pipe springline as detailed.",
-    "scenario": "Compact the embedment to the specified item as detailed.",
+    "scenario": "The trench detail asks for compacted embedment up to mid-height, the level where the round pipe is widest.",
     "visual": "Horizontal line through center of a pipe.",
     "related_terms": [
       "pipe-haunch",
@@ -11929,7 +11929,7 @@
       "vùng hông dưới của ống"
     ],
     "example_en": "Inspect fill below each pipe haunch before closing the trench.",
-    "scenario": "Inspect fill below each the specified item before closing the trench.",
+    "scenario": "Voids are easily left under this part of the buried pipe: the curved lower side between the bedding and mid-height.",
     "visual": "Lower side sectors of buried pipe highlighted.",
     "related_terms": [
       "haunching",
@@ -11959,7 +11959,7 @@
       "chiều sâu đất phủ trên đỉnh ống"
     ],
     "example_en": "Confirm pipe cover depth beneath the truck route.",
-    "scenario": "Confirm the specified item beneath the truck route.",
+    "scenario": "Loaded trucks will cross the new storm line, so the designer checks the distance from its outside top up to the road surface.",
     "visual": "Grade line and vertical dimension to outer pipe top.",
     "related_terms": [
       "pipe-crown",
@@ -11989,7 +11989,7 @@
       "độ dốc dọc đường ống"
     ],
     "example_en": "Calculate pipe gradient from surveyed inverts and horizontal run.",
-    "scenario": "Calculate the specified item from surveyed inverts and horizontal run.",
+    "scenario": "Subtract the outlet elevation of the sewer from the inlet elevation, divide by the horizontal length and write the answer as a percentage.",
     "visual": "Long profile with downstream falling grade.",
     "related_terms": [
       "pipe-invert",
@@ -12019,7 +12019,7 @@
       "vùng vật liệu đệm và bao quanh ống"
     ],
     "example_en": "Measure pipe embedment boundaries from the approved trench section.",
-    "scenario": "Measure the specified item boundaries from the approved trench section.",
+    "scenario": "The trench section shows one group of selected materials under, beside and just above the pipe: bedding, haunching and the first layer over the top.",
     "visual": "Pipe zone beneath and beside pipe shaded.",
     "related_terms": [
       "bedding",
@@ -12049,7 +12049,7 @@
       "lớp lấp ban đầu quanh ống"
     ],
     "example_en": "Use approved material for initial backfill above the storm pipe.",
-    "scenario": "Use approved material for the specified item above the storm pipe.",
+    "scenario": "With the haunches filled, the crew places selected material beside the pipe and a short way over its top, and keeps the heavy roller off it.",
     "visual": "Protection material immediately over the pipe highlighted.",
     "related_terms": [
       "pipe-embedment",
@@ -12079,7 +12079,7 @@
       "vật liệu lấp trả phía trên cuối cùng"
     ],
     "example_en": "Allow for final backfill under the pavement structure.",
-    "scenario": "Allow for the specified item under the pavement structure.",
+    "scenario": "The pipe is already protected; now the rest of the trench is filled and compacted in lifts up to the road subgrade.",
     "visual": "Upper trench material highlighted.",
     "related_terms": [
       "backfill",
@@ -12109,7 +12109,7 @@
       "vùng đặt và bảo vệ ống"
     ],
     "example_en": "Price pipe zone material separately from general backfill.",
-    "scenario": "Price the specified item material separately from general backfill.",
+    "scenario": "The detail marks a band of the trench, from the underside of the bedding to a set height over the pipe, where only approved material and careful compaction are allowed.",
     "visual": "Bracket around buried pipe and protective material.",
     "related_terms": [
       "pipe-embedment",
@@ -12139,7 +12139,7 @@
       "tim tuyến ống"
     ],
     "example_en": "Check pipe alignment at existing utility crossings.",
-    "scenario": "Check the specified item at existing utility crossings.",
+    "scenario": "On the plan view, the watermain follows the road, shifts sideways around a power pole and turns at the intersection; stations and offsets fix this route.",
     "visual": "Plan centreline and station labels.",
     "related_terms": [
       "alignment",
@@ -12169,7 +12169,7 @@
       "chiều dài đoạn ống cần cắt"
     ],
     "example_en": "Confirm pipe cut length between the new wye and existing lead.",
-    "scenario": "Confirm the specified item between the new wye and existing lead.",
+    "scenario": "The visible gap between the new wye and the old lead is not enough; the crew adds what goes inside both fittings and saws the piece to that dimension.",
     "visual": "Short closing piece with cut dimension.",
     "related_terms": [
       "short-pipe-section",
@@ -12199,7 +12199,7 @@
       "độ biến dạng méo của ống"
     ],
     "example_en": "Check pipe deflection after backfilling the flexible sewer.",
-    "scenario": "Check the specified item after backfilling the flexible sewer.",
+    "scenario": "Some weeks after backfilling, the flexible sewer is slightly oval: a little wider than it is high.",
     "visual": "Distorted oval pipe compared with circular outline.",
     "related_terms": [
       "pipe-stiffness",
@@ -12229,7 +12229,7 @@
       "đầu nong ống"
     ],
     "example_en": "Keep the pipe bell end clean before inserting the next section.",
-    "scenario": "Keep the the specified part clean before inserting the next section.",
+    "scenario": "This is the widened end of the pipe; the crew wipes it clean before the next length slides into it.",
     "visual": "Pipe socket and inserted spigot at an enlarged end.",
     "related_terms": [
       "pipe-spigot-end",
@@ -12259,7 +12259,7 @@
       "đầu trơn ống"
     ],
     "example_en": "Mark the insertion depth on the pipe spigot end before assembly.",
-    "scenario": "Mark the insertion depth on the the specified part before assembly.",
+    "scenario": "The crew marks the insertion depth on this straight, narrow end and then pushes it into the socket of the next pipe.",
     "visual": "Smooth pipe end entering a socket.",
     "related_terms": [
       "pipe-bell-end",
@@ -12289,7 +12289,7 @@
       "mối nối âm dương ống"
     ],
     "example_en": "Inspect the bell and spigot joint after pulling the pipes together.",
-    "scenario": "Inspect the the specified part after pulling the pipes together.",
+    "scenario": "On the concrete storm line, the widened end of one length receives the narrow end of the next; the connection is named after these two end shapes.",
     "visual": "Bell socket with spigot and sealing ring.",
     "related_terms": [
       "pipe-bell-end",
@@ -12319,7 +12319,7 @@
       "gioăng cao su nối ống"
     ],
     "example_en": "Fit the pipe rubber gasket in the approved joint location.",
-    "scenario": "Fit the the specified part in the approved joint location.",
+    "scenario": "Before two pipes go together, the crew seats this flexible seal in the socket so that the finished line does not leak.",
     "visual": "Joint section showing compressed black rubber ring.",
     "related_terms": [
       "bell-and-spigot-joint",
@@ -12349,7 +12349,7 @@
       "gioăng cao su chữ O"
     ],
     "example_en": "Confirm the pipe O-ring cross-section matches the supplied concrete pipe joint.",
-    "scenario": "Confirm the the specified part cross-section matches the supplied concrete pipe joint.",
+    "scenario": "The seal for this concrete pipe is round in cross-section, like a cord bent into a circle; a wedge-shaped one will not fit.",
     "visual": "Circular seal seated in a joint groove.",
     "related_terms": [
       "pipe-rubber-gasket",
@@ -12379,7 +12379,7 @@
       "rãnh đặt gioăng"
     ],
     "example_en": "Clean the gasket groove before assembling the sewer joint.",
-    "scenario": "Clean the the specified part before assembling the sewer joint.",
+    "scenario": "The crew brushes grit out of the narrow recess that holds the seal, because dirt there can cause a leak even with a new seal.",
     "visual": "Close-up of joint recess and rubber ring.",
     "related_terms": [
       "pipe-o-ring",
@@ -12409,7 +12409,7 @@
       "mối nối gioăng đẩy lắp"
     ],
     "example_en": "Use the required lubricant for the push-on joint during installation.",
-    "scenario": "Use the required lubricant for the the specified part during installation.",
+    "scenario": "The watermain crew lubricates the gasket and slides the next length home; there are no bolts to tighten, and nothing locks it against thrust.",
     "visual": "Two sections being pushed together at a socket.",
     "related_terms": [
       "bell-and-spigot-joint",
@@ -12439,7 +12439,7 @@
       "mối nối ống chống tuột"
     ],
     "example_en": "Check restrained joint lengths near the pressure main bend.",
-    "scenario": "Check the specified part lengths near the pressure main bend.",
+    "scenario": "Near the bend, thrust could pull the watermain apart, so these connections have locking glands or gripping gaskets instead of ordinary ones.",
     "visual": "Pressure main joint with mechanical restraint locks.",
     "related_terms": [
       "thrust-block",
@@ -12469,7 +12469,7 @@
       "mối nối ống cơ khí"
     ],
     "example_en": "Torque the mechanical joint fasteners to the specified sequence.",
-    "scenario": "Torque the the specified part fasteners to the specified sequence.",
+    "scenario": "At the iron watermain fitting, a gland squeezes a rubber seal into the socket as the crew tightens the bolts evenly around it.",
     "visual": "Gland with bolt set and sealing ring around pipe.",
     "related_terms": [
       "ductile-iron-pipe",
@@ -12499,7 +12499,7 @@
       "mối nối mặt bích"
     ],
     "example_en": "Install the flanged joint gasket without blocking the pipe bore.",
-    "scenario": "Install the the specified part gasket without blocking the pipe bore.",
+    "scenario": "Inside the valve chamber, two flat drilled rims meet with a gasket between them, and the crew tightens the bolts in a star pattern.",
     "visual": "Two bolted flanges joined with flat gasket.",
     "related_terms": [
       "pipe-flange",
@@ -12529,7 +12529,7 @@
       "mối hàn đối đầu ống nhựa"
     ],
     "example_en": "Document each butt fusion joint on the HDPE pressure main.",
-    "scenario": "Document each the specified part on the HDPE pressure main.",
+    "scenario": "Two ends of HDPE main were trimmed flat, heated on a plate and pressed together; the finished connection has a bead all the way around.",
     "visual": "Two polyethylene pipe ends heat-fused at a bead.",
     "related_terms": [
       "hdpe-pipe",
@@ -12559,7 +12559,7 @@
       "đầu chuyển mặt bích"
     ],
     "example_en": "Allow for a flange adaptor at the valve chamber equipment interface.",
-    "scenario": "Allow for a the specified part at the valve chamber equipment interface.",
+    "scenario": "The plain-end watermain must bolt to a valve that has a flat drilled rim, so the crew adds one component between them.",
     "visual": "Plain pipe transition to bolted flange plate.",
     "related_terms": [
       "flanged-joint",
@@ -12589,7 +12589,7 @@
       "co ống"
     ],
     "example_en": "Count each pipe elbow shown in the watermain plan.",
-    "scenario": "Count each the specified part shown in the watermain plan.",
+    "scenario": "The watermain turns 45 degrees at the corner of the lot, so the takeoff carries one fitting there.",
     "visual": "Bend fitting with flow arrow turning ninety degrees.",
     "related_terms": [
       "pressure-pipe",
@@ -12619,7 +12619,7 @@
       "tê ống"
     ],
     "example_en": "Include a pipe tee at the hydrant branch from the watermain.",
-    "scenario": "Include a the specified part at the hydrant branch from the watermain.",
+    "scenario": "The hydrant lead leaves the watermain at a right angle, so the takeoff carries one fitting with three openings there.",
     "visual": "T-shaped fitting on a horizontal watermain.",
     "related_terms": [
       "wye-fitting",
@@ -12649,7 +12649,7 @@
       "tê chữ thập ống"
     ],
     "example_en": "Confirm whether the pipe cross is specified at the four-way water distribution junction.",
-    "scenario": "Confirm whether the the specified part is specified at the four-way water distribution junction.",
+    "scenario": "Watermains from all four streets meet at the intersection in one fitting with four openings.",
     "visual": "Four-way cross fitting plan view.",
     "related_terms": [
       "pipe-tee",
@@ -12679,7 +12679,7 @@
       "nắp bịt đầu ống"
     ],
     "example_en": "Provide a temporary pipe cap at the end of the watermain extension.",
-    "scenario": "Provide a temporary the specified part at the end of the watermain extension.",
+    "scenario": "The watermain stops here until the next phase, so the crew closes it with a fitting that goes over the outside of the end.",
     "visual": "External cap covering end of a straight pipe.",
     "related_terms": [
       "pipe-plug",
@@ -12709,7 +12709,7 @@
       "nút bịt ống"
     ],
     "example_en": "Install the approved pipe plug before the isolation test.",
-    "scenario": "Install the approved the specified part before the isolation test.",
+    "scenario": "Before the sewer test, the crew closes each opening with a device that fits inside the pipe and seals against its wall.",
     "visual": "Plug seated inside a circular pipe opening.",
     "related_terms": [
       "pipe-cap",
@@ -12739,7 +12739,7 @@
       "mặt bích ống"
     ],
     "example_en": "Verify pipe flange bolt-hole pattern against the equipment drawing.",
-    "scenario": "Verify the specified part bolt-hole pattern against the equipment drawing.",
+    "scenario": "This flat rim on the end of a valve has bolt holes, and their pattern must match the rim it is bolted to.",
     "visual": "Flange ring with bolt holes around pipe.",
     "related_terms": [
       "flanged-joint",
@@ -12769,7 +12769,7 @@
       "hệ neo chống lực đẩy đường ống"
     ],
     "example_en": "Show pipe thrust restraint requirements near the fire hydrant tee.",
-    "scenario": "Show the specified part requirements near the fire hydrant tee.",
+    "scenario": "Water under pressure pushes outward at every bend, tee and dead end, so the drawings show how the fittings are held: blocks, ties or locked joints.",
     "visual": "Pressure pipe bend with thrust force arrows and restraint.",
     "related_terms": [
       "thrust-block",
@@ -12799,7 +12799,7 @@
       "ống vỏ bọc bảo vệ"
     ],
     "example_en": "Price the casing pipe separately from the carrier pipe under the rail crossing.",
-    "scenario": "Price the the specified part separately from the carrier pipe under the rail crossing.",
+    "scenario": "At the rail crossing, a steel tube is installed first and the watermain then slides through it; the tube itself carries no water.",
     "visual": "Large outer casing with smaller carrier inside.",
     "related_terms": [
       "carrier-pipe",
@@ -12829,7 +12829,7 @@
       "ống dẫn chính bên trong ống vỏ"
     ],
     "example_en": "Check the carrier pipe size and centralizers inside the steel casing.",
-    "scenario": "Check the the specified part size and centralizers inside the steel casing.",
+    "scenario": "Inside the steel tube under the highway runs the line that actually holds the water, sitting on supports that keep it centred.",
     "visual": "Inner service pipe centered inside protective casing.",
     "related_terms": [
       "casing-pipe",
@@ -12859,7 +12859,7 @@
       "con kê định tâm ống trong ống vỏ"
     ],
     "example_en": "Count casing spacer sets at the intervals specified by the crossing detail.",
-    "scenario": "Count the specified part sets at the intervals specified by the crossing detail.",
+    "scenario": "These supports are clamped around the watermain at set intervals so that it slides through the steel tube and stays centred in it.",
     "visual": "Two concentric pipes linked by small centering pads.",
     "related_terms": [
       "casing-pipe",
@@ -12889,7 +12889,7 @@
       "đai sửa chữa ống"
     ],
     "example_en": "Select a pipe repair clamp by actual outside diameter and pressure rating.",
-    "scenario": "Select a the specified part by actual outside diameter and pressure rating.",
+    "scenario": "A small crack leaks on the old main; the crew wraps a gasketed steel band around it and tightens the bolts instead of replacing the length.",
     "visual": "Band clamp surrounding a damaged pipe section.",
     "related_terms": [
       "pipe-outside-diameter",
@@ -12919,7 +12919,7 @@
       "đai lấy nhánh ống có áp"
     ],
     "example_en": "Use the specified pipe tapping sleeve for the live watermain branch.",
-    "scenario": "Use the specified the specified part for the live watermain branch.",
+    "scenario": "The branch must be connected while the main stays in service, so a split body with a flanged outlet is bolted around the main before drilling.",
     "visual": "Clamped sleeve over pressurized main with outlet flange.",
     "related_terms": [
       "saddle-connection",
@@ -12949,7 +12949,7 @@
       "độ lệch góc tại mối nối ống"
     ],
     "example_en": "Check pipe joint deflection at the curved alignment before installation.",
-    "scenario": "Check the specified part at the curved alignment before installation.",
+    "scenario": "The watermain follows a long curve without any bends, because each connection is turned by a small angle within the manufacturer's limit.",
     "visual": "Two pipes meeting at a slight measured angle.",
     "related_terms": [
       "pipe-deflection",
@@ -12979,7 +12979,7 @@
       "thi công lắp ống đào mở"
     ],
     "example_en": "Estimate open-cut pipe installation separately from the trenchless crossing.",
-    "scenario": "Estimate the specified activity separately from the trenchless crossing.",
+    "scenario": "The crew excavates from the surface, lays the sewer in the trench, backfills and then restores the road; no boring is used.",
     "visual": "Open trench with pipe suspended above bedding.",
     "related_terms": [
       "trench",
@@ -13009,7 +13009,7 @@
       "kích đẩy ống ngầm"
     ],
     "example_en": "Include launch and reception shafts for pipe jacking under the road.",
-    "scenario": "Include launch and reception shafts for the specified activity under the road.",
+    "scenario": "Hydraulic rams in a launch pit push concrete pipe under the railway toward a reception pit, so the tracks stay in service.",
     "visual": "Jacking ram pushing pipe from pit beneath a road.",
     "related_terms": [
       "casing-pipe",
@@ -13039,7 +13039,7 @@
       "khoan định hướng ngang"
     ],
     "example_en": "Check horizontal directional drilling bore length and entry pit limits.",
-    "scenario": "Check the specified activity bore length and entry pit limits.",
+    "scenario": "A steered bore makes a curved path under the river, the hole is reamed wider, and a long fused HDPE string is pulled back through it.",
     "visual": "Curved underground bore trajectory between entry and exit pits.",
     "related_terms": [
       "hdpe-pipe",
@@ -13069,7 +13069,7 @@
       "rải các đoạn ống dọc tuyến"
     ],
     "example_en": "Allow space and handling for pipe stringing along the watermain corridor.",
-    "scenario": "Allow space and handling for the specified activity along the watermain corridor.",
+    "scenario": "Before joining begins, the lengths for the new main are set out on the ground one after another beside the trench.",
     "visual": "Several pipe pieces arranged beside trench.",
     "related_terms": [
       "pipe-section",
@@ -13099,7 +13099,7 @@
       "hạ ống xuống rãnh"
     ],
     "example_en": "Include lifting equipment for pipe lowering in the heavy RCP installation rate.",
-    "scenario": "Include lifting equipment for the specified activity in the heavy RCP installation rate.",
+    "scenario": "A rigger attaches the sling, and the excavator sets each length down on the bedding in the trench.",
     "visual": "Crane lifting pipe onto trench bedding.",
     "related_terms": [
       "reinforced-concrete-pipe",
@@ -13129,7 +13129,7 @@
       "cắt ống theo chiều dài"
     ],
     "example_en": "Allow for pipe cutting at the final connection to the existing main.",
-    "scenario": "Allow for the specified activity at the final connection to the existing main.",
+    "scenario": "A full length does not fit in the last gap before the existing main, so a worker saws one down and dresses the edge.",
     "visual": "Saw cutting a straight pipe segment at marked line.",
     "related_terms": [
       "pipe-cut-length",
@@ -13159,7 +13159,7 @@
       "máy laser định tuyến ống"
     ],
     "example_en": "Use the pipe laser level to verify the sewer laying line.",
-    "scenario": "Use the the specified activity to verify the sewer laying line.",
+    "scenario": "This instrument sits in the manhole and sends a beam along the sewer; the crew sets each length to the target to keep line and grade.",
     "visual": "Laser reference beam across a trench pipe line.",
     "related_terms": [
       "pipe-gradient",
@@ -13189,7 +13189,7 @@
       "kiểm tra độ biến dạng ống"
     ],
     "example_en": "Schedule the pipe deflection test after backfill and required waiting period.",
-    "scenario": "Schedule the the specified activity after backfill and required waiting period.",
+    "scenario": "After the waiting period, a rigid gauge of a fixed size is pulled through the plastic sewer; if it jams, the line has gone too far out of round.",
     "visual": "Mandrel being pulled through a buried flexible pipe.",
     "related_terms": [
       "pipe-deflection",
@@ -13219,7 +13219,7 @@
       "thử kín ống bằng áp suất khí"
     ],
     "example_en": "Provide temporary plugs and gauges for the pipe air test.",
-    "scenario": "Provide temporary plugs and gauges for the the specified activity.",
+    "scenario": "The crew seals both ends of the gravity sewer, uses a compressor to bring it to a low pressure and times how fast the gauge falls.",
     "visual": "Isolated pipe run with gauge and end plugs.",
     "related_terms": [
       "gravity-pipe",
@@ -13249,7 +13249,7 @@
       "thử áp lực thủy tĩnh"
     ],
     "example_en": "Carry out the hydrostatic pressure test before the watermain is commissioned.",
-    "scenario": "Carry out the the specified activity before the watermain is commissioned.",
+    "scenario": "The new watermain is filled, trapped air is let out, and a pump holds it at the specified value for the specified time while the crew checks for loss.",
     "visual": "Water-filled main with pump and pressure gauge.",
     "related_terms": [
       "pressure-pipe",
@@ -13279,7 +13279,7 @@
       "thử rò rỉ đường ống"
     ],
     "example_en": "Record pipe leakage test results for each accepted sewer segment.",
-    "scenario": "Record the specified activity results for each accepted sewer segment.",
+    "scenario": "The inspector needs a result showing how much the finished sewer loses between two manholes, by whichever method the specification approves.",
     "visual": "Two capped pipe ends and leakage measuring device.",
     "related_terms": [
       "pipe-air-test",
@@ -13309,7 +13309,7 @@
       "kiểm tra ống bằng camera CCTV"
     ],
     "example_en": "Include CCTV pipe inspection and footage handover in the sanitary sewer scope.",
-    "scenario": "Include the specified activity and footage handover in the sanitary sewer scope.",
+    "scenario": "A small tractor with a light and a lens drives through the new sewer and records cracks, low spots and open joints for the report.",
     "visual": "Camera crawler in sewer pipe and video monitor.",
     "related_terms": [
       "sanitary-sewer",
@@ -13339,7 +13339,7 @@
       "súc rửa đường ống"
     ],
     "example_en": "Allow for pipe flushing before watermain commissioning tests.",
-    "scenario": "Allow for the specified activity before watermain commissioning tests.",
+    "scenario": "The crew opens the end of the new main and lets fast water carry sand and debris out of it.",
     "visual": "Flow arrows expelling sediment from end pipe.",
     "related_terms": [
       "watermain",
@@ -13369,7 +13369,7 @@
       "khử trùng đường ống cấp nước"
     ],
     "example_en": "Include watermain disinfection and clearance sampling before service.",
-    "scenario": "Include the specified activity and clearance sampling before service.",
+    "scenario": "Chlorine solution stands in the new main for the specified time; then it is removed safely, and a lab checks water samples before service begins.",
     "visual": "New watermain with treatment and water quality sample.",
     "related_terms": [
       "watermain",
@@ -13399,7 +13399,7 @@
       "bịt kín đường ống"
     ],
     "example_en": "Set up pipe plugging before the controlled bypass changeover.",
-    "scenario": "Set up the specified activity before the controlled bypass changeover.",
+    "scenario": "This step of the bypass plan closes the sewer from inside with inflatable devices, so that the upstream flow goes to the pumps.",
     "visual": "End plug and pressure restraint in pipe.",
     "related_terms": [
       "pipe-plug",
@@ -13429,7 +13429,7 @@
       "cô lập đoạn đường ống"
     ],
     "example_en": "Confirm the pipe isolation sequence with the utility owner.",
-    "scenario": "Confirm the the specified activity sequence with the utility owner.",
+    "scenario": "The utility crew closes valves on both sides of the break, locks them and proves that this part of the main is cut off from the network.",
     "visual": "Segment bracketed by closed valves.",
     "related_terms": [
       "valve",
@@ -13459,7 +13459,7 @@
       "chống đỡ vách rãnh đặt ống"
     ],
     "example_en": "Carry pipe trench shoring as a separate allowance when required.",
-    "scenario": "Carry the specified activity as a separate allowance when required.",
+    "scenario": "Hydraulic braces and sheeting hold the two sides of the excavation apart while the sewer is laid, and they come out as it is backfilled.",
     "visual": "Trench braces and shield around exposed pipe.",
     "related_terms": [
       "shoring",
@@ -13489,7 +13489,7 @@
       "kiểm tra kín mối nối ống"
     ],
     "example_en": "Complete pipe joint testing where the specification requires individual joint checks.",
-    "scenario": "Complete the specified activity where the specification requires individual joint checks.",
+    "scenario": "On the large concrete storm line, a ring with two inflatable seals covers one connection at a time, and only that small space is pressurized.",
     "visual": "Testing tool inserted across a gasketed pipe joint.",
     "related_terms": [
       "bell-and-spigot-joint",
@@ -13519,7 +13519,7 @@
       "hố ga bê tông đúc sẵn"
     ],
     "example_en": "Price each precast manhole by depth, diameter and complete section schedule.",
-    "scenario": "Price each the specified item by depth, diameter and complete section schedule.",
+    "scenario": "The sewer access chamber arrives as a base, barrel sections and a top, and the crew stacks them in the excavation instead of pouring it on site.",
     "visual": "Stack of concrete manhole sections below a metal cover.",
     "related_terms": [
       "manhole",
@@ -13549,7 +13549,7 @@
       "đáy hố ga đúc sẵn"
     ],
     "example_en": "Confirm precast manhole base openings and channel before delivery.",
-    "scenario": "Confirm the specified item openings and channel before delivery.",
+    "scenario": "This lowest piece of the access chamber is set on levelled gravel first; it has the openings for the sewer pipes.",
     "visual": "Round base section with two pipe inlet ports.",
     "related_terms": [
       "precast-manhole",
@@ -13579,7 +13579,7 @@
       "đốt thân hố ga đúc sẵn"
     ],
     "example_en": "Count each precast riser section using the available manufactured heights.",
-    "scenario": "Count the specified items using the available manufactured heights.",
+    "scenario": "The takeoff adds these concrete cylinders between the base and the cone until the chamber reaches the required height.",
     "visual": "Stackable cylinder between base and cone.",
     "related_terms": [
       "precast-manhole",
@@ -13609,7 +13609,7 @@
       "đốt côn lệch tâm hố ga"
     ],
     "example_en": "Verify eccentric cone section orientation relative to the sewer access side.",
-    "scenario": "Verify the specified item orientation relative to the sewer access side.",
+    "scenario": "The top piece of the access chamber tapers to one side, so one wall stays vertical and the steps run straight down it.",
     "visual": "Tapered top with off-centre circular opening.",
     "related_terms": [
       "precast-manhole",
@@ -13639,7 +13639,7 @@
       "đốt côn đồng tâm hố ga"
     ],
     "example_en": "Check concentric cone section availability for the specified manhole diameter.",
-    "scenario": "Check the specified item availability for the specified manhole diameter.",
+    "scenario": "The top piece of the access chamber tapers equally all around, so the opening sits over the centre of the barrel.",
     "visual": "Symmetrical cone top with centred access.",
     "related_terms": [
       "eccentric-cone-section",
@@ -13669,7 +13669,7 @@
       "tấm đan bê tông đúc sẵn hố ga"
     ],
     "example_en": "Use the precast flat top where the manhole detail shows no cone.",
-    "scenario": "Use the the specified item where the manhole detail shows no cone.",
+    "scenario": "The access chamber is too shallow for a tapered piece, so a level concrete slab with an opening closes the barrel and carries the frame.",
     "visual": "Flat chamber top slab with circular access opening.",
     "related_terms": [
       "precast-manhole",
@@ -13699,7 +13699,7 @@
       "vòng kê cao độ hố ga đúc sẵn"
     ],
     "example_en": "Include each precast grade ring below the manhole frame in the final road elevation.",
-    "scenario": "Include the specified items below the manhole frame in the final road elevation.",
+    "scenario": "A few thin concrete hoops are stacked under the iron frame to bring it to the final road elevation.",
     "visual": "Thin round rings stacked directly below manhole frame.",
     "related_terms": [
       "manhole-frame",
@@ -13729,7 +13729,7 @@
       "bậc bước xuống hố ga"
     ],
     "example_en": "Check the manhole steps schedule and approved access orientation.",
-    "scenario": "Check the the specified item schedule and approved access orientation.",
+    "scenario": "These footholds in the chamber wall let a worker climb down, but they do not make entry safe by themselves.",
     "visual": "Series of access steps on inner manhole wall.",
     "related_terms": [
       "precast-manhole",
@@ -13759,7 +13759,7 @@
       "bệ tạo dốc trong hố ga"
     ],
     "example_en": "Allow for manhole benching at the sewer junction base.",
-    "scenario": "Allow for the specified item at the sewer junction base.",
+    "scenario": "On both sides of the flow path, the chamber floor is shaped concrete that slopes, so sewage runs back into the path instead of sitting there.",
     "visual": "Sloped bench surfaces on both sides of channel.",
     "related_terms": [
       "manhole-channel",
@@ -13789,7 +13789,7 @@
       "rãnh dẫn dòng trong hố ga"
     ],
     "example_en": "Match the manhole channel to incoming pipe diameters and angles.",
-    "scenario": "Match the the specified item to incoming pipe diameters and angles.",
+    "scenario": "The floor of the access chamber has a U-shaped path that guides sewage from the incoming pipe to the outgoing pipe.",
     "visual": "Concrete channel curved between two pipe ports.",
     "related_terms": [
       "manhole-benching",
@@ -13819,7 +13819,7 @@
       "hố lắng đáy hố ga"
     ],
     "example_en": "Confirm manhole sump depth before ordering the special base.",
-    "scenario": "Confirm the specified item depth before ordering the special base.",
+    "scenario": "The bottom of this storm access chamber is lower than its outgoing pipe, so grit settles there and is cleaned out later.",
     "visual": "Lowered collection recess below the outlet.",
     "related_terms": [
       "precast-manhole-base",
@@ -13849,7 +13849,7 @@
       "hố ga có ống tụt"
     ],
     "example_en": "Detail the drop manhole inlet fitting and downstream channel.",
-    "scenario": "Detail the the specified item inlet fitting and downstream channel.",
+    "scenario": "One sewer arrives much higher than the outgoing line, so a vertical pipe at the wall brings the flow down to the bottom of the access chamber.",
     "visual": "Incoming high pipe connecting down by vertical drop.",
     "related_terms": [
       "precast-manhole",
@@ -13879,7 +13879,7 @@
       "gioăng cổ ống xuyên thành hố ga"
     ],
     "example_en": "Verify manhole pipe boot outside-diameter limits for the entering pipe.",
-    "scenario": "Verify the specified item outside-diameter limits for the entering pipe.",
+    "scenario": "A flexible rubber sleeve is clamped around the sewer pipe where it enters the chamber wall, so small movements do not open a leak.",
     "visual": "Flexible boot sealing pipe through concrete wall.",
     "related_terms": [
       "precast-manhole",
@@ -13909,7 +13909,7 @@
       "lỗ khoan lõi thành hố ga"
     ],
     "example_en": "Order each manhole cored opening at the approved elevation and angle.",
-    "scenario": "Order each the specified item at the approved elevation and angle.",
+    "scenario": "The existing chamber has no hole at the new elevation, so a round one is drilled through its concrete wall with a diamond bit.",
     "visual": "Circular cored hole in chamber wall.",
     "related_terms": [
       "manhole-pipe-boot",
@@ -13939,7 +13939,7 @@
       "hố thu nước mưa bê tông đúc sẵn"
     ],
     "example_en": "Check precast catch basin size, outlet location and casting type.",
-    "scenario": "Check the specified item size, outlet location and casting type.",
+    "scenario": "The road drainage inlet arrives as a finished concrete box; the iron frame and grate for it are ordered separately.",
     "visual": "Rectangular concrete catch basin with street grate.",
     "related_terms": [
       "catch-basin",
@@ -13969,7 +13969,7 @@
       "hố lắng cặn của hố thu"
     ],
     "example_en": "Verify catch basin sump depth and cleaning access.",
-    "scenario": "Verify the specified item depth and cleaning access.",
+    "scenario": "Below the outlet pipe of the roadside inlet box there is extra depth where sand collects, and a vacuum truck empties it.",
     "visual": "Catch basin with outlet high above sediment sump.",
     "related_terms": [
       "precast-catch-basin",
@@ -13999,7 +13999,7 @@
       "cửa xả ống từ hố thu"
     ],
     "example_en": "Set the catch basin outlet invert before pipe lead installation.",
-    "scenario": "Set the the specified item invert before pipe lead installation.",
+    "scenario": "The lead to the storm main starts at this opening in the wall of the roadside inlet box.",
     "visual": "Side outlet leading to storm lateral.",
     "related_terms": [
       "catch-basin-lead",
@@ -14029,7 +14029,7 @@
       "bể kỹ thuật bê tông đúc sẵn"
     ],
     "example_en": "Price the precast utility vault separately from valves and access castings.",
-    "scenario": "Price the the specified item separately from valves and access castings.",
+    "scenario": "The valves and the water meter go into a buried concrete room that comes from the plant ready-made, with an access hatch in its roof.",
     "visual": "Rectangular precast vault with removable roof.",
     "related_terms": [
       "utility-chamber",
@@ -14059,7 +14059,7 @@
       "hộp nối bê tông đúc sẵn"
     ],
     "example_en": "Confirm precast junction box openings before casting or fabrication.",
-    "scenario": "Confirm the specified item openings before casting or fabrication.",
+    "scenario": "Several storm pipes meet in a buried factory-made concrete box; it connects the lines but takes no water from the road surface.",
     "visual": "Rectangular buried box with several pipe ports.",
     "related_terms": [
       "precast-utility-vault",
@@ -14089,7 +14089,7 @@
       "cống hộp bê tông đúc sẵn"
     ],
     "example_en": "Count precast box culvert sections by length, size and load design.",
-    "scenario": "Count the specified item sections by length, size and load design.",
+    "scenario": "The creek passes under the road through rectangular concrete units that come from the plant and are set end to end.",
     "visual": "Rectangular concrete barrel carrying water beneath road.",
     "related_terms": [
       "culvert",
@@ -14119,7 +14119,7 @@
       "mối nối đốt cống hộp"
     ],
     "example_en": "Include box culvert joint sealant and alignment checks.",
-    "scenario": "Include the specified item sealant and alignment checks.",
+    "scenario": "Sealant and alignment are checked at the place where one rectangular creek-crossing unit meets the next.",
     "visual": "Two rectangular precast sections at a sealed joint.",
     "related_terms": [
       "precast-box-culvert",
@@ -14149,7 +14149,7 @@
       "tường đầu cống đúc sẵn"
     ],
     "example_en": "Verify precast headwall opening size matches the culvert barrel.",
-    "scenario": "Verify the specified item opening size matches the culvert barrel.",
+    "scenario": "The culvert ends in a concrete wall across its opening; the wall is made at the plant, set by crane and holds back the road fill.",
     "visual": "Concrete end wall around culvert outlet.",
     "related_terms": [
       "headwall",
@@ -14179,7 +14179,7 @@
       "tường cánh cống đúc sẵn"
     ],
     "example_en": "Include precast wingwall lifting and foundation requirements.",
-    "scenario": "Include the specified item lifting and foundation requirements.",
+    "scenario": "A factory-made concrete wall angles away from the side of the culvert opening and holds back the bank beside it.",
     "visual": "Angled concrete sidewalls on culvert mouth.",
     "related_terms": [
       "precast-headwall",
@@ -14209,7 +14209,7 @@
       "móc neo nâng cấu kiện bê tông đúc sẵn"
     ],
     "example_en": "Check precast lifting anchor locations before unloading the vault.",
-    "scenario": "Check the specified item locations before unloading the vault.",
+    "scenario": "This steel insert is cast into the vault at the plant, and the rigger may pick up the unit only at these points.",
     "visual": "Lifting insert embedded in concrete with crane link.",
     "related_terms": [
       "precast-concrete",
@@ -14239,7 +14239,7 @@
       "khóa móc nâng cấu kiện bê tông đúc sẵn"
     ],
     "example_en": "Use the manufacturer-matched precast lifting clutch during manhole installation.",
-    "scenario": "Use the manufacturer-matched the specified item during manhole installation.",
+    "scenario": "The rigger locks this reusable steel connector onto the insert in the concrete unit and takes it off again after the unit is set.",
     "visual": "Lifting clutch connected to anchor at top of precast vault.",
     "related_terms": [
       "precast-lifting-anchor",
@@ -14269,7 +14269,7 @@
       "chất trám kín mối nối bê tông đúc sẵn"
     ],
     "example_en": "Use approved precast joint sealant between the manhole riser sections.",
-    "scenario": "Use approved the specified item between the manhole riser sections.",
+    "scenario": "Before the next chamber section is set, the crew lays a strip of butyl around the whole edge to keep groundwater out.",
     "visual": "Precast concrete section joint with continuous sealing bead.",
     "related_terms": [
       "precast-riser-section",
@@ -14299,7 +14299,7 @@
       "chi tiết gang đúc hạ tầng kỹ thuật"
     ],
     "example_en": "Confirm utility casting type and load rating separately from the precast structure.",
-    "scenario": "Confirm the specified assembly type and load rating separately from the precast structure.",
+    "scenario": "Frames, covers and grates are ordered from the foundry as one group, separately from the concrete chambers they sit on.",
     "visual": "Three icons: circular manhole frame, cover and grate.",
     "related_terms": [
       "manhole-frame",
@@ -14329,7 +14329,7 @@
       "sản phẩm đúc bằng gang xám"
     ],
     "example_en": "Check cast iron casting material and manufacturer certification.",
-    "scenario": "Check the specified assembly material and manufacturer certification.",
+    "scenario": "The old frame at road level is made of the traditional grey foundry metal: heavy, hard and able to crack under a sharp blow.",
     "visual": "Cross-section of cast iron cover with stiffening ribs.",
     "related_terms": [
       "utility-casting",
@@ -14359,7 +14359,7 @@
       "sản phẩm đúc bằng gang dẻo"
     ],
     "example_en": "Verify ductile iron casting grade and traffic loading.",
-    "scenario": "Verify the specified assembly grade and traffic loading.",
+    "scenario": "The new frame at road level is made of the tougher foundry metal, the one that bends before it breaks.",
     "visual": "Ductile iron grille and material mark.",
     "related_terms": [
       "cast-iron-casting",
@@ -14389,7 +14389,7 @@
       "khung nắp hố ga"
     ],
     "example_en": "Install the manhole frame flush with finished paving elevation.",
-    "scenario": "Install the the specified assembly flush with finished paving elevation.",
+    "scenario": "This iron ring is bedded on top of the access chamber at road level; it stays in place when the lid is lifted out.",
     "visual": "Circular frame ring seated atop precast collar.",
     "related_terms": [
       "manhole-cover",
@@ -14419,7 +14419,7 @@
       "nắp hố ga"
     ],
     "example_en": "Order the manhole cover with the specified sewer identification.",
-    "scenario": "Order the the specified assembly with the specified sewer identification.",
+    "scenario": "The crew lifts this heavy round piece of iron out of its seat to get into the sewer chamber.",
     "visual": "Round removable lid within cast metal frame.",
     "related_terms": [
       "manhole-frame",
@@ -14449,7 +14449,7 @@
       "bộ khung và nắp hố ga"
     ],
     "example_en": "Carry one manhole frame and cover assembly per specified access opening.",
-    "scenario": "Carry one the specified assembly assembly per specified access opening.",
+    "scenario": "The supplier quotes the iron ring and its matching lid as one set for each access chamber.",
     "visual": "Matched ring frame plus fitted circular cover.",
     "related_terms": [
       "manhole-frame",
@@ -14479,7 +14479,7 @@
       "khung nắp hố ga điều chỉnh cao độ"
     ],
     "example_en": "Use the specified adjustable manhole frame in the arterial road section.",
-    "scenario": "Use the specified the specified assembly in the arterial road section.",
+    "scenario": "The upper part of this iron assembly moves up or down in its sleeve, so the lid can be brought level with the new pavement.",
     "visual": "Telescoping manhole frame adjusted to road surface.",
     "related_terms": [
       "manhole-frame",
@@ -14509,7 +14509,7 @@
       "vòng nâng cao khung nắp hố ga"
     ],
     "example_en": "Confirm approval before using a manhole riser ring on the paved road.",
-    "scenario": "Confirm approval before using a the specified assembly on the paved road.",
+    "scenario": "The road gets a new layer of asphalt, so a thin metal hoop is set in the existing frame to lift the lid by the same amount.",
     "visual": "Narrow steel riser ring between frame and cover.",
     "related_terms": [
       "precast-grade-ring",
@@ -14539,7 +14539,7 @@
       "khung song chắn rác hố thu"
     ],
     "example_en": "Order the catch basin frame to match the precast box opening.",
-    "scenario": "Order the the specified assembly to match the precast box opening.",
+    "scenario": "This iron piece is bedded on top of the concrete inlet box, and the slotted top drops into it.",
     "visual": "Rectangular frame around catch basin opening.",
     "related_terms": [
       "precast-catch-basin",
@@ -14569,7 +14569,7 @@
       "song chắn rác hố thu nước"
     ],
     "example_en": "Include the catch basin grate and frame in the drainage takeoff.",
-    "scenario": "Include the the specified assembly and frame in the drainage takeoff.",
+    "scenario": "Road water falls into the inlet box through the slots of this iron piece, and branches stay on top.",
     "visual": "Slotted rectangular grate over drainage box.",
     "related_terms": [
       "catch-basin-frame",
@@ -14599,7 +14599,7 @@
       "bộ miệng thu nước sát bó vỉa đúc gang"
     ],
     "example_en": "Check curb inlet casting orientation with the curb and gutter profile.",
-    "scenario": "Check the specified assembly orientation with the curb and gutter profile.",
+    "scenario": "This iron piece is shaped to match the curb and gutter and takes the place of a short length of curb where the road water enters.",
     "visual": "Curb face opening feeding an inlet casting.",
     "related_terms": [
       "side-inlet-casting",
@@ -14629,7 +14629,7 @@
       "bộ miệng thu nước bên hông đúc gang"
     ],
     "example_en": "Use the specified side inlet casting at the depressed curb location.",
-    "scenario": "Use the specified the specified assembly at the depressed curb location.",
+    "scenario": "Road water enters this iron piece horizontally, through an opening in its vertical face, not only down through slots on top.",
     "visual": "Side entry hole cut in curb above drainage box.",
     "related_terms": [
       "curb-inlet-casting",
@@ -14659,7 +14659,7 @@
       "cửa thu nước kết hợp miệng bên và nắp song"
     ],
     "example_en": "Measure both grate and curb opening for the combination inlet detail.",
-    "scenario": "Measure both grate and curb opening for the the specified assembly detail.",
+    "scenario": "Road water can enter through slots in the gutter and through a second opening in the curb face at the same spot.",
     "visual": "Top grate and curb side opening feeding one chamber.",
     "related_terms": [
       "catch-basin-grate",
@@ -14689,7 +14689,7 @@
       "vách chắn hoặc chụp miệng ra của hố thu"
     ],
     "example_en": "Include the catch basin hood if the outlet detail requires one.",
-    "scenario": "Include the the specified assembly if the outlet detail requires one.",
+    "scenario": "Inside the roadside inlet box, a curved shield covers the outlet pipe so that floating litter stays behind.",
     "visual": "Internal hood covering an outlet port inside the chamber.",
     "related_terms": [
       "catch-basin-outlet",
@@ -14719,7 +14719,7 @@
       "song chắn rác rãnh thoát nước tuyến tính"
     ],
     "example_en": "Count trench drain grate lengths by channel type and load class.",
-    "scenario": "Count the specified assembly lengths by channel type and load class.",
+    "scenario": "The long narrow channel across the loading area has removable slotted pieces on top, counted by length and load class.",
     "visual": "Long channel with successive narrow slotted grates.",
     "related_terms": [
       "trench-drain",
@@ -14749,7 +14749,7 @@
       "nắp hố ga kín nước"
     ],
     "example_en": "Specify a watertight manhole cover where flood inflow protection is required.",
-    "scenario": "Specify a the specified assembly where flood inflow protection is required.",
+    "scenario": "The access chamber stands in a low area that floods, so its lid has a gasket and bolts to keep surface water out of the sewer.",
     "visual": "Round lid with sealing gasket around rim.",
     "related_terms": [
       "manhole-cover",
@@ -14779,7 +14779,7 @@
       "nắp hố ga có lỗ thông khí"
     ],
     "example_en": "Check whether the vented manhole cover is allowed on the sanitary system.",
-    "scenario": "Check whether the the specified assembly is allowed on the sanitary system.",
+    "scenario": "This lid has holes that let sewer air out, but rain can also get in, so the utility owner must allow it.",
     "visual": "Manhole cover with several ventilation holes.",
     "related_terms": [
       "manhole-cover",
@@ -14809,7 +14809,7 @@
       "nắp hố ga có khóa"
     ],
     "example_en": "Include the locking manhole cover hardware at the secure vault.",
-    "scenario": "Include the the specified assembly hardware at the secure vault.",
+    "scenario": "The lid over the telecom chamber needs a special key or captive bolts, so that the public cannot open it.",
     "visual": "Circular metal lid with locking bolt.",
     "related_terms": [
       "manhole-cover",
@@ -14839,7 +14839,7 @@
       "bộ nắp khung gang chịu tải xe"
     ],
     "example_en": "Check traffic-rated casting requirements beneath the truck route.",
-    "scenario": "Check the specified assembly requirements beneath the truck route.",
+    "scenario": "The frame and grate lie in a truck lane, so the order must show the wheel-load class they are made for.",
     "visual": "Truck wheel load arrow over a road-rated grate.",
     "related_terms": [
       "utility-casting",
@@ -14869,7 +14869,7 @@
       "điều chỉnh cao độ khung nắp hố ga"
     ],
     "example_en": "Include casting grade adjustment at all affected asphalt overlay locations.",
-    "scenario": "Include the specified assembly at all affected asphalt overlay locations.",
+    "scenario": "After the overlay, the crew breaks out around each iron top in the road, raises it and sets it level with the new asphalt.",
     "visual": "Street profile showing frame reset flush with new asphalt.",
     "related_terms": [
       "manhole-frame",
@@ -14899,7 +14899,7 @@
       "đỉnh ngoài của ống"
     ],
     "example_en": "Show the top of pipe elevation where the watermain crosses the storm sewer.",
-    "scenario": "Show the the measured feature elevation where the watermain crosses the storm sewer.",
+    "scenario": "Where the watermain passes over the storm line, the crew surveys the highest point on the outside of the storm line to check the gap.",
     "visual": "Cross-section of a pipe where the vertical reference points to the outer upper wall.",
     "related_terms": [
       "pipe-crown",
@@ -14929,7 +14929,7 @@
       "đáy ngoài của ống"
     ],
     "example_en": "Confirm the bottom of pipe elevation above the utility crossing.",
-    "scenario": "Confirm the the measured feature elevation above the utility crossing.",
+    "scenario": "Where the watermain passes over the storm line, the gap is measured from the lowest point on the outside of the watermain.",
     "visual": "Cross-section of a pipe where the vertical reference points to the lowest exterior wall.",
     "related_terms": [
       "pipe-invert",
@@ -14959,7 +14959,7 @@
       "cao độ tim ống"
     ],
     "example_en": "Use the pipe centerline elevation to coordinate the pressurized main crossing.",
-    "scenario": "Use the the measured feature to coordinate the pressurized main crossing.",
+    "scenario": "The profile of the pressure main gives one elevation, exactly halfway between the inside bottom and the inside top.",
     "visual": "Cross-section of circular pipe with horizontal centreline and a surveyed elevation marker.",
     "related_terms": [
       "pipe-invert",
@@ -14989,7 +14989,7 @@
       "cao độ đáy ống thượng lưu"
     ],
     "example_en": "Verify the upstream invert before setting the first gravity sewer section.",
-    "scenario": "Verify the the measured feature before setting the first gravity sewer section.",
+    "scenario": "The surveyor books the lowest inside elevation at the high end of the sewer run, where the flow enters it.",
     "visual": "Profile of gravity pipe entering a structure from the upstream side with an invert callout.",
     "related_terms": [
       "pipe-invert",
@@ -15019,7 +15019,7 @@
       "cao độ đáy ống hạ lưu"
     ],
     "example_en": "Check the downstream invert against the outfall connection detail.",
-    "scenario": "Check the the measured feature against the outfall connection detail.",
+    "scenario": "The surveyor books the lowest inside elevation at the low end of the sewer run, where the flow leaves it.",
     "visual": "Profile of a gravity pipe leaving a chamber with the downstream invert elevation highlighted.",
     "related_terms": [
       "pipe-invert",
@@ -15049,7 +15049,7 @@
       "độ chênh cao độ đáy ống trong hố ga"
     ],
     "example_en": "Measure the manhole invert drop from inlet to outlet elevations.",
-    "scenario": "Measure the the measured feature from inlet to outlet elevations.",
+    "scenario": "One pipe enters the access chamber a little higher than the other leaves it, and the design states the difference between the two elevations.",
     "visual": "Manhole section showing inlet and outlet invert levels with a vertical difference.",
     "related_terms": [
       "upstream-invert",
@@ -15079,7 +15079,7 @@
       "căn bằng cao độ đỉnh trong các ống"
     ],
     "example_en": "Confirm crown matching requirements where a 200 mm inlet joins a larger sanitary outlet.",
-    "scenario": "Confirm the measured feature requirements where a 200 mm inlet joins a larger sanitary outlet.",
+    "scenario": "A smaller sewer joins a larger one, and the designer sets the inside tops of both pipes at the same elevation.",
     "visual": "Manhole elevation profile with two different pipe diameters sharing an inner top reference.",
     "related_terms": [
       "pipe-crown",
@@ -15109,7 +15109,7 @@
       "thân ống"
     ],
     "example_en": "Inspect the pipe barrel for cracks before lowering the precast section.",
-    "scenario": "Inspect the the measured feature for cracks before lowering the precast section.",
+    "scenario": "The inspector looks for cracks along the straight cylindrical part of the pipe, between its two ends.",
     "visual": "Side view of a manufactured pipe with the plain cylindrical body shaded between end joints.",
     "related_terms": [
       "pipe-section",
@@ -15139,7 +15139,7 @@
       "chiều dài lắp đặt hữu dụng của đốt ống"
     ],
     "example_en": "Use the pipe lay length to estimate the number of reinforced concrete pipe sections.",
-    "scenario": "Use the the measured feature to estimate the number of reinforced concrete pipe sections.",
+    "scenario": "Each concrete pipe loses a little of its length inside the next one, so the count for the run uses what one pipe really adds.",
     "visual": "Side view of bell-and-spigot pipe with effective installed length dimension.",
     "related_terms": [
       "pipe-section",
@@ -15169,7 +15169,7 @@
       "khoảng cách thông thủy tại vị trí ống giao nhau"
     ],
     "example_en": "Check pipe crossing clearance before finalizing the sanitary sewer profile.",
-    "scenario": "Check the measured feature before finalizing the sanitary sewer profile.",
+    "scenario": "The watermain passes over the sewer, and the designer checks the gap between the outside of one and the outside of the other.",
     "visual": "Section showing two pipes crossing with a vertical clear space dimension between outer surfaces.",
     "related_terms": [
       "top-of-pipe",
@@ -15199,7 +15199,7 @@
       "đường mực nước thủy lực HGL"
     ],
     "example_en": "Review the hydraulic grade line at the proposed manhole connection.",
-    "scenario": "Review the the measured feature at the proposed manhole connection.",
+    "scenario": "On the storm profile, this shows how high the water would rise in the manholes during the design storm.",
     "visual": "Longitudinal sewer profile with hydraulic water surface line above pipe crown.",
     "related_terms": [
       "pipe-crown",

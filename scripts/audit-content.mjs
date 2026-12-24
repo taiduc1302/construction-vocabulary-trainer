@@ -18,6 +18,22 @@ function phraseIncluded(text,phrase){
   const needle=normalized(phrase);
   return needle?hay.includes(` ${needle} `):false;
 }
+// A clue must describe the term. Two patterns show that it was made by swapping the term for a placeholder.
+const FILLER=/\b(?:a|an|the) (?:a|an|the)\b|\b(?:specified|measured|required|relevant|given) (?:item|part|activity|assembly|feature|element|component|object|thing|term)s?\b/i;
+function scenarioFiller(term){
+  const scenario=String(term.scenario||'').trim();
+  const phrase=scenario.match(FILLER);
+  if(phrase)return `contains the filler phrase “${phrase[0]}”`;
+  const example=String(term.example_en||'').trim();
+  const at=example.toLowerCase().indexOf(String(term.term||'').toLowerCase());
+  if(at<0)return '';
+  const before=example.slice(0,at).toLowerCase();
+  const after=example.slice(at+term.term.length).toLowerCase();
+  const rest=scenario.length-before.length-after.length;
+  const text=scenario.toLowerCase();
+  if(rest>=0&&rest<=40&&before.length+after.length>=15&&text.startsWith(before)&&text.endsWith(after))return 'is the example sentence with the term swapped out';
+  return '';
+}
 function validDateOnly(value){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))return false;
   const date=new Date(`${value}T00:00:00.000Z`);
@@ -76,6 +92,8 @@ for(const term of terms){
   if(!Array.isArray(term.related_terms)||!term.related_terms.every(v=>typeof v==='string'&&v.trim()))errors.push(`${term.id}: related_terms must contain only non-empty strings`);
   if(term.common_mistakes!==undefined&&(!Array.isArray(term.common_mistakes)||!term.common_mistakes.every(v=>typeof v==='string'&&v.trim())))errors.push(`${term.id}: common_mistakes must contain only non-empty strings`);
   if(phraseIncluded(term.scenario,term.term))errors.push(`${term.id}: scenario leaks the answer term “${term.term}”`);
+  const filler=scenarioFiller(term);
+  if(filler)errors.push(`${term.id}: scenario ${filler}; write a clue that points to this term only`);
 
   const fillSource=fillExamples?.[term.id]||term.example_en;
   if(!phraseIncluded(fillSource,term.term))errors.push(`${term.id}: Fill-in-the-blank source must contain exact canonical term phrase “${term.term}”; add an override to data/fill-examples.json when example_en intentionally uses an inflected form`);
