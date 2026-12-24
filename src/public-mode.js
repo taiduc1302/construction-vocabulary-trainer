@@ -7,7 +7,7 @@ const ROLE_LABELS={
   estimator:'Estimator',coordinator:'Project Coordinator',field:'Field / Superintendent',
   engineer:'Civil Engineer',student:'Student / New to Civil'
 };
-const LANGUAGE_LABELS={en:'English only',ru:'Russian support',vi:'Vietnamese support'};
+const LANGUAGE_LABELS={en:'English only',ru:'Russian support',uk:'Ukrainian support',vi:'Vietnamese support'};
 const DEFAULT_PACK_BY_ROLE={
   estimator:'estimator-starter',coordinator:'civil-starter',field:'civil-starter',
   engineer:'drawing-english',student:'civil-starter'
@@ -67,6 +67,7 @@ function usePack(pack,{start=false}={}){
   const focus=applyPackToFocus(loadPersonalFocus(),pack.term_ids);
   savePersonalFocus(focus);
   applySupportLanguage();
+  document.body.classList.remove('new-user');
   dispatchFocusChanged();
   renderPathCard();
   renderPacks();
@@ -105,7 +106,7 @@ function renderPathCard(){
   host.innerHTML=`
     <div class="path-copy">
       <p class="system-kicker">Your learning path</p>
-      <h2>${escapeHtml(pack.icon)} ${escapeHtml(pack.title)}</h2>
+      <h2>${escapeHtml(pack.title)}</h2>
       <p>${escapeHtml(ROLE_LABELS[profile.role]||'Learner')} · ${escapeHtml(LANGUAGE_LABELS[profile.supportLanguage]||'English')}</p>
       <span>${escapeHtml(pack.description)}</span>
       ${progressMarkup(progress)}
@@ -125,7 +126,7 @@ function renderPacks(){
     const active=profile?.activePackId===pack.id;
     const progress=progressForPack(pack);
     return `<article class="pack-card ${active?'is-active':''}">
-      <div class="pack-card-head"><span class="pack-icon" aria-hidden="true">${escapeHtml(pack.icon)}</span><span class="pack-level">${escapeHtml(pack.level)}</span></div>
+      <div class="pack-card-head"><span class="pack-icon" aria-hidden="true"></span><span class="pack-level">${escapeHtml(pack.level)}</span></div>
       <h3>${escapeHtml(pack.title)}</h3>
       <p>${escapeHtml(pack.description)}</p>
       <div class="pack-meta">${pack.term_ids.length} terms${active?' · your active pack':''}</div>
@@ -176,6 +177,7 @@ function openOnboarding(edit=false){
   const languageOptions=[
     {id:'en',label:'English only',note:'Definitions and examples in English'},
     {id:'ru',label:'Russian support',note:'Show Russian explanation while learning'},
+    {id:'uk',label:'Ukrainian support',note:'Show Ukrainian explanation while learning'},
     {id:'vi',label:'Vietnamese support',note:'Show Vietnamese translation while learning'}
   ];
   document.body.insertAdjacentHTML('beforeend',`
@@ -188,8 +190,10 @@ function openOnboarding(edit=false){
         <fieldset><legend>1. What do you do?</legend><div class="onboarding-grid" data-choice-group="role">${optionButtons(roleOptions,role,'role')}</div></fieldset>
         <fieldset><legend>2. What do you work with most?</legend><div class="onboarding-grid onboarding-grid-focus" data-choice-group="focus">${optionButtons(focusOptions,focus,'focus')}</div></fieldset>
         <fieldset><legend>3. Learning support</legend><div class="onboarding-grid" data-choice-group="supportLanguage">${optionButtons(languageOptions,language,'supportLanguage')}</div></fieldset>
-        <div class="onboarding-recommendation" id="onboardingRecommendation"></div>
-        <button id="finishOnboarding" class="onboarding-primary" type="submit">Start learning</button>
+        <div class="onboarding-actions">
+          <div class="onboarding-recommendation" id="onboardingRecommendation" aria-live="polite"></div>
+          <button id="finishOnboarding" class="onboarding-primary" type="submit">Start learning</button>
+        </div>
       </form>
     </div>`);
   const overlay=document.querySelector('#learnerOnboarding');
@@ -224,7 +228,7 @@ function openOnboarding(edit=false){
   const refreshRecommendation=()=>{
     const pack=recommendedPack(selection.role,selection.focus);
     document.querySelector('#onboardingRecommendation').innerHTML=pack
-      ?`Recommended: <strong>${escapeHtml(pack.icon)} ${escapeHtml(pack.title)}</strong> · ${pack.term_ids.length} terms`
+      ?`Recommended: <strong>${escapeHtml(pack.title)}</strong> · ${pack.term_ids.length} terms`
       :'';
   };
   overlay.querySelectorAll('[data-choice-type]').forEach(button=>button.addEventListener('click',()=>{
@@ -243,7 +247,7 @@ function openOnboarding(edit=false){
     const pack=recommendedPack(selection.role,selection.focus);
     profile=saveProfile({...profile,...selection,activePackId:pack?.id||'',createdAt:profile?.createdAt});
     if(pack)savePersonalFocus(applyPackToFocus(loadPersonalFocus(),pack.term_ids));
-    applySupportLanguage();dispatchFocusChanged();renderPathCard();renderPacks();
+    applySupportLanguage();document.body.classList.remove('new-user');dispatchFocusChanged();renderPathCard();renderPacks();
     closeDialog();
   });
   refreshRecommendation();
@@ -297,7 +301,7 @@ function renderCaptureMatches(raw){
         <span>${escapeHtml(match||term.category)}</span>
         <strong>${escapeHtml(term.term)}</strong>
         <p>${escapeHtml(term.definition_en)}</p>
-        <small>RU: ${escapeHtml((term.translation_ru||[]).join(', '))} · VI: ${escapeHtml((term.translation_vi||[]).join(', '))}</small>
+        <small>RU: ${escapeHtml((term.translation_ru||[]).join(', '))} · UA: ${escapeHtml((term.translation_uk||[]).join(', '))} · VI: ${escapeHtml((term.translation_vi||[]).join(', '))}</small>
       </div>
       <div class="capture-match-actions">
         <button type="button" data-capture-add="${escapeHtml(term.id)}">${myWords.has(term.id)?'✓ My Words':'+ My Words'}</button>
@@ -377,6 +381,12 @@ function bindMaintainerToggle(){
   });
 }
 
+function bindPacksView(){
+  document.querySelector('[data-packs-close]')?.addEventListener('click',()=>{
+    window.ConstructionTrainer?.switchView('home');
+  });
+}
+
 function handleDeepLinks(){
   const params=new URLSearchParams(location.search);
   const requestedPack=params.get('pack');
@@ -397,6 +407,7 @@ function handleDeepLinks(){
 function onTrainerReady(api){
   if(trainer===api)return;
   trainer=api;
+  document.body.classList.toggle('new-user',!profile);
   renderPathCard();renderPacks();bindPublicCapture();handleDeepLinks();
   if(!profile)openOnboarding(false);
 }
@@ -409,7 +420,7 @@ async function initPublicMode(){
   }catch(error){
     console.warn('Learning packs unavailable.',error);packs=[];
   }
-  applyMaintainerMode();applySupportLanguage();bindMaintainerToggle();bindPublicSmart10();
+  applyMaintainerMode();applySupportLanguage();bindMaintainerToggle();bindPublicSmart10();bindPacksView();
   window.addEventListener('trainer-ready',event=>onTrainerReady(event.detail));
   window.addEventListener('trainer-progress-changed',()=>{
     renderPathCard();

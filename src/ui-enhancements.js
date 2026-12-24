@@ -12,7 +12,9 @@ function updateTabAria(){
 }
 
 function openView(view){
-  anyViewButton(view)?.click();
+  const tab=anyViewButton(view);
+  if(tab)tab.click();
+  else window.ConstructionTrainer?.switchView(view);
   if(view==='review'||view==='weak'){
     const progress=document.querySelector('.tabs .tab[data-view="progress"]');
     progress?.classList.add('active');
@@ -82,6 +84,9 @@ function handleQuickAction(action){
     case 'review':
     case 'weak':
       openView(action);
+      break;
+    case 'packs':
+      openView('packs');
       break;
     default:
       break;

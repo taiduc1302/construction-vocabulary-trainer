@@ -40,6 +40,13 @@ assert.ok(prompts.some(p=>p.kind==='definition'));
 assert.ok(prompts.some(p=>p.kind==='scenario'));
 assert.ok(prompts.some(p=>p.kind==='drawing-label'));
 assert.equal(pickTypedPrompt(enriched[0],()=>0).kind,'ru');
+// A translation prompt is asked only in the learner's own support language.
+const withUkrainian={...enriched[0],translation_uk:['водопропускна труба']};
+const translationKinds=language=>typedPromptCandidates(withUkrainian,language).map(p=>p.kind).filter(kind=>['ru','vi','uk'].includes(kind));
+assert.deepEqual(translationKinds('uk'),['uk']);
+assert.deepEqual(translationKinds('vi'),['vi']);
+assert.deepEqual(translationKinds('en'),[]);
+assert.deepEqual(translationKinds(undefined),['ru','vi','uk']);
 assert.doesNotThrow(()=>mergeTermMetadata(terms,{terms:{'duct-bank':{aliases_en:42,drawing_labels:null}}}));
 
 const aliasLeakTerm={

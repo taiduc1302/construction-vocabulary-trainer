@@ -6,7 +6,7 @@ import {SEQUENCES,supportedSequenceIds,renderConstructionSequence} from '../src/
 import {renderTermVisual} from '../src/visuals-all.js';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=file=>fs.readFileSync(path.join(ROOT,file),'utf8');
-const css=read('src/visual-sequences.css');
+const css=read('src/term-visuals.css')+read('src/field-manual.css');
 const terms=[...JSON.parse(read('data/terms.json')),...JSON.parse(read('data/terms-expansion.json'))];
 const ids=['duct-bank','culvert','trench-box'];
 assert.deepEqual(supportedSequenceIds(),ids);
@@ -41,7 +41,7 @@ assert.match(css,/prefers-reduced-motion:reduce/);
 for(const step of [1,2,3])assert.ok(css.includes(`[data-step="${step}"]`));
 for(const file of ['index.html','term.html']){
   const html=read(file);
-  assert.match(html,/src\/visual-sequences\.css/);
+  assert.match(html,/src\/term-visuals\.css/);
 }
 for(const file of ['src/app.js','src/term-page.js']){
   const code=read(file);
@@ -50,5 +50,5 @@ for(const file of ['src/app.js','src/term-page.js']){
   assert.match(code,/installSequenceControls\(document\)/);
 }
 const sw=read('sw.js');
-for(const asset of ['./src/visual-sequences.js','./src/visual-sequences.css'])assert.ok(sw.includes(asset),`PWA missing ${asset}`);
+for(const asset of ['./src/visual-sequences.js','./src/term-visuals.css'])assert.ok(sw.includes(asset),`PWA missing ${asset}`);
 console.log('Construction sequence tests OK: canonical terms, stage SVGs, safe quiz separation, PWA and accessibility wiring.');

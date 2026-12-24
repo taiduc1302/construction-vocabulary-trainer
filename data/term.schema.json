@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Construction Vocabulary Term",
   "type": "object",
-  "required": ["id","term","category","definition_en","explanation_ru","translation_ru","translation_vi","example_en","scenario","visual","related_terms","difficulty"],
+  "required": ["id","term","category","definition_en","explanation_ru","explanation_uk","translation_ru","translation_uk","translation_vi","example_en","scenario","visual","related_terms","difficulty"],
   "properties": {
     "id": {"type":"string","pattern":"^[a-z0-9]+(?:-[a-z0-9]+)*$"},
     "term": {"type":"string","minLength":1},
@@ -11,6 +11,8 @@
     "definition_en": {"type":"string","minLength":10},
     "explanation_ru": {"type":"string","minLength":10},
     "translation_ru": {"type":"array","minItems":1,"items":{"type":"string"}},
+    "explanation_uk": {"type":"string","minLength":10},
+    "translation_uk": {"type":"array","minItems":1,"items":{"type":"string"}},
     "translation_vi": {"type":"array","minItems":1,"items":{"type":"string"}},
     "example_en": {"type":"string","minLength":10},
     "scenario": {"type":"string","minLength":10},

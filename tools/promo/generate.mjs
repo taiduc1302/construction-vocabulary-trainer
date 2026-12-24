@@ -37,7 +37,7 @@ if(!term)throw new Error('The featured term does not exist in canonical vocabula
 const html=renderTermVisual(term);
 const svg=html.match(/<svg\b[^>]*>([\s\S]*?)<\/svg>/i);
 if(!svg)throw new Error('The canonical visual renderer returned no SVG for '+term.id);
-const css=fs.readFileSync(path.join(ROOT,'src/styles.css'),'utf8');
+const css=fs.readFileSync(path.join(ROOT,'src/term-visuals.css'),'utf8');
 const requiredClasses=new Set([...svg[1].matchAll(/class="([^"]+)"/g)].flatMap(match=>match[1].split(/\s+/)).filter(name=>name.startsWith('tv-')));
 const diagramCss=(css.match(/\.tv-[^{}]+\{[^{}]*\}/g)||[]).filter(rule=>[...requiredClasses].some(name=>rule.split('{')[0].includes('.'+name))).join('\n');
 if(!diagramCss.includes('.tv-concrete'))throw new Error('Missing technical visual styling from app CSS');

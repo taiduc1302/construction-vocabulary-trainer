@@ -1,0 +1,34 @@
+{
+  "_readme": "Single source of geometry for every Duct Bank figure. Change values here and run: node tools/build-figures.mjs. The example follows one published utility drawing so that the picture is real, but it is an EXAMPLE for teaching vocabulary: it is not a design, and other owners use different values.",
+  "units": "mm",
+  "example": {
+    "cols": 3,
+    "rows": 2,
+    "ductOD": 107,
+    "ductID": 101.6,
+    "clearBetweenDucts": 53,
+    "concreteCover": 81.5,
+    "sideClearance": 150,
+    "bedding": 150,
+    "coverToTopOfBank": 918.5,
+    "tapeAboveBank": 300,
+    "pavement": 100,
+    "granularBase": 250,
+    "spacerWeb": 16,
+    "spacerIntervalExample": 1500
+  },
+  "provenance": {
+    "ductCentreToCentre_160": "BC Hydro ES54 H2-02 R5 (Oct 2018), 4 inch duct: 160 mm centre-to-centre. Opened and read 2026-12-10.",
+    "edgeToFirstCentre_135": "BC Hydro ES54 H2-02 R5: 135 mm from envelope edge to first duct centre; envelope 430 / 590 / 750 mm for 2 / 3 / 4 ducts wide. Opened and read 2026-12-10.",
+    "minSeparation_50": "BC Hydro ES54 H2-02 R5 note 2: minimum duct separation 50 mm. Opened and read 2026-12-10.",
+    "ductOD_107": "BC Hydro ES54 S0-05 R2 Table 1, 4 inch DB2 outside diameter 106.85 to 107.30 mm. Reported by the research pass; not re-opened.",
+    "ductID_101.6": "Computed: OD minus 2 x 2.7 mm wall (wall as reported from ES54 S0-05 Table 1). Not re-opened.",
+    "coverToTopOfDucts_1000": "BC Hydro ES54 H0-02 R9 Table 1, standard burial depth in roadway measured to top of ducts. Reported by the research pass; not re-opened. coverToTopOfBank = 1000 - 81.5.",
+    "tapeAboveBank_300": "BC Hydro ES54 H0-02 R9 note 4 (at least 300 mm above the bank). Reported by the research pass; not re-opened.",
+    "bedding_150": "BC Hydro ES54 H1-01 R8 Figures 4 and 5 (150 mm base). Reported by the research pass; not re-opened.",
+    "sideClearance_150": "ILLUSTRATIVE. Shows a formed bank with backfill beside it. BC Hydro also allows casting against earth.",
+    "pavement_100_granularBase_250": "ILLUSTRATIVE. Road structure belongs to the road authority, not the utility.",
+    "spacerIntervalExample_1500": "ILLUSTRATIVE drawing interval. Published maxima differ: 3.0 m (BC Hydro ES54 H2-03.02, 5 inch banks, opened), 1.5 m (Hydro Ottawa GCS0005, reported).",
+    "spacerShape": "GENERIC. Not a product drawing."
+  }
+}

@@ -109,7 +109,7 @@ await scenario('Quick 10: frozen pack, four answers, refresh, finish and record 
   await startQuick(page);
   for(let i=1;i<=4;i++){
     await answer(page);
-    assert.ok((await page.locator('#sessionStatus').innerText()).includes(i+'/10'));
+    assert.match(await page.locator('#sessionStatus').innerText(),new RegExp('\\b'+i+' of 10\\b'));
     if(i<4)await next(page);
   }
   const before=await page.evaluate(()=>JSON.parse(localStorage.getItem('construction-vocab-active-session-v1')));
@@ -121,7 +121,7 @@ await scenario('Quick 10: frozen pack, four answers, refresh, finish and record 
   const restored=await page.evaluate(()=>JSON.parse(localStorage.getItem('construction-vocab-active-session-v1')));
   assert.equal(restored.done,4);
   assert.equal(restored.correct,before.correct);
-  assert.ok((await page.locator('#sessionStatus').innerText()).includes('4/10'));
+  assert.match(await page.locator('#sessionStatus').innerText(),/\b4 of 10\b/);
   for(let i=5;i<=10;i++){
     await answer(page);
     if(i<10)await next(page);
@@ -216,6 +216,11 @@ await scenario('Offline PWA reload retains shell and dictionary',async({page,con
   await page.goto(origin+'/term.html?term=duct-bank',{waitUntil:'domcontentloaded',timeout:15000});
   await page.locator('#termPage h1').waitFor({timeout:15000});
   assert.match(await page.locator('#termPage h1').innerText(),/duct bank/i);
+  await page.goto(origin+'/explorer.html?fig=axonometric',{waitUntil:'domcontentloaded',timeout:15000});
+  await page.locator('#canvas svg [data-part="duct"]').first().waitFor({timeout:15000});
+  await page.goto(origin+'/lesson.html',{waitUntil:'domcontentloaded',timeout:15000});
+  await page.locator('#main h1').waitFor({timeout:15000});
+  await page.locator('#fg svg').waitFor({timeout:15000});
   await page.goto(origin+'/?learn=culvert',{waitUntil:'domcontentloaded',timeout:15000});
   await page.waitForFunction(()=>Boolean(window.ConstructionTrainer),null,{timeout:15000});
 });
@@ -238,16 +243,15 @@ await scenario('390px mobile navigation, touch targets and data controls',async(
 },{mobile:true});
 
 
-await scenario('Dictionary process sequence: play, pause, manual next and replay',async({page})=>{
-  await openApp(page);
-  await page.locator('.tabs .tab[data-view="dictionary"]').click();
-  await page.locator('#searchInput').fill('duct bank');
-  const demo=page.locator('.construction-sequence[data-sequence-id="duct-bank"]');
+await scenario('Term page process sequence: play, pause, manual next and replay',async({page})=>{
+  // The dictionary is an index with a preview; the process sequence is on the term page.
+  await page.goto(origin+'/term.html?term=culvert',{waitUntil:'domcontentloaded'});
+  const demo=page.locator('.construction-sequence[data-sequence-id="culvert"]');
   await demo.waitFor();
   assert.equal(await demo.getAttribute('data-step'),'0');
   assert.equal(await demo.getAttribute('data-state'),'idle');
   await demo.locator('[data-sequence-action="play"]').click();
-  await page.waitForFunction(()=>document.querySelector('.construction-sequence[data-sequence-id="duct-bank"]')?.dataset.step==='1',null,{timeout:7500});
+  await page.waitForFunction(()=>document.querySelector('.construction-sequence[data-sequence-id="culvert"]')?.dataset.step==='1',null,{timeout:7500});
   await demo.locator('[data-sequence-action="pause"]').click();
   assert.equal(await demo.getAttribute('data-state'),'paused');
   await page.waitForTimeout(2350);
@@ -259,8 +263,8 @@ await scenario('Dictionary process sequence: play, pause, manual next and replay
   assert.equal(await demo.getAttribute('data-state'),'playing');
 });
 
-await scenario('Public term pages: all three construction processes and safe quiz separation',async({page})=>{
-  for(const id of ['culvert','duct-bank','trench-box']){
+await scenario('Public term pages: process sequences, Duct bank system figure and safe quiz separation',async({page})=>{
+  for(const id of ['culvert','trench-box']){
     await page.goto(origin+'/term.html?term='+id,{waitUntil:'domcontentloaded'});
     const demo=page.locator('.construction-sequence[data-sequence-id="'+id+'"]');
     await demo.waitFor();
@@ -269,6 +273,12 @@ await scenario('Public term pages: all three construction processes and safe qui
     assert.equal(await demo.locator('[data-sequence-action]').count(),4);
     assert.equal(await demo.locator('svg[role="img"]').count(),1);
   }
+  // Duct bank belongs to a system: its page shows the generated figures, and the build sequence is in the Explorer.
+  await page.goto(origin+'/term.html?term=duct-bank',{waitUntil:'domcontentloaded'});
+  await page.locator('#systemFigure .fig-stage svg').waitFor();
+  assert.equal(await page.locator('.construction-sequence').count(),0,'Duct bank no longer uses the four-frame sequence');
+  assert.equal(await page.locator('#systemFigure [role="tab"]').count(),4);
+  assert.equal(await page.locator('#systemFigure a[href="explorer.html?fig=sequence"]').count(),1,'term page links to the eight-stage build sequence');
   await openApp(page);
   await page.locator('.tabs .tab[data-view="practice"]').click();
   await page.locator('.practice-settings summary').click();
@@ -279,8 +289,8 @@ await scenario('Public term pages: all three construction processes and safe qui
 });
 
 await scenario('Reduced-motion preference: Play produces an immediate complete static illustration',async({page})=>{
-  await page.goto(origin+'/term.html?term=duct-bank',{waitUntil:'domcontentloaded'});
-  const demo=page.locator('.construction-sequence[data-sequence-id="duct-bank"]');
+  await page.goto(origin+'/term.html?term=culvert',{waitUntil:'domcontentloaded'});
+  const demo=page.locator('.construction-sequence[data-sequence-id="culvert"]');
   await demo.waitFor();
   await demo.locator('[data-sequence-action="play"]').click();
   assert.equal(await demo.getAttribute('data-step'),'3');
@@ -342,6 +352,48 @@ await scenario('Vietnamese feedback appears only after choosing VI learner suppo
   assert.match(feedback,/VI:/,'VI learners should see Vietnamese support');
   assert.doesNotMatch(feedback,/RU:/,'VI learners should not see Russian by default');
 });
+await scenario('Ukrainian support: first-run choice, feedback, search, term page, Explorer and lesson',async({page})=>{
+  await openApp(page,{onboard:false});
+  await page.locator('[data-choice-type="supportLanguage"][data-choice-value="uk"]').click();
+  await page.locator('#finishOnboarding').click();
+  await page.locator('#learnerOnboarding').waitFor({state:'detached'});
+  assert.equal(await page.evaluate(()=>document.body.dataset.supportLanguage),'uk');
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('construction-vocab-learner-profile-v1')).supportLanguage),'uk');
+  await page.locator('.tabs .tab[data-view="practice"]').click();
+  await page.locator('.practice-settings summary').click();
+  await page.locator('#practiceScope').selectOption('all');
+  await page.locator('#practiceMode').selectOption('visual');
+  await page.locator('#quizCard[data-answered="no"]').waitFor();
+  await page.locator('#quizCard .quiz-option').first().click();
+  const feedback=await page.locator('#feedback').innerText();
+  assert.match(feedback,/UA:/,'UA learners should see the Ukrainian explanation');
+  assert.match(feedback,/[іїєґ]/,'the explanation is Ukrainian text');
+  assert.doesNotMatch(feedback,/\b(?:RU|VI):/,'UA learners should not see Russian or Vietnamese');
+  await page.locator('#practiceMode').selectOption('uk-en');
+  await page.locator('#quizCard[data-answered="no"]').waitFor();
+  assert.match(await page.locator('#quizCard .quiz-question').innerText(),/[а-щьюяіїєґ]/i,'Ukrainian to English question shows a Ukrainian prompt');
+  await page.locator('.tabs .tab[data-view="dictionary"]').click();
+  await page.locator('#searchInput').fill('водопропускна');
+  await page.waitForFunction(()=>document.querySelector('#dictionaryGrid')?.textContent?.toLowerCase().includes('culvert'));
+  assert.equal(await page.locator('#dictionaryGrid .term-card').first().locator('.translation-uk').first().isVisible(),true,'index row shows the Ukrainian translation');
+  assert.equal(await page.locator('#dictionaryGrid .term-card').first().locator('.translation-block.translation-ru').isVisible(),false);
+  await page.goto(origin+'/term.html?term=culvert',{waitUntil:'domcontentloaded'});
+  await page.locator('#termPage h1').waitFor();
+  assert.equal(await page.locator('#termPage dd.translation-uk').isVisible(),true);
+  assert.equal(await page.locator('#termPage dd.translation-ru').isVisible(),false);
+  assert.equal(await page.locator('#termPage .term-note.translation-uk').isVisible(),true);
+  assert.equal(await page.locator('#termPage .term-note.translation-ru').isVisible(),false);
+  await page.goto(origin+'/explorer.html',{waitUntil:'domcontentloaded'});
+  await page.locator('#canvas svg').waitFor();
+  assert.equal(await page.locator('[data-lang="uk"]').getAttribute('aria-pressed'),'true','Explorer follows the saved support language');
+  assert.match(await page.locator('#list').innerText(),/бетонна обойма/);
+  await page.locator('#list button[data-id="concrete"]').click();
+  assert.match(await page.locator('#panel').innerText(),/UA/);
+  await page.goto(origin+'/lesson.html',{waitUntil:'domcontentloaded'});
+  await page.locator('#main h1').waitFor();
+  assert.equal(await page.locator('[data-lang="uk"]').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('#main .gloss').getAttribute('lang'),'uk');
+});
 await scenario('English-only learners see no duplicate translation blocks',async({page})=>{
   await openApp(page,{onboard:false});
   await page.locator('[data-choice-type="supportLanguage"][data-choice-value="en"]').click();
@@ -353,7 +405,7 @@ await scenario('English-only learners see no duplicate translation blocks',async
   await page.locator('#quizCard[data-answered="no"]').waitFor();
   await page.locator('#quizCard .quiz-option').first().click();
   const feedback=await page.locator('#feedback').innerText();
-  assert.doesNotMatch(feedback,/\b(?:RU|VI):/,'English-only answers should focus on English');
+  assert.doesNotMatch(feedback,/\b(?:RU|UA|VI):/,'English-only answers should focus on English');
 });
 
 
@@ -380,6 +432,142 @@ await scenario('Suspended slab is discoverable from Today and Dictionary and sho
   assert.equal(await page.locator('#categoryFilter').inputValue(),'all','typing should reset stale category restriction');
   assert.match(await page.locator('#dictionaryGrid .term-title').first().innerText(),/suspended slab/i);
   assert.ok((await page.locator('#dictionaryLoadMore').innerText()).includes('Showing'));
+},{mobile:true});
+
+
+await scenario('Pipe crown / obvert and invert are findable and linked to precast and casting trees',async({page})=>{
+  await openApp(page);
+  await page.locator('.term-tree-home-links a[href="term.html?term=pipe"]').click();
+  await page.locator('#termPage h1').waitFor();
+  assert.match(await page.locator('#termPage h1').innerText(),/^pipe$/i);
+  assert.ok(await page.locator('.term-tree-explorer').count(),'pipe card should include relationship trees');
+  assert.ok(await page.locator('.term-tree-explorer a[href="term.html?term=pipe-crown"]').count());
+  await page.locator('.term-tree-explorer a[href="term.html?term=pipe-crown"]').first().click();
+  assert.match(await page.locator('#termPage h1').innerText(),/pipe crown/i);
+  assert.match(await page.locator('#termPage').innerText(),/obvert/i);
+  await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.querySelector('#categoryFilter')?.options.length>1,null,{timeout:20000});
+  await page.locator('.tabs .tab[data-view="dictionary"]').click();
+  await page.locator('#categoryFilter').selectOption('concrete');
+  await page.locator('#searchInput').fill('obvert');
+  assert.equal(await page.locator('#categoryFilter').inputValue(),'all');
+  await page.waitForFunction(()=>document.querySelector('#dictionaryGrid')?.textContent?.toLowerCase().includes('pipe crown'));
+  assert.match(await page.locator('#dictionaryGrid .term-title').first().innerText(),/pipe crown/i);
+  await page.locator('#searchInput').fill('RCP');
+  await page.waitForFunction(()=>document.querySelector('#dictionaryGrid')?.textContent?.toLowerCase().includes('reinforced concrete pipe'));
+},{mobile:true});
+
+// ---- Duct bank system: generated figures, Explorer and lesson ----
+// Every reference inside a mounted figure must resolve to an element of the same figure.
+const figureIdProblems=()=>{
+  const ids=[...document.querySelectorAll('.cea-fig svg [id]')].map(node=>node.id);
+  const duplicates=[...new Set(ids.filter((id,index)=>ids.indexOf(id)!==index))];
+  const foreign=[];
+  document.querySelectorAll('.cea-fig svg').forEach(svg=>svg.querySelectorAll('*').forEach(node=>{
+    for(const attribute of node.attributes){
+      const target=(attribute.value.match(/url\(#([^)]+)\)/)||[])[1]||(/href$/.test(attribute.name)&&attribute.value.startsWith('#')?attribute.value.slice(1):null);
+      if(target&&document.getElementById(target)?.closest('svg')!==svg)foreign.push(target);
+    }
+  }));
+  return {duplicates,foreign:[...new Set(foreign)]};
+};
+
+await scenario('Duct bank term pages show the system figure with their own part selected',async({page})=>{
+  await page.goto(origin+'/term.html?term=base-spacer',{waitUntil:'domcontentloaded'});
+  const stage=page.locator('#systemFigure .fig-stage');
+  await stage.locator('svg').waitFor();
+  assert.ok(await stage.locator('[data-part="base-spacer"].is-sel').count()>0,'the page selects its own part');
+  assert.match(await page.locator('#systemFigure .fig-note').innerText(),/base spacer/i);
+  await stage.locator('.callout[data-part="concrete"] .bal').first().click();
+  assert.match(await page.locator('#systemFigure .fig-note').innerText(),/concrete encasement/i);
+  assert.equal(await page.locator('#systemFigure .fig-note a[href="term.html?term=concrete-encasement"]').count(),1,'a selected part links to its own term');
+  const tabs=page.locator('#systemFigure [role="tab"]');
+  assert.ok(await tabs.count()>=2);
+  await tabs.nth(1).click();
+  assert.equal(await tabs.nth(1).getAttribute('aria-selected'),'true');
+  assert.ok(await stage.locator('svg [data-part]').count()>0);
+  assert.deepEqual(await page.evaluate(figureIdProblems),{duplicates:[],foreign:[]});
+  // A term outside the system keeps its own diagram.
+  await page.goto(origin+'/term.html?term=culvert',{waitUntil:'domcontentloaded'});
+  await page.locator('.term-public-visual svg').first().waitFor();
+  assert.equal(await page.locator('#systemFigure').count(),0);
+});
+
+await scenario('System figures on Today, the dictionary preview and Drawings keep their own pattern ids',async({page})=>{
+  await openApp(page);
+  await page.locator('#todayPlate svg').waitFor();
+  assert.equal(await page.locator('#todayPlate a[href="lesson.html"]').count(),1);
+  await page.locator('.tabs .tab[data-view="dictionary"]').click();
+  await page.locator('#searchInput').fill('duct bank');
+  await page.locator('#dictionaryDetail .dictionary-detail-visual.is-system svg').waitFor();
+  await page.locator('.tabs .tab[data-view="drawing"]').click();
+  await page.locator('#systemThumbDuctBank svg').waitFor();
+  // Three copies are mounted now, two of them in hidden views. Shared ids would blank the visible hatches.
+  assert.ok(await page.locator('.cea-fig svg').count()>=3);
+  assert.deepEqual(await page.evaluate(figureIdProblems),{duplicates:[],foreign:[]});
+  assert.equal(await page.locator('.system-row a[href="lesson.html"]').count(),1);
+  assert.equal(await page.locator('.system-row a[href="explorer.html?mode=study"]').count(),1);
+});
+
+await scenario('Duct bank Explorer: part selection, Escape, eight-stage build sequence and study mode',async({page})=>{
+  await page.goto(origin+'/explorer.html',{waitUntil:'domcontentloaded'});
+  await page.locator('#canvas svg').waitFor();
+  assert.equal(await page.locator('#tabs [role="tab"]').count(),5);
+  assert.equal(await page.locator('#list button').count(),15);
+  await page.locator('#list button[data-id="duct"]').click();
+  assert.ok(await page.locator('#canvas [data-part="duct"].is-sel').count()>0,'list selection highlights the part');
+  assert.match(await page.locator('#panel h2').innerText(),/duct/i);
+  assert.equal(await page.locator('#panel a[href="term.html?term=conduit"]').count(),1);
+  await page.locator('#tabs [data-fig="axonometric"]').click();
+  assert.ok(await page.locator('#canvas [data-part="duct"].is-sel').count()>0,'selection survives a change of figure');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#canvas .is-sel').count(),0);
+  await page.locator('#tabs [data-fig="sequence"]').click();
+  for(let step=1;step<=8;step++){
+    assert.equal((await page.locator('#canvas .stepn').innerText()).trim(),String(step).padStart(2,'0'));
+    assert.equal(await page.locator('#canvas .pic svg').count(),1);
+    if(step<8)await page.locator('#sNext').click();
+  }
+  assert.equal(await page.locator('#sNext').isDisabled(),true);
+  await page.locator('#tabs [data-fig="crossSection"]').click();
+  await page.locator('#mStudy').click();
+  assert.equal(await page.locator('#canvas .callout .name').evaluateAll(nodes=>nodes.length>0&&nodes.every(node=>getComputedStyle(node).display==='none')),true,'study mode hides the names');
+  assert.equal(await page.locator('#canvas .bal text').evaluateAll(nodes=>nodes.every(node=>node.textContent==='?')),true,'study mode hides the numbers');
+  const options=page.locator('#panel .x-opts button');
+  if(await options.count())await options.first().click();
+  else await page.locator('#canvas .callout .bal').first().click();
+  await page.locator('#fb.ok, #fb.no').waitFor();
+  assert.ok((await page.locator('#fb').innerText()).length>40,'study feedback explains the answer');
+});
+
+await scenario('Duct bank lesson: a wrong answer is explained, the right one unlocks Continue',async({page})=>{
+  await page.goto(origin+'/lesson.html',{waitUntil:'domcontentloaded'});
+  await page.locator('#main h1').waitFor();
+  assert.equal(await page.locator('#pegs button').count(),9);
+  assert.equal(await page.locator('#next').isDisabled(),true);
+  const options=page.locator('#main .opts button');
+  await options.nth(0).click();
+  assert.match(await page.locator('#main .fb').innerText(),/Not this one/);
+  assert.equal(await page.locator('#next').isDisabled(),true,'a wrong answer does not unlock the next step');
+  await options.nth(1).click();
+  assert.match(await page.locator('#main .fb').innerText(),/Correct/);
+  await page.locator('#next').click();
+  assert.match(await page.locator('#main .cea-eyebrow').innerText(),/step 2 of 9/i);
+  await page.locator('#skip').click();
+  assert.match(await page.locator('#main .cea-eyebrow').innerText(),/step 3 of 9/i);
+});
+
+await scenario('390px mobile Explorer and lesson: no horizontal overflow, 44px controls',async({page})=>{
+  for(const path of ['/explorer.html','/explorer.html?mode=study','/lesson.html','/term.html?term=concrete-encasement']){
+    await page.goto(origin+path,{waitUntil:'domcontentloaded'});
+    await page.locator('.cea-fig svg, #fg svg').first().waitFor();
+    const bounds=await page.evaluate(()=>({
+      width:window.innerWidth,scroll:document.documentElement.scrollWidth,
+      small:[...document.querySelectorAll('button,a.cea-btn,.plate-foot a,select')].filter(node=>{const box=node.getBoundingClientRect();return box.width>0&&box.height>0&&box.height<43.5}).map(node=>(node.id||node.textContent.trim().slice(0,24))+':'+Math.round(node.getBoundingClientRect().height))
+    }));
+    assert.ok(bounds.scroll<=bounds.width+2,path+' overflows: '+JSON.stringify(bounds));
+    assert.deepEqual(bounds.small,[],path+' has touch targets under 44px');
+  }
 },{mobile:true});
 
 await browser.close();

@@ -71,3 +71,16 @@ This is **original implementation**, inspired by the config-driven, exact-dimens
 No React, Next.js, Sharp, Playwright, font files or video renderers are added to the **runtime**. Optional build tools live only in the local authoring workflow.
 
 Completed subsequent work under [Issue #24](https://github.com/taiduc1302/construction-vocabulary-trainer/issues/24): the animated, source-backed README card and opt-in educational animations with `prefers-reduced-motion` and quiz-safe static fallbacks are now on `main`.
+
+## Link preview card
+
+`assets/promo/og.png` (1200 × 630) is the image social networks show for a link to the site. Since the Field Manual interface it is rendered from `tools/promo/og-card.html`, which uses the app's own fonts, colours and the generated Duct bank cutaway.
+
+Render it with a Chromium-based browser, then check it by eye and run `node scripts/test-social-preview.mjs`:
+
+```bash
+chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 \
+  --allow-file-access-from-files --screenshot=assets/promo/og.png tools/promo/og-card.html
+```
+
+The older note above about `generate.mjs --png` applies to the SVG artwork, not to this card. After the image changes, ask each network to fetch the link again (LinkedIn: Post Inspector).

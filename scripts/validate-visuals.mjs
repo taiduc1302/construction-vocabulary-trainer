@@ -16,9 +16,9 @@ const visualSources=[
 const app=fs.readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
 const index=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const cssSources=[
-  fs.readFileSync(new URL('../src/styles.css',import.meta.url),'utf8'),
-  fs.readFileSync(new URL('../src/quiz.css',import.meta.url),'utf8'),
-  fs.readFileSync(new URL('../src/progress.css',import.meta.url),'utf8')
+  fs.readFileSync(new URL('../src/term-visuals.css',import.meta.url),'utf8'),
+  fs.readFileSync(new URL('../src/field-manual.css',import.meta.url),'utf8'),
+  fs.readFileSync(new URL('../src/field-manual.css',import.meta.url),'utf8')
 ].join('\n');
 const scenes=getDrawingScenes();
 const errors=[];
