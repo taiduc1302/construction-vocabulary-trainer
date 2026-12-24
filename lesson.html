@@ -97,7 +97,7 @@
 
 <script src="figures/duct-bank/figures.js"></script>
 <script type="module">
-import {loadLesson, saveLesson, clearLesson, recordLessonMiss, reviewStatus} from './src/lesson-progress.js';
+import {loadLesson, saveLesson, clearLesson, recordLessonMiss, reviewStatus, missSummary} from './src/lesson-progress.js';
 const F = window.CEA_FIGURES, PARTS = window.CEA_PARTS.parts, P = Object.fromEntries(PARTS.map(p => [p.id, p]));
 const START_LANG = (() => { const ok = ['en', 'ru', 'uk', 'vi'], q = new URLSearchParams(location.search).get('lang'); if (ok.includes(q)) return q;
   try { const p = JSON.parse(localStorage.getItem('construction-vocab-learner-profile-v1') || 'null'); if (p && ok.includes(p.supportLanguage)) return p.supportLanguage; } catch (e) {}
@@ -109,7 +109,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const main = $('#main');
 const T = id => `<span class="term" title="${P[id][S.lang] || ''}">${P[id].en}</span>` + (S.lang !== 'en' ? ` <span lang="${S.lang}" style="color:var(--cea-ink-3)">(${P[id][S.lang]})</span>` : '');
 const fb = (el, kind, head, body) => { el.className = 'fb ' + kind; el.innerHTML = `<b>${head}</b>${body}`; el.setAttribute('role', 'status'); };
-const miss = (...ids) => { ids.forEach(i => { if (S.missed.has(i)) return; S.missed.add(i); recordLessonMiss(i); }); keep(); };  // one wrong answer per term in one run of the lesson
+const miss = (...ids) => { ids.forEach(i => { S.missed.add(i); recordLessonMiss(i); }); keep(); };  // recordLessonMiss decides whether it is a new wrong answer
 function fig(el, id, { names = true, onPick, crop } = {}) {
   el.innerHTML = F[id]; const svg = $('svg', el); el.classList.add('cea-fig');
   const narrow = matchMedia('(max-width:900px)').matches;
@@ -222,10 +222,10 @@ const STEPS = [
       const [kind, h, body, m] = rules[k](v); fb(box, kind, h, body); if (m) miss(...m); if (kind === 'ok') { got.add(k); if (got.size === 3) ok(); } });
   } },
 // 8 ---------------------------------------------------------------
-{ k: 'Check', t: 'Five questions, no hints', ru: 'Пять вопросов без подсказок. Ошибки попадут в повторение.', uk: 'Кілька запитань без підказок. Помилки потраплять у повторення.', vi: 'Năm câu hỏi không gợi ý. Câu sai sẽ được đưa vào phần ôn tập.',
+{ k: 'Check', t: 'Five questions, no hints', ru: 'Пять вопросов без подсказок. Ошибки попадут в повторение, если у термина есть карточка в словаре.', uk: 'Кілька запитань без підказок. Помилки потраплять у повторення, якщо термін має картку в словнику.', vi: 'Năm câu hỏi không gợi ý. Từ bạn làm sai sẽ được đưa vào phần ôn tập nếu có thẻ trong từ điển.',
   render(tx, fg, ok) {
     let n = 0, right = 0; const total = 5, bump = g => { n++; if (g) right++; $('#sc', tx).textContent = `${n} of ${total} answered`; if (n === total) { S.score = { right, total }; ok(); } };
-    tx.insertAdjacentHTML('beforeend', `<p class="lead">One try each. A term you miss goes into your review list.</p><p class="q">1 · Tap the base spacer on the section.</p><div class="fbx" id="q1"></div>`);
+    tx.insertAdjacentHTML('beforeend', `<p class="lead">One try each. A term you miss goes into your review list if it has a dictionary card.</p><p class="q">1 · Tap the base spacer on the section.</p><div class="fbx" id="q1"></div>`);
     let q1 = false; const f = fig(fg, 'crossSection', { names: false, onPick(id) { if (q1) return; q1 = true; f.sel('base-spacer'); const g = id === 'base-spacer'; if (!g) miss('base-spacer');
       fb($('#q1', tx), g ? 'ok' : 'no', g ? 'Correct.' : `That is the ${P[id] ? P[id].en : 'drawing'}.`, 'The base spacer is the bottom one. It lifts the first row off the trench floor so concrete can get underneath.'); bump(g); } });
     $$('.bal text', f.svg).forEach(t => t.textContent = '?');
@@ -241,11 +241,11 @@ const STEPS = [
     tx.insertAdjacentHTML('beforeend', `<p class="why" id="sc" style="margin-top:14px;color:var(--cea-ink-3);font-family:var(--cea-font-mono)">0 of ${total} answered</p>`);
   } },
 // 9 ---------------------------------------------------------------
-{ k: 'Review', t: 'What comes back, and when', ru: 'Слова, в которых вы ошиблись, уже стоят в вашем списке повторения.', uk: 'Слова, у яких ви помилилися, вже стоять у вашому списку повторення.', vi: 'Những từ bạn làm sai đã nằm trong danh sách ôn tập của bạn.', wide: 1,
+{ k: 'Review', t: 'What comes back, and when', ru: 'В таблице видно, когда каждое слово вернётся на повторение. Слова без карточки в словаре не повторяются.', uk: 'У таблиці видно, коли кожне слово повернеться на повторення. Слова без картки в словнику не повторюються.', vi: 'Bảng cho biết khi nào từng từ quay lại để ôn tập. Từ không có thẻ trong từ điển sẽ không được ôn lại.', wide: 1,
   render(tx, fg, ok) {
     const sc = S.score.total ? `${S.score.right} of ${S.score.total}` : 'not taken';
     const rows = PARTS.map(p => { const m = S.missed.has(p.id); return `<tr><td class="cea-mono">${String(p.n).padStart(2, '0')}</td><td><b>${p.en}</b>${S.lang !== 'en' ? `<br><span lang="${S.lang}" style="color:var(--cea-ink-2)">${p[S.lang]}</span>` : ''}</td><td><span class="st ${m ? 'miss' : 'good'}">${m ? 'missed in this lesson' : 'no miss'}</span></td><td class="cea-mono">${reviewStatus(p.id).when}</td></tr>`; }).join('');
-    tx.insertAdjacentHTML('beforeend', `<p class="lead">Check score: <b>${sc}</b>. ${S.missed.size ? `${S.missed.size} term${S.missed.size > 1 ? 's' : ''} gave you trouble somewhere in the lesson.` : 'No term gave you trouble.'} A missed term that has a dictionary card is in the app’s Due list.</p>
+    tx.insertAdjacentHTML('beforeend', `<p class="lead">Check score: <b>${sc}</b>. ${missSummary(S.missed)}</p>
       <div style="overflow-x:auto"><table class="plan"><thead><tr><th>No.</th><th>Term</th><th>In this lesson</th><th>Next review</th></tr></thead><tbody>${rows}</tbody></table></div>
       <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap"><a class="cea-btn cea-btn--primary" href="./?view=review">See what is due</a><a class="cea-btn" href="explorer.html?mode=study">Study the parts again</a><a class="cea-btn" href="explorer.html">Open the Explorer</a><button class="cea-btn" id="again">Start the lesson again</button></div>`);
     $('#again', tx).onclick = () => { clearLesson(); S.done = {}; S.missed = new Set(); S.score = {}; go(0); };

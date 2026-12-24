@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {LESSON_KEY,loadLesson,saveLesson,clearLesson,recordLessonMiss,reviewStatus,termForPart} from '../src/lesson-progress.js';
-import {loadLearningState,recordFor,dueNow,recordAnswer} from '../src/learning-state.js';
+import {LESSON_KEY,loadLesson,saveLesson,clearLesson,recordLessonMiss,reviewStatus,missSummary,termForPart} from '../src/lesson-progress.js';
+import {STATE_KEY,loadLearningState,recordFor,dueNow,recordAnswer} from '../src/learning-state.js';
 
 class MemoryStorage{
   constructor(){this.map=new Map()}
@@ -50,8 +50,48 @@ const blocked={getItem(){throw new Error('blocked')},setItem(){throw new Error('
 assert.equal(saveLesson({step:0,done:[],missed:[],score:{}},blocked),false);
 assert.deepEqual(loadLesson(parts,blocked).missed,[]);
 
+// The page's own miss(): the same mistake twice in a row is one wrong answer, but a later one counts
+// again, also when the lesson is reopened days later with the earlier misses still listed.
+localStorage.removeItem(STATE_KEY);
+const missLine=lesson.match(/^const miss = .*$/m)[0];
+const openLesson=at=>{
+  const S={missed:new Set(loadLesson(parts).missed)};
+  const keep=()=>saveLesson({step:7,done:[],missed:S.missed,score:{}});
+  return new Function('S','recordLessonMiss','keep',missLine+'\nreturn miss')(S,id=>recordLessonMiss(id,at),keep);
+};
+const spacer=()=>recordFor(loadLearningState(),'base-spacer');
+const day=(date,hour=12)=>new Date(`2026-12-${date}T${hour}:00:00`);
+let miss=openLesson(day(24));
+miss('base-spacer');miss('base-spacer');
+assert.equal(spacer().wrong,1,'trying again at once is not a second wrong answer');
+miss=openLesson(day(24,13));miss('base-spacer');
+assert.equal(spacer().wrong,1,'nor is a reload while the term still waits in the Due list');
+recordAnswer(loadLearningState(),'base-spacer',true,undefined,day(24,14));
+recordAnswer(loadLearningState(),'base-spacer',true,undefined,day(25,15));
+assert.equal(dueNow(spacer(),day(26)),false);
+assert.deepEqual(loadLesson(parts).missed,['base-spacer'],'the lesson still lists the old miss');
+miss=openLesson(day(26));miss('base-spacer');
+assert.equal(spacer().wrong,2,'a new miss after right answers is a new wrong answer');
+assert.equal(dueNow(spacer(),day(26)),true,'and the term is due the same day');
+miss=openLesson(day(27));miss('base-spacer');
+assert.equal(spacer().wrong,3,'a miss on another day counts');
+
+// The last step says where each missed term really is.
+assert.equal(missSummary([],day(27)),'No term gave you trouble.');
+assert.equal(missSummary(['base-spacer'],day(27)),'1 term gave you trouble somewhere in the lesson: 1 is in the app’s Due list now.');
+recordAnswer(loadLearningState(),'base-spacer',true,undefined,day(27,14));
+assert.equal(reviewStatus('base-spacer',day(27,15)).due,false);
+assert.equal(missSummary(['base-spacer','tie-down','warning-tape'],day(27,15)),
+  '3 terms gave you trouble somewhere in the lesson: 1 comes back later (see the table), 2 have no dictionary card and are not scheduled.');
+assert.equal(missSummary(['base-spacer','duct'],day(27,15)),
+  '2 terms gave you trouble somewhere in the lesson: 1 comes back later (see the table), 1 is not in review.');
+// Due tomorrow at 14:00: in the morning the term is not in the Due list yet.
+assert.equal(reviewStatus('base-spacer',day(28,10)).when,'later today');
+assert.equal(reviewStatus('base-spacer',day(28,14)).when,'today');
+assert.match(lesson,/\$\{missSummary\(S\.missed\)\}/);
+assert.doesNotMatch(lesson,/goes into your review list\.|is in the app’s Due list|потрап[^'.]*повторення\.|попадут в повторение\.|уже стоят|вже стоять|đã nằm trong/,'no promise for terms without a card');
+
 // The page uses this module and no longer promises its own intervals.
-assert.match(lesson,/recordLessonMiss\(i\)/);
 assert.doesNotMatch(lesson,/placeholder|tomorrow|in 3 days|prototype/i,'the lesson makes no promise of its own about dates');
 const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
 assert.match(app,/'pageshow'[^\n]*persisted[^\n]*reloadStoredProgress/,'going back from the lesson must not keep the old progress');

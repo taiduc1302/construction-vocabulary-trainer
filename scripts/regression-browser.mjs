@@ -591,6 +591,19 @@ await scenario('Duct bank lesson: a missed term survives a reload and is in the 
   await page.locator('#pegs button').nth(8).click();
   const row=page.locator('.plan tbody tr',{hasText:'concrete encasement'});
   assert.match(await row.innerText(),/missed in this lesson[\s\S]*today/);
+  assert.match(await page.locator('#main .lead').innerText(),/1 is in the app.s Due list now/);
+  // Answered right in the app since then: the lesson says so, and a second miss makes it due again.
+  await page.evaluate(()=>{
+    const key='construction-vocab-state-v3',state=JSON.parse(localStorage.getItem(key)),record=state.progress['concrete-encasement'];
+    Object.assign(record,{status:'review',level:2,correct:2,recentResults:[false,true,true],due:new Date(Date.now()+3*86400000).toISOString()});
+    localStorage.setItem(key,JSON.stringify(state));
+  });
+  await page.reload({waitUntil:'domcontentloaded'});
+  assert.match(await page.locator('#main .lead').innerText(),/1 comes back later/);
+  await page.locator('#pegs button').nth(7).click();
+  await page.locator('#main .opts').nth(1).locator('button').first().click();
+  await page.locator('#pegs button').nth(8).click();
+  assert.match(await row.innerText(),/missed in this lesson[\s\S]*today/,'a second miss after a reload is scheduled again');
   await page.locator('#main a[href="./?view=review"]').click();
   await page.waitForFunction(()=>/concrete encasement/i.test(document.querySelector('#reviewList')?.textContent||''),null,{timeout:20000});
 });
