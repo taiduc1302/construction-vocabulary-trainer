@@ -723,7 +723,9 @@
       "aliases_en": [
         "pedestrian curb ramp",
         "wheelchair curb ramp",
-        "curb cut"
+        "curb cut",
+        "wheelchair letdown",
+        "sidewalk letdown"
       ]
     },
     "concrete-driveway": {
@@ -2526,6 +2528,45 @@
         "scale ticket",
         "weight ticket",
         "weighbridge ticket"
+      ]
+    },
+    "letdown-fan": {
+      "aliases_en": [
+        "letdown fans",
+        "letdown flare",
+        "curb ramp flare",
+        "flared side"
+      ]
+    },
+    "cross-slope": {
+      "aliases_en": [
+        "crossfall"
+      ]
+    },
+    "driveway-letdown": {
+      "aliases_en": [
+        "driveway crossing"
+      ]
+    },
+    "curb-ramp-landing": {
+      "aliases_en": [
+        "ramp landing",
+        "letdown landing"
+      ]
+    },
+    "running-slope": {
+      "aliases_en": [
+        "longitudinal slope"
+      ]
+    },
+    "detectable-warning-surface": {
+      "aliases_en": [
+        "tactile attention indicator",
+        "tactile warning strip",
+        "truncated domes"
+      ],
+      "drawing_labels": [
+        "TWSI"
       ]
     }
   }

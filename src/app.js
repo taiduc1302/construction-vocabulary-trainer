@@ -47,7 +47,8 @@ const confusablePairs=[
   ['sanitary-sewer','storm-sewer'],['force-main','sanitary-sewer'],
   ['base-course','subbase'],['daylighting','excavation'],
   ['clearing','grubbing'],['topsoil','growing-medium'],['borrow','imported-fill'],
-  ['rough-grading','finish-grade'],['unit-rate-contract','lump-sum']
+  ['rough-grading','finish-grade'],['unit-rate-contract','lump-sum'],
+  ['running-slope','cross-slope'],['driveway-letdown','curb-ramp']
 ];
 
 const drawingScenes=getDrawingScenes();

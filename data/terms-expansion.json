@@ -16301,5 +16301,192 @@
       "Tonnes are not cubic metres: converting needs an agreed density."
     ],
     "difficulty": 2
+  },
+  {
+    "id": "letdown-fan",
+    "term": "letdown fan",
+    "pronunciation": "LET-down fan",
+    "category": "concrete",
+    "definition_en": "A flared side panel of a curb letdown that slopes from the lowered section back up to full curb height.",
+    "explanation_ru": "Letdown в BC — понижение бордюра у перехода или въезда. Fan — боковая треугольная панель, которая плавно поднимается от понижения к обычной высоте тротуара. При обмере проверьте, куда входит её площадь: в letdown или в тротуар.",
+    "explanation_uk": "Letdown у BC — пониження бордюру біля переходу або в'їзду. Fan — бічна трикутна панель, яка плавно піднімається від пониження до звичайної висоти тротуару. Під час обміру перевірте, куди входить її площа: до letdown чи до тротуару.",
+    "translation_ru": [
+      "боковой откос понижения бордюра",
+      "боковое крыло пандуса"
+    ],
+    "translation_uk": [
+      "бічний укіс пониження бордюру",
+      "бічне крило пандуса"
+    ],
+    "translation_vi": [
+      "cánh vát bên của đoạn hạ bó vỉa"
+    ],
+    "example_en": "Add the area of each letdown fan to the letdown takeoff.",
+    "scenario": "The takeoff has the middle panel of the crossing but misses the triangular concrete on each side.",
+    "visual": "Curb ramp with the two triangular side flares highlighted beside the centre panel.",
+    "related_terms": [
+      "curb-ramp",
+      "driveway-letdown",
+      "curb-ramp-landing"
+    ],
+    "common_mistakes": [
+      "The fan is sloped concrete, not flat sidewalk; leaving it out shorts the takeoff at every corner."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "driveway-letdown",
+    "term": "driveway letdown",
+    "pronunciation": "DRYV-way LET-down",
+    "category": "concrete",
+    "definition_en": "A lowered length of curb and sidewalk that lets vehicles cross from the road into a driveway.",
+    "explanation_ru": "Участок, где бордюр понижен, чтобы машина могла заехать во двор; по краям он поднимается до обычной высоты. На плане отмечают начало и конец переходов: обычный бордюр заканчивается там, где начинается понижение.",
+    "explanation_uk": "Ділянка, де бордюр понижено, щоб машина могла заїхати у двір; по краях він піднімається до звичайної висоти. На плані позначають початок і кінець переходів: звичайний бордюр закінчується там, де починається пониження.",
+    "translation_ru": [
+      "понижение бордюра на въезде"
+    ],
+    "translation_uk": [
+      "пониження бордюру на в'їзді"
+    ],
+    "translation_vi": [
+      "đoạn hạ bó vỉa cho lối xe ra vào"
+    ],
+    "example_en": "Check the driveway letdown width against the access detail.",
+    "scenario": "A new house needs cars to cross the curb, so a length of curb is rebuilt lower at the entrance.",
+    "visual": "View from the road: the curb drops to a low lip at the driveway and rises again on both sides.",
+    "related_terms": [
+      "concrete-driveway",
+      "curb-ramp",
+      "letdown-fan"
+    ],
+    "common_mistakes": [
+      "A driveway letdown is for vehicles; a curb ramp is for pedestrians and has its own slope and tactile rules."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "curb-ramp-landing",
+    "term": "curb ramp landing",
+    "pronunciation": "CURB ramp LAN-ding",
+    "category": "concrete",
+    "definition_en": "The nearly level area next to a curb ramp, usually at the top, where a person can stop, turn or wait.",
+    "explanation_ru": "Почти горизонтальная площадка у пандуса, обычно наверху: здесь разворачивается коляска. Уклон и размеры берут из чертежа узла, а при обмере площадку отделяют от наклонной части.",
+    "explanation_uk": "Майже горизонтальний майданчик біля пандуса, зазвичай угорі: тут розвертається візок. Ухил і розміри беруть із креслення вузла, а під час обміру майданчик відокремлюють від похилої частини.",
+    "translation_ru": [
+      "площадка у бордюрного пандуса"
+    ],
+    "translation_uk": [
+      "майданчик біля бордюрного пандуса"
+    ],
+    "translation_vi": [
+      "chiếu nghỉ của dốc hạ vỉa hè"
+    ],
+    "example_en": "Keep poles and signs out of the curb ramp landing.",
+    "scenario": "A wheelchair user needs a level place to turn before rolling down to the crossing.",
+    "visual": "The level turning area highlighted behind the top of the ramp.",
+    "related_terms": [
+      "curb-ramp",
+      "running-slope",
+      "cross-slope"
+    ],
+    "common_mistakes": [
+      "Level here still means a slight slope for drainage; use the value in the detail."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "running-slope",
+    "term": "running slope",
+    "pronunciation": "RUN-ing SLOHP",
+    "category": "concrete",
+    "definition_en": "The slope measured along the direction people travel, for example down a ramp.",
+    "explanation_ru": "Уклон вдоль пути пешехода: на пандусе — сверху вниз, к дороге. Считают как перепад высоты, делённый на длину по горизонтали. Уклон поперёк пути — это cross slope.",
+    "explanation_uk": "Ухил уздовж шляху пішохода: на пандусі — згори вниз, до дороги. Рахують як перепад висоти, поділений на довжину по горизонталі. Ухил упоперек шляху — це cross slope.",
+    "translation_ru": [
+      "уклон вдоль пути движения",
+      "продольный уклон пандуса"
+    ],
+    "translation_uk": [
+      "ухил уздовж напрямку руху",
+      "поздовжній ухил пандуса"
+    ],
+    "translation_vi": [
+      "độ dốc dọc theo hướng đi"
+    ],
+    "example_en": "Check the running slope from the landing down to the gutter.",
+    "scenario": "The inspector lays the level along the ramp, in the direction people walk.",
+    "visual": "Side section of a ramp with an arrow down the slope and the rise and run marked.",
+    "related_terms": [
+      "curb-ramp",
+      "cross-slope",
+      "grade-break"
+    ],
+    "common_mistakes": [
+      "It is measured along the travel path, not along the curb line."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "cross-slope",
+    "term": "cross slope",
+    "pronunciation": "KRAWS slohp",
+    "category": "concrete",
+    "definition_en": "The slope measured across the direction of travel; on roads and sidewalks it moves water to the side.",
+    "explanation_ru": "Уклон поперёк движения. На дороге и тротуаре он отводит воду к лотку; на пешеходном пути его делают небольшим, чтобы коляску не уводило в сторону. В Канаде чаще говорят crossfall.",
+    "explanation_uk": "Ухил упоперек руху. На дорозі та тротуарі він відводить воду до лотка; на пішохідному шляху його роблять невеликим, щоб візок не вело вбік. У Канаді частіше кажуть crossfall.",
+    "translation_ru": [
+      "поперечный уклон"
+    ],
+    "translation_uk": [
+      "поперечний ухил"
+    ],
+    "translation_vi": [
+      "độ dốc ngang"
+    ],
+    "example_en": "The sidewalk cross slope drains toward the gutter.",
+    "scenario": "The inspector turns the level ninety degrees, so that it lies across the walking route.",
+    "visual": "Section across a sidewalk with the surface falling toward the curb.",
+    "related_terms": [
+      "running-slope",
+      "concrete-sidewalk",
+      "curb-ramp"
+    ],
+    "common_mistakes": [
+      "Do not mix it up with running slope: one is across the path, the other along it."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "detectable-warning-surface",
+    "term": "detectable warning surface",
+    "pronunciation": "di-TEK-tuh-bul WARN-ing SUR-fis",
+    "category": "concrete",
+    "definition_en": "A strip of raised, flat-topped domes that people with low vision can feel underfoot or with a cane where the sidewalk meets the road.",
+    "explanation_ru": "Полоса с рядами усечённых куполов у края дороги. Незрячий человек чувствует её ногой или тростью. В канадских документах её обычно называют TWSI (tactile walking surface indicator). При обмере считают плиты или площадь.",
+    "explanation_uk": "Смуга з рядами зрізаних куполів біля краю дороги. Незряча людина відчуває її ногою або тростиною. У канадських документах її зазвичай називають TWSI (tactile walking surface indicator). Під час обміру рахують плити або площу.",
+    "translation_ru": [
+      "тактильная предупреждающая полоса",
+      "тактильная плитка"
+    ],
+    "translation_uk": [
+      "тактильна попереджувальна смуга",
+      "тактильна плитка"
+    ],
+    "translation_vi": [
+      "dải cảnh báo xúc giác",
+      "gạch chấm bi cảnh báo"
+    ],
+    "example_en": "Install the detectable warning surface across the full width of the curb ramp at the road edge.",
+    "scenario": "A person with a white cane feels rows of small domes just before the roadway.",
+    "visual": "Curb ramp with the domed strip at the road edge, and a side view of the domes.",
+    "related_terms": [
+      "curb-ramp",
+      "curb-ramp-landing",
+      "running-slope"
+    ],
+    "common_mistakes": [
+      "Domes mean stop or caution; long raised bars show direction. They are different products."
+    ],
+    "difficulty": 2
   }
 ]
