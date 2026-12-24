@@ -13,7 +13,7 @@ const {loadProfile,loadPersonalFocus}=await import('../src/learner-profile.js');
 const {loadActiveSession}=await import('../src/active-session.js');
 const {hasPreImportSnapshot}=await import('../src/progress-backup.js');
 const {findExactVocabularyTerm,searchVocabulary}=await import('../src/term-search.js');
-const {typedAnswerMatches,distractorPool,mergeTermMetadata,drawingLabelTerms}=await import('../src/practice-engine.js');
+const {typedAnswerMatches,distractorPool,termOptions,mergeTermMetadata,drawingLabelTerms}=await import('../src/practice-engine.js');
 assert.deepEqual(loadInbox(),[]);
 assert.deepEqual(saveInbox([{term:'crew'}]).map(item=>item.term),['crew']);
 assert.equal(loadProfile(),null);
@@ -53,6 +53,24 @@ for(const [id,other] of [['pavement','pavement-structure'],['pavement-structure'
   assert.ok(!wrong.includes(other)&&!wrong.includes(id),`${id} must not compete with ${other}`);
   assert.ok(wrong.length>500,'enough other options remain');
 }
+// The same holds for "Similar terms" and drawing labels, for every term and whatever the shuffle puts first.
+const appSource=read('src/app.js');
+const pairs=[...appSource.match(/const confusablePairs=\[([\s\S]*?)\n\];/)[1].matchAll(/\['([a-z-]+)','([a-z-]+)'\]/g)].map(match=>[byId(match[1]),byId(match[2])]);
+assert.ok(pairs.length>20&&pairs.flat().every(Boolean),'every compared pair has cards');
+const labelled=drawingLabelTerms(terms);
+const questions=[...pairs.flatMap(([a,b])=>[[a,{compareWith:b}],[b,{compareWith:a}]]),...labelled.map(term=>[term,{candidates:labelled}])];
+for(const [target,options] of questions){
+  const allowed=new Set(distractorPool(target,terms).map(term=>term.term));
+  const relatedFirst=list=>[...list].sort((a,b)=>allowed.has(a.term)-allowed.has(b.term));
+  const [answer,...wrong]=termOptions(target,terms,{...options,order:relatedFirst});
+  assert.equal(answer,target.term);
+  assert.equal(wrong.length,3,`${target.id} has four options`);
+  if(options.compareWith)assert.equal(wrong.shift(),options.compareWith.term,'the compared term is always offered');
+  for(const name of wrong)assert.ok(allowed.has(name),`${target.id}: the related term ${name} is offered as a wrong option`);
+}
+assert.ok(!distractorPool(byId('catch-basin'),terms).some(term=>term.id==='precast-catch-basin'));
+assert.equal((appSource.match(/termOptions\(target,terms,/g)||[]).length,2,'both modes build their options this way');
+assert.doesNotMatch(appSource,/fallback=shuffle\(terms/,'no mode fills up from the unfiltered list');
 
 // "plug" alone is not the pricing term; the learner chooses among the plugs.
 assert.equal(findExactVocabularyTerm(terms,'plug'),null);

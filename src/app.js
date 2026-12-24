@@ -2,7 +2,7 @@ import {renderTermVisual} from './visuals-all.js';
 import {renderConstructionSequence,installSequenceControls} from './visual-sequences.js';
 import {getDrawingScenes,randomDrawingTarget,renderDrawingScene} from './drawing-challenges.js';
 import {
-  typedAnswerMatches,distractorPool,selectPracticePool,preferUnseen,buildUniqueOptions,mergeTermMetadata,
+  typedAnswerMatches,distractorPool,termOptions,selectPracticePool,preferUnseen,buildUniqueOptions,mergeTermMetadata,
   pickTypedPrompt,drawingLabelTerms,pickDrawingLabel,estimatorChallengesForPool,pickEstimatorChallenge,focusRecencyMultiplier,mixedPracticeModes
 } from './practice-engine.js';
 import {
@@ -419,12 +419,10 @@ function makeContrastQuestion(pool,{allowRepeatedTargets=true}={}){
   if(session.active)candidates=preferUnseen(candidates,session.seenIds);
   const target=weightedPick(candidates,practiceWeight);
   const other=target.id===first.id?second:first;
-  const sameCategory=shuffle(terms.filter(t=>t.category===target.category&&t.id!==target.id&&t.id!==other.id)).map(t=>t.term);
-  const fallback=shuffle(terms.filter(t=>t.id!==target.id&&t.id!==other.id)).map(t=>t.term);
   return {
     term:target,compareWith:other,answer:target.term,
     prompt:`Which term best fits this situation? ${target.scenario}`,
-    options:shuffle(buildUniqueOptions(target.term,[other.term,...sameCategory],fallback,4)),extra:''
+    options:shuffle(termOptions(target,terms,{compareWith:other,order:shuffle})),extra:''
   };
 }
 
@@ -435,12 +433,10 @@ function makeDrawingLabelQuestion(pool,{allowRepeatedTargets=true}={}){
   const target=pickPracticeTerm(labeled);
   const label=pickDrawingLabel(target);
   if(!target||!label)return null;
-  const sameCategory=shuffle(drawingLabelTerms(terms).filter(t=>t.category===target.category&&t.id!==target.id)).map(t=>t.term);
-  const fallback=shuffle(terms.filter(t=>t.id!==target.id)).map(t=>t.term);
   return {
     term:target,answer:target.term,
     prompt:`A civil drawing uses “${label}”. What does this abbreviation most likely mean?`,
-    options:shuffle(buildUniqueOptions(target.term,sameCategory,fallback,4)),
+    options:shuffle(termOptions(target,terms,{candidates:drawingLabelTerms(terms),order:shuffle})),
     extra:`<div class="contrast-note"><strong>Drawing abbreviation practice.</strong> ${escapeHtml(drawingLabelNote)}</div>`
   };
 }
@@ -558,7 +554,7 @@ function makeQuestion(){
     else if(mode==='visual'){prompt='Identify the construction term shown by this diagram.';answer=t.term;field=x=>x.term;extra=renderTermVisual(t,{quiz:true})}
     else{prompt=`Complete the sentence: ${blankExample(t)}`;answer=t.term;field=x=>x.term}
     const candidates=chooseDistractors(t,field);
-    const fallback=shuffle(terms.filter(x=>x.id!==t.id)).map(field);
+    const fallback=shuffle(distractorPool(t,terms)).map(field);
     options=shuffle(buildUniqueOptions(answer,candidates,fallback,4));
   }
 

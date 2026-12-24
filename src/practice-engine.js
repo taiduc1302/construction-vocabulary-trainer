@@ -26,7 +26,7 @@ export function typedAnswerMatches(input,term,promptKind){
 }
 
 // A related term can be an equally right answer (pavement, pavement structure), so it is not
-// offered as a wrong option. "Similar terms" practice compares such pairs on purpose.
+// offered as a wrong option. The one exception is the pair that "Similar terms" compares on purpose.
 export function distractorPool(correct,terms=[]){
   const names=term=>[normalizeRecall(term.id),normalizeRecall(term.term)];
   const related=term=>new Set((term.related_terms||[]).map(normalizeRecall));
@@ -181,6 +181,13 @@ export function preferUnseen(pool,seenIds=[]){
   const seen=seenIds instanceof Set?seenIds:new Set(seenIds);
   const unseen=pool.filter(term=>!seen.has(term.id));
   return unseen.length?unseen:pool;
+}
+
+// Answer first, then the compared term if there is one, then terms of the same category, then any term.
+export function termOptions(target,terms,{candidates=terms,compareWith=null,order=list=>list}={}){
+  const names=pool=>order(distractorPool(target,pool).filter(term=>term.id!==compareWith?.id)).map(term=>term.term);
+  const sameCategory=names(candidates.filter(term=>term.category===target.category));
+  return buildUniqueOptions(target.term,[compareWith?.term,...sameCategory],names(terms),4);
 }
 
 export function buildUniqueOptions(answer,candidates,fallbackCandidates=[],limit=4){
