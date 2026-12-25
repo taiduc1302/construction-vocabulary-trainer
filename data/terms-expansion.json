@@ -13475,7 +13475,7 @@
   {
     "id": "pipe-joint-testing",
     "term": "pipe joint testing",
-    "pronunciation": "PYPE JOYNT TESTING",
+    "pronunciation": "PYPE JOYNT TEST-ing",
     "category": "utilities",
     "definition_en": "Verification of individual pipe joints by an approved air, water or mechanical procedure.",
     "explanation_ru": "Испытание отдельных стыков контролирует качество раструбов и уплотнений.",
@@ -14915,7 +14915,7 @@
   {
     "id": "bottom-of-pipe",
     "term": "bottom of pipe",
-    "pronunciation": "BOTTOM OF PIPE",
+    "pronunciation": "BOT-um of PYPE",
     "category": "drawings",
     "definition_en": "The lowest outside surface of a pipe barrel, used for checking clearance and support elevations.",
     "explanation_ru": "Нижняя наружная поверхность трубы; находится ниже внутреннего invert на толщину стенки.",
@@ -14945,7 +14945,7 @@
   {
     "id": "pipe-centerline-elevation",
     "term": "pipe centerline elevation",
-    "pronunciation": "PIPE CENTERLINE ELEVATION",
+    "pronunciation": "PYPE SEN-ter-lyne el-uh-VAY-shun",
     "category": "drawings",
     "definition_en": "The elevation of the geometric centreline of a pipe section at a stated station or location.",
     "explanation_ru": "Отметка геометрической оси трубы, рассчитываемая с учётом фактического внутреннего диаметра при переводе из invert.",
@@ -14975,7 +14975,7 @@
   {
     "id": "upstream-invert",
     "term": "upstream invert",
-    "pronunciation": "UPSTREAM INVERT",
+    "pronunciation": "UP-streem IN-vert",
     "category": "drawings",
     "definition_en": "The pipe invert elevation at the upstream end of a run or at the entry to a structure.",
     "explanation_ru": "Отметка внутреннего низа трубы выше по потоку, от которой задают начальную высоту самотечного участка.",
@@ -15005,7 +15005,7 @@
   {
     "id": "downstream-invert",
     "term": "downstream invert",
-    "pronunciation": "DOWNSTREAM INVERT",
+    "pronunciation": "DOWN-streem IN-vert",
     "category": "drawings",
     "definition_en": "The pipe invert elevation at the downstream end of a run or at the exit from a structure.",
     "explanation_ru": "Отметка внутреннего низа ниже по потоку, используемая для расчёта падения и уклона.",
@@ -15035,7 +15035,7 @@
   {
     "id": "manhole-invert-drop",
     "term": "manhole invert drop",
-    "pronunciation": "MANHOLE INVERT DROP",
+    "pronunciation": "MAN-hohl IN-vert DROP",
     "category": "drawings",
     "definition_en": "Difference in invert elevations between incoming and outgoing pipes through a manhole.",
     "explanation_ru": "Разность отметок лотков входящей и выходящей труб внутри колодца; допустимые значения задаются проектом.",
@@ -15065,7 +15065,7 @@
   {
     "id": "crown-matching",
     "term": "crown matching",
-    "pronunciation": "CROWN MATCHING",
+    "pronunciation": "KROWN MATCH-ing",
     "category": "drawings",
     "definition_en": "A connection design approach aligning or controlling the relative inner crown elevations of pipes with different sizes.",
     "explanation_ru": "Привязка входящей и выходящей трубы по внутреннему своду; при разных диаметрах это создаёт разные отметки лотков.",
@@ -15095,7 +15095,7 @@
   {
     "id": "pipe-barrel",
     "term": "pipe barrel",
-    "pronunciation": "PIPE BARREL",
+    "pronunciation": "PYPE BAIR-ul",
     "category": "utilities",
     "definition_en": "The main cylindrical body of a manufactured pipe section between its joint ends.",
     "explanation_ru": "Тело звена трубы между раструбом и гладким концом, без учёта особенности стыкового профиля.",
@@ -15155,7 +15155,7 @@
   {
     "id": "pipe-crossing-clearance",
     "term": "pipe crossing clearance",
-    "pronunciation": "PIPE CROSSING CLEARANCE",
+    "pronunciation": "PYPE KROSS-ing KLEER-uns",
     "category": "drawings",
     "definition_en": "Minimum clear separation measured between external surfaces of two pipes at an underground crossing.",
     "explanation_ru": "Чистый зазор между наружными стенками труб в месте пересечения, который сравнивают с нормативом владельца.",
@@ -15185,7 +15185,7 @@
   {
     "id": "hydraulic-grade-line",
     "term": "hydraulic grade line",
-    "pronunciation": "HYDRAULIC GRADE LINE",
+    "pronunciation": "hy-DRAW-lik GRAYD LYNE",
     "category": "drawings",
     "definition_en": "Line indicating the level to which water would rise in piezometers along a hydraulic system.",
     "explanation_ru": "Линия гидравлического напора показывает потенциальный уровень воды в системе при заданном режиме, важна при подпоре.",

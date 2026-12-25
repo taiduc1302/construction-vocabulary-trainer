@@ -82,6 +82,10 @@ for(const term of terms){
   else termsByNormalizedName.set(name,term.id);
 
   if(typeof term.pronunciation!=='string'||!term.pronunciation.trim())errors.push(`${term.id}: pronunciation is required`);
+  // A long word of the term in plain capitals says nothing about its sound; a one-syllable word (CUT, PIPE) may stay.
+  const syllables=word=>(word.toLowerCase().replace(/e$/,'').match(/[aeiouy]+/g)||[]).length;
+  const copied=String(term.pronunciation||'').split(/[^A-Za-z-]+/).filter(word=>word===word.toUpperCase()&&syllables(word)>1&&normalized(term.term).split(' ').includes(word.toLowerCase()));
+  if(copied.length)errors.push(`${term.id}: pronunciation repeats the spelling (${copied.join(', ')})`);
   for(const field of ['definition_en','explanation_ru','example_en','scenario','visual']){
     if(typeof term[field]!=='string'||term[field].trim().length<10)errors.push(`${term.id}: ${field} must contain at least 10 meaningful characters`);
   }
