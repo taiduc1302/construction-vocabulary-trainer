@@ -148,4 +148,9 @@ const circles=(id,kind)=>[...drawing(id).matchAll(new RegExp(`<circle class="${k
 // SDR is a dimension ratio: outside diameter divided by wall thickness.
 for(const [id,ratio] of [['pvc-sdr28',28],['pvc-sdr35',35]])assert.match(byId(id).definition_en,new RegExp(`standard dimension ratio of ${ratio} \\(outside diameter divided by wall thickness\\)`));
 
+// The card teaches the Canadian spelling and still finds the British one. The id stays: progress is stored under it.
+assert.equal(byId('kerb').term,'curb');
+assert.ok(byId('kerb').example_en.includes('curb')&&!/kerb/i.test(byId('kerb').example_en+byId('kerb').visual));
+for(const word of ['curb','kerb','curbs'])assert.equal(findExactVocabularyTerm(terms,word)?.id,'kerb');
+
 console.log('Review findings OK: blocked storage, iPad, copy fallback, drawing labels, ambiguous names, device language, full inbox and slow start.');

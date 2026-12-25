@@ -1541,7 +1541,7 @@
   },
   {
     "id": "kerb",
-    "term": "kerb",
+    "term": "curb",
     "pronunciation": "KURB",
     "category": "concrete",
     "definition_en": "A raised edge, usually concrete or stone, installed along the side of a roadway, sidewalk, median, or landscaped area to define the boundary and help control drainage and vehicle movement.",
@@ -1559,17 +1559,17 @@
       "bó vỉa",
       "lề bó vỉa"
     ],
-    "example_en": "Replace the damaged kerb along the edge of the sidewalk before final paving.",
+    "example_en": "Replace the damaged curb along the edge of the sidewalk before final paving.",
     "scenario": "A utility excavation damages the raised roadway edge, so the existing concrete edge element is removed and reconstructed before adjacent asphalt and sidewalk restoration.",
-    "visual": "Road-edge cross-section showing a raised kerb between asphalt pavement and sidewalk, with the kerb clearly highlighted.",
+    "visual": "Road-edge cross-section showing a raised curb between asphalt pavement and sidewalk, with the curb clearly highlighted.",
     "related_terms": [
       "curb-and-gutter",
       "concrete-sidewalk",
       "formwork"
     ],
     "common_mistakes": [
-      "Kerb and curb mean the same roadway-edge element; kerb is British spelling, while curb is more common in Canadian and U.S. drawings.",
-      "A kerb is not always combined with a gutter; curb and gutter is a specific combined profile."
+      "Curb and kerb mean the same roadway-edge element; Canadian and U.S. drawings write curb, kerb is the British spelling.",
+      "A curb is not always combined with a gutter; curb and gutter is a specific combined profile."
     ],
     "difficulty": 1
   },
