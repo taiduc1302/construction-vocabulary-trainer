@@ -100,4 +100,24 @@ assert.doesNotMatch(ui,/attempts</,'no time limit on a slow connection');
 assert.doesNotMatch(ui+read('index.html').match(/<button id="toggleCardDensity"[^>]*>/)[0],/aria-pressed/,'a button that changes its name has no pressed state');
 assert.match(read('src/public-mode.js'),/No matching term in the library/,'an empty search says so');
 
+// Three drawings showed another thing: a triangle for a curb, a trailer for a fifth wheel, a forklift for a pallet jack.
+const {renderTermVisual}=await import('../src/visuals-all.js');
+const drawing=id=>renderTermVisual(byId(id),{quiz:true});
+const rects=(id,kind)=>[...drawing(id).matchAll(new RegExp(`<rect class="${kind}" x="([\\d.]+)" y="([\\d.]+)" width="([\\d.]+)" height="([\\d.]+)"`,'g'))].map(m=>({x:+m[1],y:+m[2],w:+m[3],h:+m[4]}));
+const circles=(id,kind)=>[...drawing(id).matchAll(new RegExp(`<circle class="${kind}" cx="([\\d.]+)" cy="([\\d.]+)" r="([\\d.]+)"`,'g'))].map(m=>({x:+m[1],y:+m[2],r:+m[3]}));
+{
+  const [curb]=rects('kerb','tv-layer-highlight'),[road]=rects('kerb','tv-layer-asphalt'),[walk]=rects('kerb','tv-concrete');
+  assert.ok(curb,'the curb is an upright block');
+  assert.ok(road.x+road.w===curb.x&&walk.x===curb.x+curb.w,'it stands between road and sidewalk');
+  assert.ok(curb.y<road.y&&walk.y===curb.y,'it rises above the road, level with the sidewalk');
+  const plate=drawing('fifth-wheel').match(/<path class="tv-layer-highlight" d="M(\d+) (\d+)h(\d+)/)?.slice(1).map(Number);
+  assert.ok(plate,'the plate is highlighted');
+  const drive=circles('fifth-wheel','tv-wheel').slice(1),[trailer]=rects('fifth-wheel','tv-fill-layer');
+  assert.ok(drive.length===2&&drive.every(wheel=>wheel.x>plate[0]&&wheel.x<plate[0]+plate[2]),'the plate lies over the drive wheels of the tractor');
+  assert.ok(trailer.y+trailer.h<plate[1],'the trailer is above it');
+  const [forks]=rects('pallet-jack','tv-layer-highlight'),[load]=rects('pallet-jack','tv-fill-layer');
+  assert.ok(forks.x<load.x&&forks.w>load.w&&forks.y>load.y+load.h,'the forks reach under the whole load');
+  assert.match(drawing('pallet-jack'),/tv-person/,'a person walks with it');
+}
+
 console.log('Review findings OK: blocked storage, iPad, copy fallback, drawing labels, ambiguous names, device language, full inbox and slow start.');
