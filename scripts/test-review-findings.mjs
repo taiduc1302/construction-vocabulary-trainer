@@ -153,4 +153,11 @@ assert.equal(byId('kerb').term,'curb');
 assert.ok(byId('kerb').example_en.includes('curb')&&!/kerb/i.test(byId('kerb').example_en+byId('kerb').visual));
 for(const word of ['curb','kerb','curbs'])assert.equal(findExactVocabularyTerm(terms,word)?.id,'kerb');
 
+// The Russian and Ukrainian word for the underside of a foundation is not the name of a footing.
+for(const id of ['footing','strip-footing','pad-footing','dropped-footing','stem-wall']){
+  const card=byId(id),names=[...card.translation_ru,...card.translation_uk].filter(name=>!/(?:отметк|позначк)\S* (?:подошвы|підошви)/.test(name));
+  assert.ok(names.length>=2&&names.every(name=>!/подошв|підошв/i.test(name)),`${id}: ${names}`);
+  assert.doesNotMatch(card.explanation_ru+card.explanation_uk,/^(?:Фундаментная подошва|Підошва)|бетонн\S+ (?:подошва|підошва)|над (?:подошвой|підошвою)/,id);
+}
+
 console.log('Review findings OK: blocked storage, iPad, copy fallback, drawing labels, ambiguous names, device language, full inbox and slow start.');
