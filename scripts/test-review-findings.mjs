@@ -160,4 +160,7 @@ for(const id of ['footing','strip-footing','pad-footing','dropped-footing','stem
   assert.doesNotMatch(card.explanation_ru+card.explanation_uk,/^(?:Фундаментная подошва|Підошва)|бетонн\S+ (?:подошва|підошва)|над (?:подошвой|підошвою)/,id);
 }
 
+// A grade ring is counted, it is not part of an elevation. The fill question needs the singular.
+assert.match(byId('precast-grade-ring').example_en,/^Count every precast grade ring needed to bring the manhole frame to the final road elevation\.$/);
+
 console.log('Review findings OK: blocked storage, iPad, copy fallback, drawing labels, ambiguous names, device language, full inbox and slow start.');

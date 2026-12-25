@@ -13699,7 +13699,7 @@
     "translation_vi": [
       "vòng kê cao độ hố ga đúc sẵn"
     ],
-    "example_en": "Include each precast grade ring below the manhole frame in the final road elevation.",
+    "example_en": "Count every precast grade ring needed to bring the manhole frame to the final road elevation.",
     "scenario": "A few thin concrete hoops are stacked under the iron frame to bring it to the final road elevation.",
     "visual": "Thin round rings stacked directly below manhole frame.",
     "related_terms": [
