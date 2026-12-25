@@ -11587,7 +11587,7 @@
     "term": "PVC SDR 35 pipe",
     "pronunciation": "P-V-C S-D-R 35 PYPE",
     "category": "drainage",
-    "definition_en": "PVC pipe identified by a standard diameter ratio near 35, typically specified in gravity sewers.",
+    "definition_en": "PVC pipe with a standard dimension ratio of 35 (outside diameter divided by wall thickness), typically specified in gravity sewers.",
     "explanation_ru": "SDR определяет отношение наружного диаметра к толщине стенки трубы.",
     "explanation_uk": "SDR визначає відношення зовнішнього діаметра до товщини стінки труби.",
     "translation_ru": [
@@ -11617,7 +11617,7 @@
     "term": "PVC SDR 28 pipe",
     "pronunciation": "P-V-C S-D-R 28 PYPE",
     "category": "drainage",
-    "definition_en": "PVC pipe identified by a standard diameter ratio near 28 for specified sewer applications.",
+    "definition_en": "PVC pipe with a standard dimension ratio of 28 (outside diameter divided by wall thickness), used where the sewer specification calls for it.",
     "explanation_ru": "Вариант ПВХ-трубы с другим отношением диаметра к стенке, чем SDR 35.",
     "explanation_uk": "Варіант ПВХ-труби з іншим відношенням діаметра до стінки, ніж SDR 35.",
     "translation_ru": [

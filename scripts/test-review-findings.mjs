@@ -145,4 +145,7 @@ const circles=(id,kind)=>[...drawing(id).matchAll(new RegExp(`<circle class="${k
   assert.ok((drawing('temporary-detour').match(/class="tv-arrow"/g)||[]).length>=2,'arrows follow the detour');
 }
 
+// SDR is a dimension ratio: outside diameter divided by wall thickness.
+for(const [id,ratio] of [['pvc-sdr28',28],['pvc-sdr35',35]])assert.match(byId(id).definition_en,new RegExp(`standard dimension ratio of ${ratio} \\(outside diameter divided by wall thickness\\)`));
+
 console.log('Review findings OK: blocked storage, iPad, copy fallback, drawing labels, ambiguous names, device language, full inbox and slow start.');
