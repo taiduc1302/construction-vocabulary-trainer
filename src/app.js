@@ -1,9 +1,9 @@
-import {renderTermVisual} from './visuals-all.js';
+import {renderTermVisual,hasOwnDrawing} from './visuals-all.js';
 import {renderConstructionSequence,installSequenceControls} from './visual-sequences.js';
 import {getDrawingScenes,randomDrawingTarget,renderDrawingScene} from './drawing-challenges.js';
 import {
   typedAnswerMatches,distractorPool,termOptions,selectPracticePool,preferUnseen,buildUniqueOptions,mergeTermMetadata,
-  pickTypedPrompt,drawingLabelTerms,pickDrawingLabel,estimatorChallengesForPool,pickEstimatorChallenge,focusRecencyMultiplier,mixedPracticeModes
+  pickTypedPrompt,drawingLabelTerms,pictureQuestionPool,pickDrawingLabel,estimatorChallengesForPool,pickEstimatorChallenge,focusRecencyMultiplier,mixedPracticeModes
 } from './practice-engine.js';
 import {
   STATE_KEY,loadLearningState,saveLearningState,recordFor,dueNow,recordAnswer,weaknessScore,
@@ -543,8 +543,16 @@ function makeQuestion(){
     }
   }
 
+  let candidatePool=pool;
+  if(mode==='visual'){
+    const drawn=pictureQuestionPool(pool,hasOwnDrawing,{seenIds:session.seenIds,avoidRepeats:mixed&&session.active});
+    if(drawn.length)candidatePool=drawn;
+    else if(mixed)mode='scenario';
+    else{renderEmptyPractice('No term in this practice selection has its own drawing yet. Broaden the scope or choose another mode.');return}
+  }
+
   if(mode!=='contrast'){
-    t=pickPracticeTerm(pool);
+    t=pickPracticeTerm(candidatePool);
     if(mode==='en-ru'){prompt=`What does “${t.term}” mean in Russian?`;answer=t.translation_ru[0];field=x=>x.translation_ru[0]}
     else if(mode==='ru-en'){prompt=`What is the English term for “${t.translation_ru[0]}”?`;answer=t.term;field=x=>x.term}
     else if(mode==='uk-en'){prompt=`What is the English construction term for “${t.translation_uk[0]}”?`;answer=t.term;field=x=>x.term}

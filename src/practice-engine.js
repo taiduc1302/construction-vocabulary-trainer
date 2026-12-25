@@ -109,6 +109,14 @@ export function drawingLabelTerms(pool=[]){
   return pool.filter(term=>Array.isArray(term.drawing_labels)&&term.drawing_labels.length>0);
 }
 
+// A picture question needs a drawing of the term itself. avoidRepeats (mixed session): no picture
+// question while the pool still has unseen terms and none of them has such a drawing.
+export function pictureQuestionPool(pool,hasDrawing,{seenIds=new Set(),avoidRepeats=false}={}){
+  const drawn=pool.filter(hasDrawing);
+  const unseen=term=>!seenIds.has(term.id);
+  return avoidRepeats&&pool.some(unseen)&&!drawn.some(unseen)?[]:drawn;
+}
+
 export function pickDrawingLabel(term,random=Math.random){
   const labels=cleanStrings(term?.drawing_labels);
   if(!labels.length)return null;

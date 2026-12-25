@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import {getDrawingScenes} from '../src/drawing-challenges.js';
-import {renderTermVisual} from '../src/visuals-all.js';
+import {renderTermVisual,hasOwnDrawing,standInIds} from '../src/visuals-all.js';
 
 const terms=[
   ...JSON.parse(fs.readFileSync(new URL('../data/terms.json',import.meta.url),'utf8')),
@@ -26,6 +26,25 @@ const errors=[];
 
 const missing=terms.filter(term=>!visualSources.includes(`'${term.id}':`)).map(term=>term.id);
 if(missing.length)errors.push(`Missing dedicated visual diagrams: ${missing.join(', ')}`);
+
+// Two terms with the same drawing: at most one of them can be shown right. The known ones are listed as
+// stand-ins; a new one fails. The list only gets shorter: redraw the term, then take it out.
+const byDrawing=new Map();
+for(const term of terms){
+  const drawing=renderTermVisual(term,{quiz:true});
+  byDrawing.set(drawing,[...(byDrawing.get(drawing)||[]),term]);
+}
+for(const same of byDrawing.values()){
+  const unlisted=same.length>1?same.filter(hasOwnDrawing):[];
+  if(unlisted.length)errors.push(`${unlisted.map(term=>term.id).join(', ')}: same drawing as another term (${same.map(term=>term.id).join(', ')}); draw the term itself`);
+}
+const STAND_IN_LIMIT=202;
+if(standInIds.length>STAND_IN_LIMIT)errors.push(`${standInIds.length} stand-in drawings, more than the ${STAND_IN_LIMIT} allowed; draw the new term instead of listing it`);
+for(const id of standInIds){
+  if(!termIds.has(id)){errors.push(`Stand-in list names a missing term: ${id}`);continue}
+  const card=renderTermVisual(termById.get(id));
+  if(card.includes('<figcaption>'+termById.get(id).visual.slice(0,20)))errors.push(`${id}: the caption describes a picture that is not there`);
+}
 
 const requiredIds=[
   'practiceScope','practiceCategory','practiceMode','quizCard','dictionaryGrid','quickSession',
@@ -131,7 +150,7 @@ if(errors.length){
   process.exit(1);
 }
 
-console.log(`Visual coverage OK: ${terms.length}/${terms.length} terms have dedicated diagrams.`);
+console.log(`Visual coverage OK: ${terms.length-standInIds.length}/${terms.length} terms have a drawing of their own, ${standInIds.length} a listed stand-in.`);
 console.log(`Visual CSS coverage OK: ${definedTv.size} tv-* classes defined; every used class resolves.`);
 console.log(`Drawing challenge coverage OK: ${scenes.length} scenes / ${drawingTargets} valid callouts; every dc-* class resolves and answer text stays hidden.`);
 console.log('Practice app contract OK: focus scope, strict practice engine and frozen Quick 10 pool are wired.');
