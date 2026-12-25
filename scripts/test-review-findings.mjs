@@ -120,4 +120,29 @@ const circles=(id,kind)=>[...drawing(id).matchAll(new RegExp(`<circle class="${k
   assert.match(drawing('pallet-jack'),/tv-person/,'a person walks with it');
 }
 
+// Eight drawings missed the part that makes the term, or showed it in the wrong place.
+{
+  const [bank]=rects('pvc-db2','tv-concrete'),ducts=circles('pvc-db2','tv-layer-highlight');
+  assert.equal(ducts.length,6);
+  for(const {x,y,r} of ducts)assert.ok(x-r>bank.x&&x+r<bank.x+bank.w&&y-r>bank.y&&y+r<bank.y+bank.h,'every duct lies inside the concrete');
+  const [road]=rects('concrete-driveway','tv-road');
+  const driveway=+drawing('concrete-driveway').match(/<path class="tv-layer-highlight" d="M\d+ (\d+)/)[1];
+  assert.ok(driveway>=road.y+road.h,'the driveway ends at the curb');
+  const [bed]=rects('dock-board','tv-fill-layer'),[dock]=rects('dock-board','tv-concrete');
+  const board=drawing('dock-board').match(/<path class="tv-layer-highlight" d="M(\d+) (\d+)L\d+ \d+H\d+L(\d+) /).slice(1).map(Number);
+  assert.ok(board[0]<bed.x+bed.w&&bed.x+bed.w<dock.x&&board[2]>dock.x&&board[1]===dock.y&&bed.y===dock.y,'the board bridges the gap from trailer to dock');
+  const [thick]=circles('pvc-sdr28','tv-layer-highlight'),[thin]=circles('pvc-sdr28','tv-pipe'),bores=circles('pvc-sdr28','tv-cut');
+  assert.equal(thick.r,thin.r,'same outside diameter');
+  // Both walls are drawn 6 times thicker than the ratio gives.
+  assert.deepEqual([thick.r-bores[0].r,thin.r-bores[1].r].map(wall=>Math.round(12*thick.r/wall)),[28,35]);
+  const [left,right]=rects('pipe-trench-shoring','tv-steel'),braces=rects('pipe-trench-shoring','tv-layer-highlight');
+  assert.ok(braces.length===2&&braces.every(brace=>brace.x===left.x+left.w&&brace.x+brace.w===right.x),'braces reach from wall to wall');
+  const [wall]=rects('precast-headwall','tv-layer-highlight'),[pipe]=circles('precast-headwall','tv-pipe-ring');
+  assert.ok(pipe.x-pipe.r>wall.x&&pipe.x+pipe.r<wall.x+wall.w&&pipe.y-pipe.r>wall.y,'one pipe opening in a wall, not a box frame');
+  assert.equal(rects('manhole-frame-and-cover','tv-layer-highlight').length,1,'the cover is drawn');
+  assert.equal((drawing('manhole-frame-and-cover').match(/<path class="tv-steel"/g)||[]).length,2,'and the frame on both sides of it');
+  assert.equal(rects('temporary-detour','tv-removed').length,1,'the closed road is drawn');
+  assert.ok((drawing('temporary-detour').match(/class="tv-arrow"/g)||[]).length>=2,'arrows follow the detour');
+}
+
 console.log('Review findings OK: blocked storage, iPad, copy fallback, drawing labels, ambiguous names, device language, full inbox and slow start.');

@@ -50,7 +50,7 @@ The word list comes from day-to-day estimating and tender work on civil projects
 
 - **It is a study aid, not an engineering reference.** No licensed engineer has reviewed the content. The duct bank example follows one published utility standard and says so on screen; on a real job the project drawings and the owner's standard govern. Sources and the statements that still need an expert: [docs/design/DUCT_BANK_ENGINEERING_REVIEW.md](docs/design/DUCT_BANK_ENGINEERING_REVIEW.md).
 - Russian, Ukrainian and Vietnamese wording was produced with AI assistance and has not been reviewed by native speakers who work in the trade.
-- Only the duct bank has the full set of generated drawings so far; other terms have one small diagram each. For 202 of the 561 terms it is still a placeholder shared by several terms: the card says so, and practice asks no picture question about them.
+- Only the duct bank has the full set of generated drawings so far; other terms have one small diagram each. For 197 of the 561 terms it is still a placeholder shared by several terms: the card says so, and practice asks no picture question about them.
 - Not yet checked on physical phones with a screen reader. Open items: [docs/design/REMAINING_TASKS.md](docs/design/REMAINING_TASKS.md).
 
 Found a wrong term, a bad translation or an unclear drawing? [Open an issue](https://github.com/taiduc1302/construction-vocabulary-trainer/issues).

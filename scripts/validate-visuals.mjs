@@ -38,7 +38,7 @@ for(const same of byDrawing.values()){
   const unlisted=same.length>1?same.filter(hasOwnDrawing):[];
   if(unlisted.length)errors.push(`${unlisted.map(term=>term.id).join(', ')}: same drawing as another term (${same.map(term=>term.id).join(', ')}); draw the term itself`);
 }
-const STAND_IN_LIMIT=202;
+const STAND_IN_LIMIT=197;
 if(standInIds.length>STAND_IN_LIMIT)errors.push(`${standInIds.length} stand-in drawings, more than the ${STAND_IN_LIMIT} allowed; draw the new term instead of listing it`);
 for(const id of standInIds){
   if(!termIds.has(id)){errors.push(`Stand-in list names a missing term: ${id}`);continue}
