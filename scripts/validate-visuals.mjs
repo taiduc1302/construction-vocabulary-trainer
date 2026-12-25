@@ -88,6 +88,9 @@ function containsPhrase(text,phrase){
 }
 
 const definedTv=classesDefined(cssSources,'tv-');
+// The labels are English for everyone; the card shows the translation in the learner's own language.
+const translated=terms.filter(term=>[...renderTermVisual(term).matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].some(match=>/\p{Script=Cyrillic}/u.test(match[1])));
+if(translated.length)errors.push(`${translated.length} drawings carry a Russian or Ukrainian label whatever language the learner chose: ${translated.map(term=>term.id).join(', ')}`);
 const missingTv=[...classesUsed(visualSources,'tv-')].filter(name=>!definedTv.has(name));
 if(missingTv.length)errors.push(`Visual SVG classes missing CSS definitions: ${missingTv.join(', ')}`);
 
