@@ -166,4 +166,61 @@ assert.match(byId('precast-grade-ring').example_en,/^Count every precast grade r
 // The rings adjust the frame ("регулировочные"); they are not adjustable themselves.
 assert.match(byId('manhole-frame').explanation_ru,/регулировочные кольца/);
 
+// Twelve terms showed a stand-in, some of them the opposite: an open trench for the two methods that need none,
+// an empty cut for a braced wall and for a load at its edge, a width for a level.
+{
+  const {hasOwnDrawing}=await import('../src/visuals-all.js');
+  const path=(id,kind)=>[...drawing(id).matchAll(new RegExp(`<path class="${kind}" d="([^"]+)"`,'g'))].map(m=>m[1].match(/-?[\d.]+/g).map(Number));
+  const redrawn=['horizontal-directional-drilling','pipe-jacking','strut','surcharge-load','soldier-pile','excavation-sloping','zone-of-influence','hydrostatic-pressure-test','bearing-elevation','footing','push-on-joint','combination-inlet'];
+  assert.deepEqual(redrawn.filter(id=>!hasOwnDrawing(byId(id))),[],'these terms have a drawing of their own');
+
+  // Trenchless: the road between the pits is whole, and the pipe passes below both pits or straight out of the first.
+  for(const id of ['horizontal-directional-drilling','pipe-jacking']){
+    const [road]=rects(id,'tv-road'),pits=rects(id,'tv-cut');
+    assert.equal(pits.length,2,`${id}: a pit at each end`);
+    assert.ok(pits[0].x+pits[0].w<road.x&&road.x+road.w<pits[1].x,`${id}: no cut under the road`);
+  }
+  const bore=drawing('horizontal-directional-drilling').match(/d="M(\d+) (\d+)C\d+ (\d+) \d+ (\d+) (\d+) (\d+)" fill="none"/).slice(1).map(Number);
+  const [entry,exit]=rects('horizontal-directional-drilling','tv-cut');
+  assert.ok(bore[0]>entry.x&&bore[0]<entry.x+entry.w&&bore[4]>exit.x&&bore[4]<exit.x+exit.w,'the bore runs from pit to pit');
+  assert.ok((bore[1]+3*bore[2]+3*bore[3]+bore[5])/8>entry.y+entry.h+20,'and curves down below them');
+  const [launch]=rects('pipe-jacking','tv-cut'),pushed=rects('pipe-jacking','tv-layer-highlight'),[jack]=rects('pipe-jacking','tv-machine');
+  assert.ok(jack.x>=launch.x&&jack.x+jack.w<pushed[0].x&&pushed[0].x<launch.x+launch.w,'the jack in the pit is behind the pipe');
+  assert.ok(pushed.length>1&&pushed.every(pipe=>pipe.y===pushed[0].y),'pipe after pipe in a straight line');
+
+  // Shored and sloped excavations.
+  const [west,east]=rects('strut','tv-steel'),braces=rects('strut','tv-layer-highlight');
+  assert.ok(braces.length===1&&braces[0].x===west.x+west.w&&braces[0].x+braces[0].w===east.x,'the strut reaches from wall to wall');
+  const [shoring]=rects('surcharge-load','tv-steel'),[machine]=rects('surcharge-load','tv-machine'),[spread]=path('surcharge-load','tv-layer-highlight');
+  assert.ok(machine.x+machine.w<shoring.x&&machine.y+machine.h<spread[1],'the machine stands on the ground behind the wall');
+  assert.ok(spread.includes(shoring.x),'its load reaches the wall');
+  const piles=rects('soldier-pile','tv-layer-highlight'),boards=rects('soldier-pile','tv-fill-layer');
+  assert.ok(piles.length>=3&&new Set(piles.slice(1).map((pile,i)=>pile.x-piles[i].x)).size===1,'piles at equal intervals');
+  assert.ok(piles.every(pile=>pile.y+pile.h>Math.max(...boards.map(board=>board.y+board.h))+15),'they go deeper than the excavation');
+  const [topX,topY,toeX,toeY]=path('excavation-sloping','tv-cut')[0];
+  assert.ok(toeX-topX>=toeY-topY,'the face is laid back 1H:1V or flatter');
+  assert.equal(path('excavation-sloping','tv-cut-line').length,1,'next to the vertical faces it replaces');
+
+  // Foundations: the wide base, the level under it and the soil that carries it.
+  const [wall]=rects('footing','tv-concrete'),[base]=rects('footing','tv-layer-highlight');
+  assert.ok(base.x<wall.x&&base.x+base.w>wall.x+wall.w&&base.y===wall.y+wall.h,'the footing is wider than the wall on it');
+  const [level]=rects('bearing-elevation','tv-layer-highlight'),bearing=rects('bearing-elevation','tv-concrete')[1];
+  assert.ok(level.y===bearing.y+bearing.h&&level.x<bearing.x&&level.x+level.w>bearing.x+bearing.w,'the level line is the underside of the footing');
+  assert.doesNotMatch(drawing('bearing-elevation'),/tv-dimension/,'a level, not a width');
+  const support=rects('zone-of-influence','tv-concrete')[1],[dig]=rects('zone-of-influence','tv-cut'),zone=path('zone-of-influence','tv-layer-highlight')[0];
+  assert.ok(zone[0]===support.x&&zone[1]===support.y+support.h&&zone[2]===support.x+support.w,'the zone starts under the footing');
+  assert.ok(zone[2]+(dig.y+dig.h-zone[1])*(zone[3]-zone[2])/(zone[4]-zone[1])<dig.x,'the excavation stays outside it');
+
+  // Pipes and inlets.
+  const [main]=rects('hydrostatic-pressure-test','tv-pipe-water'),caps=rects('hydrostatic-pressure-test','tv-steel');
+  assert.ok(caps.length===2&&caps[0].x+caps[0].w===main.x&&caps[1].x===main.x+main.w,'the filled main is closed at both ends');
+  assert.ok(circles('hydrostatic-pressure-test','tv-pump').length===1&&circles('hydrostatic-pressure-test','tv-layer-highlight').length===1,'with a pump and a gauge');
+  const spigot=rects('push-on-joint','tv-layer-highlight'),gasket=circles('push-on-joint','tv-dark');
+  assert.ok(spigot.length===2&&gasket.length===2&&gasket.every(ring=>ring.x<spigot[0].x+spigot[0].w),'the spigot is inside the gasket');
+  assert.equal(gasket[0].y+gasket[0].r,spigot[0].y,'which touches it');
+  const bars=rects('combination-inlet','tv-layer-highlight'),[box]=rects('combination-inlet','tv-cut'),hood=bars.at(-1),grate=bars.slice(0,-1);
+  assert.ok(grate.length>=3&&grate.every(bar=>bar.y===grate[0].y)&&hood.y+hood.h<=grate[0].y-15,'a grate and an opening in the curb above it');
+  assert.ok(grate[0].x>=box.x&&hood.x+hood.w<=box.x+box.w+8,'both over one chamber');
+}
+
 console.log('Review findings OK: blocked storage, iPad, copy fallback, drawing labels, ambiguous names, device language, full inbox and slow start.');

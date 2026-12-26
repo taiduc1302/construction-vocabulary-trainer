@@ -356,10 +356,10 @@ await scenario('Term drawing: Expand hides no part of it, on a phone and on a wi
 });
 
 await scenario('Placeholder drawing: the card says so and picture practice leaves the term out',async({page})=>{
-  await page.goto(origin+'/term.html?term=horizontal-directional-drilling',{waitUntil:'domcontentloaded'});
+  await page.goto(origin+'/term.html?term=pipe-stringing',{waitUntil:'domcontentloaded'});
   assert.match(await page.locator('.term-public-visual figcaption').innerText(),/placeholder drawing/i);
   await openApp(page);
-  await page.evaluate(()=>localStorage.setItem('construction-vocab-personal-focus-v1',JSON.stringify({version:1,terms:[{id:'horizontal-directional-drilling',source:'capture',added_at:'2026-12-01',last_requested_at:'2026-12-01',request_count:1}]})));
+  await page.evaluate(()=>localStorage.setItem('construction-vocab-personal-focus-v1',JSON.stringify({version:1,terms:[{id:'pipe-stringing',source:'capture',added_at:'2026-12-01',last_requested_at:'2026-12-01',request_count:1}]})));
   await openApp(page);
   await page.locator('.tabs .tab[data-view="practice"]').click();
   await page.locator('.practice-settings summary').click();

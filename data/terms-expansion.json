@@ -3230,7 +3230,7 @@
     ],
     "example_en": "Install each soldier pile before the excavation proceeds to the next shoring stage.",
     "scenario": "Vertical steel members are installed along the excavation perimeter before soil is removed between them.",
-    "visual": "Excavation section showing vertical H-piles at intervals with retaining elements between them.",
+    "visual": "Excavation face with vertical H-piles at intervals and boards between them; the piles go deeper than the cut.",
     "related_terms": [
       "shoring",
       "lagging",
