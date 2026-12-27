@@ -68,8 +68,24 @@ assert.ok(app.includes("fetchJson('data/estimator-challenges.json')"),'app must 
 assert.ok(app.includes('makeDrawingLabelQuestion'),'app must wire Drawing abbreviations practice');
 assert.ok(app.includes('makeEstimatorQuestion'),'app must wire Estimator scenarios practice');
 assert.ok(app.includes('pickTypedPrompt'),'app must use varied typed active recall prompts');
+assert.ok(app.includes("mixedPracticeModes(loadProfile()?.supportLanguage||'en')"),'mixed practice must follow the support language');
 for(const asset of ['./data/term-meta.json','./data/estimator-challenges.json']){
   assert.ok(sw.includes(`'${asset}'`),`service worker must precache ${asset}`);
 }
 
 console.log(`Learning-content tests OK: ${Object.keys(metadata.terms).length} metadata records, ${labelOwners.size} drawing labels, ${challenges.length} estimator challenges, UI/runtime/PWA wiring verified.`);
+
+// The seven words that other cards already pointed to: full cards, each in a pack, with their own drawing.
+{
+  const {renderTermVisual}=await import('../src/visuals-all.js');
+  const file=path=>JSON.parse(fs.readFileSync(new URL('../data/'+path,import.meta.url),'utf8'));
+  const cards=[...file('terms.json'),...file('terms-expansion.json')];
+  const inPacks=new Set(file('learning-packs.json').flatMap(pack=>pack.term_ids));
+  const shape=term=>renderTermVisual(term,{quiz:true}).match(/<svg[\s\S]*<\/svg>/)[0].replace(/ id="[^"]*"/g,'');
+  for(const id of ['estimate','crew','native-backfill','survey','quotation','risk','connection']){
+    const card=cards.find(term=>term.id===id);
+    assert.ok(card,`missing card: ${id}`);
+    assert.ok(inPacks.has(id),`${id} is in no learning pack`);
+    assert.ok(cards.every(other=>other===card||shape(other)!==shape(card)),`${id} needs its own drawing`);
+  }
+}

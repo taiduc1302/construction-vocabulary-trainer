@@ -2,6 +2,7 @@
    Carried over unchanged from the previous stylesheets; the UI itself is in field-manual.css. */
 .tv-label{font:700 11px system-ui,sans-serif;fill:#244f42;letter-spacing:.03em}
 .tv-small{font:600 8px system-ui,sans-serif;fill:#536c64}
+.tv-on-fill{font:600 8px system-ui,sans-serif;fill:#1f3a32}
 .tv-line,.tv-plan-line,.tv-table{fill:none;stroke:#526861;stroke-width:2}
 .tv-ground-line{fill:none;stroke:#6b7d70;stroke-width:3}
 .tv-line-heavy{fill:none;stroke:#344f47;stroke-width:4}
@@ -31,16 +32,16 @@
 .tv-machine-line{fill:none;stroke:#66522f;stroke-width:5}
 .tv-wheel,.tv-mill-drum{fill:#555;stroke:#333;stroke-width:2}
 .tv-bucket{fill:#ba833b;stroke:#66522f;stroke-width:2}
-.tv-fill-layer path{fill:#d2be8f;stroke:#a28f66;stroke-width:1}
+.tv-fill-layer,.tv-fill-layer path{fill:#d2be8f;stroke:#a28f66;stroke-width:1}
 .tv-layer-base{fill:#b8aa82}
 .tv-layer-subbase{fill:#d3c59e}
 .tv-layer-subgrade{fill:#a88462}
 .tv-layer-highlight{fill:#e6c876;stroke:#9f843a;stroke-width:2}
-.tv-stone circle{fill:#7c827f}
+.tv-stone,.tv-stone circle{fill:#7c827f}
 .tv-aggregate-pile{fill:#a8a9a3;stroke:#676b68;stroke-width:2}
 .tv-saw{fill:#c7ccce;stroke:#555f63;stroke-width:4}
-.tv-saw-line{stroke:#737b7e;stroke-width:2}
-.tv-cut-line{stroke:#a43d3d;stroke-width:3;stroke-dasharray:5 4}
+.tv-saw-line{fill:none;stroke:#737b7e;stroke-width:2}
+.tv-cut-line{fill:none;stroke:#a43d3d;stroke-width:3;stroke-dasharray:5 4}
 .tv-point-ring{fill:none;stroke:#c77933;stroke-width:5}
 .tv-point{fill:#bc623f}
 .tv-valve{fill:#e8e8e0;stroke:#3b6674;stroke-width:3}
@@ -49,7 +50,7 @@
 .tv-removed{fill:#eef3f1;stroke:#b05a48;stroke-width:2;stroke-dasharray:5 3}
 .tv-concrete-profile{fill:#c8c9c5;stroke:#696e6c;stroke-width:2}
 .tv-alignment{fill:none;stroke:#475b55;stroke-width:5}
-.tv-station path{stroke:#a15f3d;stroke-width:3}
+.tv-station path{fill:none;stroke:#a15f3d;stroke-width:3}
 .tv-tripod{fill:none;stroke:#555f63;stroke-width:4}
 .tv-instrument{fill:#d7a553;stroke:#5f5036;stroke-width:2}
 .tv-paper{fill:white;stroke:#9dacb3;stroke-width:2}

@@ -89,3 +89,21 @@ assert.notEqual(renderTermVisual(termById.get('suspended-slab')),renderTermVisua
 assert.notEqual(renderTermVisual(termById.get('flat-plate')),renderTermVisual(termById.get('flat-slab')),'flat plate and flat slab diagrams must differ');
 
 console.log('Structural vocabulary tests OK: 50 new terms, RU/VI, 50 SVGs, 2 new packs, foundation updates, searched aliases and quiz-safe diagrams.');
+
+// The concrete drawings show the thing itself, also without their labels.
+{
+  const drawing=id=>renderTermVisual(terms.find(term=>term.id===id),{quiz:true});
+  const rects=(id,kind)=>[...drawing(id).matchAll(new RegExp(`<rect class="${kind}" x="([\\d.]+)" y="([\\d.]+)" width="([\\d.]+)" height="([\\d.]+)"`,'g'))].map(m=>({x:+m[1],y:+m[2],w:+m[3],h:+m[4]}));
+  const line=(id,kind)=>drawing(id).match(new RegExp(`<path class="${kind}" d="M([\\d.]+) ([\\d.]+)([hv])([\\d.]+)`));
+  assert.equal(line('one-way-slab','tv-arrow-line')[3],'v','the span arrow runs along the main bars');
+  assert.equal(line('one-way-slab','tv-steel-line')[3],'v');
+  const [,coverX,,,coverW]=line('concrete-cover','tv-dimension').map(Number);
+  const bar=+drawing('concrete-cover').match(/<circle class="tv-steel" cx="([\d.]+)" cy="[\d.]+" r="10"/)[1];
+  assert.equal(coverX,rects('concrete-cover','tv-concrete')[0].x,'cover starts at the concrete face');
+  assert.equal(coverX+coverW,bar-10-1.5,'cover ends at the surface of the nearest bar');
+  const [first,next]=[rects('construction-joint','tv-concrete-profile')[0],rects('construction-joint','tv-concrete')[0]];
+  assert.equal(first.x+first.w,next.x,'the two pours of a construction joint touch');
+  assert.equal(rects('cold-joint','tv-concrete').length,1,'a cold joint is a boundary inside the concrete, not a gap');
+  const wall=id=>rects(id,'tv-concrete').find(item=>item.w===63).h;
+  assert.ok(wall('stem-wall')<wall('foundation-wall')/2,'a stem wall is short');
+}

@@ -100,7 +100,7 @@ assert.ok(onboarding.includes("const REPO='taiduc1302/construction-vocabulary-tr
 assert.ok(onboarding.includes('AI_INSTRUCTIONS.md'),'prepared ChatGPT prompt must explicitly use repository maintenance rules');
 assert.ok(onboarding.includes('My focus list'),'prepared prompt must preserve learning-intent semantics for existing terms');
 assert.ok(onboarding.includes('navigator.share'),'iPhone bridge should use the native share sheet when available');
-assert.ok(onboarding.includes('navigator.clipboard'),'chat bridge needs a copy fallback');
+assert.ok(onboarding.includes("from './clipboard.js'"),'chat bridge needs a copy fallback');
 assert.ok(onboarding.includes("display-mode: standalone"),'install guidance must detect installed PWA mode');
 assert.ok(onboarding.includes('/iphone|ipad|ipod/i'),'install guidance should target iOS browsers');
 assert.ok(onboarding.includes('INSTALL_RESHOW_MS'),'dismissed install help should reappear later instead of disappearing forever');

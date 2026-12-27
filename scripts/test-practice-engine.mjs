@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {
   normalizeRecall,recallMatches,mergeTermMetadata,typedPromptCandidates,pickTypedPrompt,
-  drawingLabelTerms,pickDrawingLabel,estimatorChallengesForPool,pickEstimatorChallenge,
-  filterByCategory,selectPracticePool,preferUnseen,buildUniqueOptions,focusRecencyMultiplier
+  drawingLabelTerms,pictureQuestionPool,pickDrawingLabel,estimatorChallengesForPool,pickEstimatorChallenge,
+  filterByCategory,selectPracticePool,preferUnseen,buildUniqueOptions,focusRecencyMultiplier,mixedPracticeModes
 } from '../src/practice-engine.js';
 
 const terms=[
@@ -79,6 +80,15 @@ assert.deepEqual(preferUnseen(terms,new Set(['duct-bank','conduit','ditch'])).ma
 assert.equal(preferUnseen(terms,new Set(terms.map(t=>t.id))).length,terms.length,'pool should reset after all terms have been seen');
 assert.deepEqual(buildUniqueOptions('duct bank',['conduit','conduit'],['ditch','culvert']),['duct bank','conduit','ditch','culvert']);
 
+const translationModes=['en-ru','ru-en','uk-en','vi-en'];
+const languages={en:[],ru:['en-ru','ru-en'],uk:['uk-en'],vi:['vi-en']};
+for(const [language,expected] of Object.entries(languages)){
+  const modes=mixedPracticeModes(language);
+  assert.deepEqual(modes.filter(m=>translationModes.includes(m)),expected,`Mixed practice for "${language}" must ask only in that language`);
+  assert.equal(modes.length-expected.length,8,`Mixed practice for "${language}" must keep the eight question types without a translation`);
+}
+assert.deepEqual(mixedPracticeModes(undefined),mixedPracticeModes('en'),'Without a chosen language there are no translation questions');
+
 const now=Date.parse('2026-09-19T12:00:00Z');
 assert.equal(focusRecencyMultiplier({last_requested_at:'2026-09-18'},now),3,'very recent focus words should get the strongest boost');
 assert.equal(focusRecencyMultiplier({last_requested_at:'2026-09-10'},now),2,'recent focus words should retain a moderate boost');
@@ -86,5 +96,16 @@ assert.equal(focusRecencyMultiplier({last_requested_at:'2026-08-25'},now),1.5,'m
 assert.equal(focusRecencyMultiplier({last_requested_at:'2026-01-01'},now),1,'old focus words should not be permanently over-weighted');
 assert.equal(focusRecencyMultiplier({last_requested_at:'bad-date'},now),1,'malformed focus dates should be neutral');
 
+// Picture questions: only terms with a drawing of their own, and in a mixed session no repeat before unseen terms.
+{
+  const pool=['a','b','c'].map(id=>({id})),own=term=>term.id!=='b';
+  const ask=options=>pictureQuestionPool(pool,own,options).map(term=>term.id);
+  assert.deepEqual(ask(),['a','c']);
+  assert.deepEqual(ask({seenIds:new Set(['a','c'])}),['a','c'],'picture practice itself may repeat');
+  assert.deepEqual(ask({seenIds:new Set(['a','c']),avoidRepeats:true}),[],'b is still unseen, so mixed practice asks it another way');
+  assert.deepEqual(ask({seenIds:new Set(['a','b','c']),avoidRepeats:true}),['a','c']);
+  const app=fs.readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+  assert.match(app,/pictureQuestionPool\(pool,hasOwnDrawing,/,'the app asks pictures from this pool');
+}
 
-console.log('Practice-engine tests OK: recall normalization, alias-safe prompts, metadata merge, focus recency weighting, drawing labels, estimator selection, strict scopes, unseen preference and option uniqueness.');
+console.log('Practice-engine tests OK: recall normalization, alias-safe prompts, metadata merge, focus recency weighting, drawing labels, estimator selection, strict scopes, mixed practice languages, unseen preference and option uniqueness.');

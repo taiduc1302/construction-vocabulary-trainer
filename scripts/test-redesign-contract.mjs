@@ -15,6 +15,8 @@ assert.match(index,/id="packsView"/,'packs has its own view');
 assert.match(index,/id="dictionaryDetail"/,'desktop dictionary split detail host exists');
 assert.match(index,/id="todayDueCard"/,'Today exposes a due-review card');
 assert.match(app,/renderDictionaryDetail/,'dictionary preview renderer exists');
+assert.match(app,/rowLink\.href=`term\.html\?term=/,'a dictionary row is a link to its term page');
+assert.match(css,/\.term-card \.term-open::after\{[^}]*position:absolute;inset:0/,'the link covers the whole dictionary row');
 assert.match(app,/savePersonalFocus\(addCapturedFocus/,'My Words remains available in dictionary preview');
 assert.match(app,/sessionStorage\.setItem\('construction-vocab-dictionary-query'/,'dictionary query position is persisted');
 assert.match(app,/practice-progress-track/,'practice session progress is rendered');

@@ -2,6 +2,7 @@ import {
   loadProfile,saveProfile,loadPersonalFocus,savePersonalFocus,applyPackToFocus,addCapturedFocus,
   maintainerEnabled,setMaintainerEnabled
 } from './learner-profile.js';
+import {copyText} from './clipboard.js';
 
 const ROLE_LABELS={
   estimator:'Estimator',coordinator:'Project Coordinator',field:'Field / Superintendent',
@@ -23,6 +24,9 @@ function escapeHtml(value=''){
 function reducedMotion(){return window.matchMedia('(prefers-reduced-motion: reduce)').matches}
 function byId(id){return packs.find(pack=>pack.id===id)}
 function recommendedPack(role,focus){
+  // Several packs share one work area: keep the chosen pack while its area is unchanged.
+  const active=byId(profile?.activePackId);
+  if(active&&active.focus===focus)return active;
   return packs.find(pack=>pack.focus===focus)||byId(DEFAULT_PACK_BY_ROLE[role])||packs[0];
 }
 function dispatchFocusChanged(){window.dispatchEvent(new CustomEvent('learner-focus-changed'))}
@@ -253,11 +257,6 @@ function openOnboarding(edit=false){
   refreshRecommendation();
 }
 
-async function copyText(text){
-  if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);return true}
-  const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';
-  document.body.appendChild(area);area.select();const ok=document.execCommand('copy');area.remove();return ok;
-}
 function captureStatus(message,state='neutral'){
   const node=document.querySelector('#publicCaptureStatus');if(!node)return;
   node.textContent=message;node.dataset.state=state;
@@ -291,9 +290,9 @@ function renderCaptureMatches(raw){
   const host=document.querySelector('#publicCaptureMatches');
   if(!host)return;
   const query=String(raw||'').trim();
-  if(query.length<2){host.innerHTML='';return}
+  if(query.length<2){host.innerHTML='';return 0}
   const matches=searchLocalTerms(query);
-  if(!matches.length){host.innerHTML='';return}
+  if(!matches.length){host.innerHTML='';return 0}
   const myWords=new Set(loadPersonalFocus().terms.map(item=>item.id));
   host.innerHTML=matches.map(({term,match})=>`
     <article class="capture-match">
@@ -312,6 +311,7 @@ function renderCaptureMatches(raw){
     const result=searchLocalTerms(query).find(item=>item.term.id===button.dataset.captureAdd);
     addTermToMyWords(result?.term,{clearInput:false});
   }));
+  return matches.length;
 }
 function addExistingTerm(){
   const input=document.querySelector('#publicCaptureInput');
@@ -328,6 +328,10 @@ function addExistingTerm(){
   clearCaptureMatches();
   captureStatus('Not in the current library yet. Use “Explain with ChatGPT” to identify it, then a maintainer can add it to the public library.','error');
 }
+function reportCopy(copied){
+  if(copied)captureStatus('Prompt copied. Paste it into ChatGPT.','success');
+  else captureStatus('Could not copy automatically.','error');
+}
 async function explainWithChat(){
   const input=document.querySelector('#publicCaptureInput');
   const raw=input?.value.trim()||'';
@@ -338,10 +342,10 @@ async function explainWithChat(){
       await navigator.share({title:'Explain construction term',text:prompt});
       captureStatus('Shared. Choose ChatGPT if it is available in the share sheet.','success');
     }else{
-      await copyText(prompt);captureStatus('Prompt copied. Paste it into ChatGPT.','success');
+      reportCopy(await copyText(prompt));
     }
   }catch(error){
-    if(error?.name!=='AbortError'){await copyText(prompt);captureStatus('Prompt copied. Paste it into ChatGPT.','success')}
+    if(error?.name!=='AbortError')reportCopy(await copyText(prompt));
   }
 }
 
@@ -353,9 +357,9 @@ function bindPublicCapture(){
     if(event.key==='Enter'){event.preventDefault();addExistingTerm()}
   });
   input?.addEventListener('input',()=>{
-    renderCaptureMatches(input.value);
-    if(input.value.trim().length>=2)captureStatus('Matching terms appear below as you type.','neutral');
-    else captureStatus('','neutral');
+    const found=renderCaptureMatches(input.value);
+    if(input.value.trim().length<2)captureStatus('','neutral');
+    else captureStatus(found?'Matching terms appear below as you type.':'No matching term in the library so far.','neutral');
   });
 }
 

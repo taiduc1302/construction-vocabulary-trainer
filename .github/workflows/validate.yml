@@ -170,6 +170,8 @@ jobs:
             node --check src/learner-profile.js
             node --check src/term-search.js
             node --check src/learning-state.js
+            node --check src/clipboard.js
+            node --check src/lesson-progress.js
             node --check src/progress-backup.js
             node --check src/active-session.js
             node --check src/practice-engine.js
@@ -241,10 +243,9 @@ jobs:
           fi
 
   browser_regression:
-    name: Browser regression (PWA release)
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'pull_request' && startsWith(github.head_ref, 'fix/pwa-beta-'))
+    name: Browser regression
+    # Not on the push to main: the pull request has already run it.
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -253,7 +254,7 @@ jobs:
         with:
           node-version: 22
       - name: Install browser test dependency
-        run: npm install --no-save --no-package-lock playwright@1.56.1
+        run: npm ci
       - name: Use preinstalled Chrome or download browser
         run: |
           if command -v google-chrome >/dev/null 2>&1; then

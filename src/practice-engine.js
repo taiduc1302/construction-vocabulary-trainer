@@ -18,6 +18,24 @@ export function recallMatches(input,answer,aliases=[]){
   });
 }
 
+// A question that shows an abbreviation asks for the full term, so copying the label is not an answer.
+export function typedAnswerMatches(input,term,promptKind){
+  const labels=new Set((term.drawing_labels||[]).map(normalizeRecall));
+  const aliases=(term.aliases_en||[]).filter(alias=>promptKind!=='drawing-label'||!labels.has(normalizeRecall(alias)));
+  return recallMatches(input,term.term,aliases);
+}
+
+// A related term can be an equally right answer (pavement, pavement structure), so it is not
+// offered as a wrong option. The one exception is the pair that "Similar terms" compares on purpose.
+export function distractorPool(correct,terms=[]){
+  const names=term=>[normalizeRecall(term.id),normalizeRecall(term.term)];
+  const related=term=>new Set((term.related_terms||[]).map(normalizeRecall));
+  const own=related(correct);
+  return terms.filter(term=>term.id!==correct.id
+    &&!names(term).some(name=>own.has(name))
+    &&!names(correct).some(name=>related(term).has(name)));
+}
+
 function cleanStrings(values=[]){
   const source=Array.isArray(values)?values:[];
   const seen=new Set();
@@ -79,8 +97,24 @@ export function pickTypedPrompt(term,random=Math.random,language){
   return candidates[Math.floor(value*candidates.length)];
 }
 
+const MIXED_MODES=['typed','drawing-label','estimator','definition','scenario','visual','fill','contrast'];
+const MIXED_TRANSLATION_MODES={ru:['en-ru','ru-en'],uk:['uk-en'],vi:['vi-en']};
+
+// Mixed practice asks only in the language the learner chose; English only gets no translation questions.
+export function mixedPracticeModes(language){
+  return [...MIXED_MODES,...(MIXED_TRANSLATION_MODES[language]||[])];
+}
+
 export function drawingLabelTerms(pool=[]){
   return pool.filter(term=>Array.isArray(term.drawing_labels)&&term.drawing_labels.length>0);
+}
+
+// A picture question needs a drawing of the term itself. avoidRepeats (mixed session): no picture
+// question while the pool still has unseen terms and none of them has such a drawing.
+export function pictureQuestionPool(pool,hasDrawing,{seenIds=new Set(),avoidRepeats=false}={}){
+  const drawn=pool.filter(hasDrawing);
+  const unseen=term=>!seenIds.has(term.id);
+  return avoidRepeats&&pool.some(unseen)&&!drawn.some(unseen)?[]:drawn;
 }
 
 export function pickDrawingLabel(term,random=Math.random){
@@ -155,6 +189,13 @@ export function preferUnseen(pool,seenIds=[]){
   const seen=seenIds instanceof Set?seenIds:new Set(seenIds);
   const unseen=pool.filter(term=>!seen.has(term.id));
   return unseen.length?unseen:pool;
+}
+
+// Answer first, then the compared term if there is one, then terms of the same category, then any term.
+export function termOptions(target,terms,{candidates=terms,compareWith=null,order=list=>list}={}){
+  const names=pool=>order(distractorPool(target,pool).filter(term=>term.id!==compareWith?.id)).map(term=>term.term);
+  const sameCategory=names(candidates.filter(term=>term.category===target.category));
+  return buildUniqueOptions(target.term,[compareWith?.term,...sameCategory],names(terms),4);
 }
 
 export function buildUniqueOptions(answer,candidates,fallbackCandidates=[],limit=4){

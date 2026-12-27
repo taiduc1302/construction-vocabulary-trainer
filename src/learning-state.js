@@ -17,6 +17,11 @@ function validTimestamp(value){
   return typeof value==='string'&&!Number.isNaN(Date.parse(value))?value:null;
 }
 
+// Reading the property itself can throw when the browser blocks site data.
+export function browserStorage(){
+  try{return globalThis.localStorage}catch{return undefined}
+}
+
 function storageGet(key){
   try{return globalThis.localStorage?.getItem(key)??null}catch{return null}
 }

@@ -1541,7 +1541,7 @@
   },
   {
     "id": "kerb",
-    "term": "kerb",
+    "term": "curb",
     "pronunciation": "KURB",
     "category": "concrete",
     "definition_en": "A raised edge, usually concrete or stone, installed along the side of a roadway, sidewalk, median, or landscaped area to define the boundary and help control drainage and vehicle movement.",
@@ -1559,17 +1559,17 @@
       "bó vỉa",
       "lề bó vỉa"
     ],
-    "example_en": "Replace the damaged kerb along the edge of the sidewalk before final paving.",
+    "example_en": "Replace the damaged curb along the edge of the sidewalk before final paving.",
     "scenario": "A utility excavation damages the raised roadway edge, so the existing concrete edge element is removed and reconstructed before adjacent asphalt and sidewalk restoration.",
-    "visual": "Road-edge cross-section showing a raised kerb between asphalt pavement and sidewalk, with the kerb clearly highlighted.",
+    "visual": "Road-edge cross-section showing a raised curb between asphalt pavement and sidewalk, with the curb clearly highlighted.",
     "related_terms": [
       "curb-and-gutter",
       "concrete-sidewalk",
       "formwork"
     ],
     "common_mistakes": [
-      "Kerb and curb mean the same roadway-edge element; kerb is British spelling, while curb is more common in Canadian and U.S. drawings.",
-      "A kerb is not always combined with a gutter; curb and gutter is a specific combined profile."
+      "Curb and kerb mean the same roadway-edge element; Canadian and U.S. drawings write curb, kerb is the British spelling.",
+      "A curb is not always combined with a gutter; curb and gutter is a specific combined profile."
     ],
     "difficulty": 1
   },
@@ -2070,14 +2070,14 @@
     "pronunciation": "FOOT-ing",
     "category": "concrete",
     "definition_en": "The enlarged lower part of a foundation that spreads structural loads from a wall, column, or core into the supporting soil or rock.",
-    "explanation_ru": "Фундаментная подошва или отдельная фундаментная часть, которая распределяет нагрузку от стены, колонны или ядра здания на грунт. Footing может быть ленточным, отдельным, ступенчатым и т. д.",
-    "explanation_uk": "Підошва фундаменту або окрема фундаментна частина, яка розподіляє навантаження від стіни, колони чи ядра будівлі на ґрунт. Footing може бути стрічковим, стовпчастим, ступінчастим тощо.",
+    "explanation_ru": "Нижняя уширенная часть фундамента, которая распределяет нагрузку от стены, колонны или ядра здания на грунт. Footing может быть ленточным, столбчатым, ступенчатым и т. д. Подошва фундамента — это только его нижняя плоскость, которая опирается на грунт.",
+    "explanation_uk": "Нижня розширена частина фундаменту, яка розподіляє навантаження від стіни, колони чи ядра будівлі на ґрунт. Footing може бути стрічковим, стовпчастим, ступінчастим тощо. Підошва фундаменту — це лише його нижня площина, яка спирається на ґрунт.",
     "translation_ru": [
-      "фундаментная подошва",
+      "фундамент (ленточный, столбчатый)",
       "фундамент"
     ],
     "translation_uk": [
-      "підошва фундаменту",
+      "фундамент (стрічковий, стовпчастий)",
       "фундамент"
     ],
     "translation_vi": [
@@ -2104,15 +2104,15 @@
     "pronunciation": "STRIP FOOT-ing",
     "category": "concrete",
     "definition_en": "A continuous footing that runs beneath a wall or a line of closely spaced supports and distributes their load along a strip.",
-    "explanation_ru": "Ленточный фундамент — непрерывная бетонная подошва под стеной или линией опор. В takeoff обычно измеряется по длине, ширине и глубине, а excavation может идти непрерывной траншеей.",
-    "explanation_uk": "Стрічковий фундамент — безперервна бетонна підошва під стіною або лінією опор. У takeoff зазвичай вимірюється за довжиною, шириною та глибиною, а excavation може йти безперервною траншеєю.",
+    "explanation_ru": "Ленточный фундамент — непрерывная бетонная лента под стеной или линией опор. В takeoff обычно измеряется по длине, ширине и глубине, а excavation может идти непрерывной траншеей.",
+    "explanation_uk": "Стрічковий фундамент — безперервна бетонна стрічка під стіною або лінією опор. У takeoff зазвичай вимірюється за довжиною, шириною та глибиною, а excavation може йти безперервною траншеєю.",
     "translation_ru": [
       "ленточный фундамент",
-      "непрерывная фундаментная подошва"
+      "непрерывный фундамент под стеной"
     ],
     "translation_uk": [
       "стрічковий фундамент",
-      "безперервна підошва фундаменту"
+      "безперервний фундамент під стіною"
     ],
     "translation_vi": [
       "móng băng"
@@ -2243,11 +2243,11 @@
     "explanation_uk": "Понижений footing — ділянку фундаменту опускають глибше, наприклад поруч із глибоким manhole, chamber або utility trench, щоб зберегти безпечну зону впливу й не підкопати основу.",
     "translation_ru": [
       "пониженный фундамент",
-      "опущенная фундаментная подошва"
+      "фундамент с пониженной отметкой подошвы"
     ],
     "translation_uk": [
       "понижений фундамент",
-      "опущена підошва фундаменту"
+      "фундамент зі зниженою позначкою підошви"
     ],
     "translation_vi": [
       "móng hạ cốt",
@@ -2340,7 +2340,7 @@
     "term": "mechanical excavation",
     "pronunciation": "meh-KAN-i-kul eks-kuh-VAY-shun",
     "category": "excavation",
-    "definition_en": "Excavation required for below-grade mechanical or plumbing systems such as sanitary, storm, sumps, interceptors, chambers, and service piping.",
+    "definition_en": "On building jobs, the excavation required for below-grade mechanical or plumbing systems such as sanitary, storm, sumps, interceptors, chambers, and service piping.",
     "explanation_ru": "Выемка под mechanical/plumbing системы ниже плиты: трубы, manholes, interceptors, chambers и другие элементы. В takeoff важно измерять линии и отдельные boxes/pits, но исключать пересечения, уже учтённые в footing excavation.",
     "explanation_uk": "Виїмка під mechanical/plumbing системи нижче плити: труби, manholes, interceptors, chambers та інші елементи. У takeoff важливо вимірювати лінії та окремі boxes/pits, але виключати перетини, вже враховані у footing excavation.",
     "translation_ru": [
@@ -2364,6 +2364,7 @@
       "utility-chamber"
     ],
     "common_mistakes": [
+      "In a safety plan or method statement, the same words usually mean digging with a machine instead of by hand. Read which one is meant.",
       "Mechanical excavation is a scope description, not a universal pay item.",
       "Avoid double counting where a trench overlaps footing or chamber excavation already measured."
     ],
@@ -3229,7 +3230,7 @@
     ],
     "example_en": "Install each soldier pile before the excavation proceeds to the next shoring stage.",
     "scenario": "Vertical steel members are installed along the excavation perimeter before soil is removed between them.",
-    "visual": "Excavation section showing vertical H-piles at intervals with retaining elements between them.",
+    "visual": "Excavation face with vertical H-piles at intervals and boards between them; the piles go deeper than the cut.",
     "related_terms": [
       "shoring",
       "lagging",
@@ -3557,11 +3558,11 @@
     "explanation_uk": "Pad footing — окремий стовпчастий фундамент під колону або інше зосереджене навантаження. В excavation takeoff зазвичай рахується окремою rectangular/stepped виїмкою.",
     "translation_ru": [
       "отдельный фундамент",
-      "подошва под колонну"
+      "столбчатый фундамент под колонну"
     ],
     "translation_uk": [
       "стовпчастий фундамент",
-      "підошва під колону"
+      "окремий фундамент під колону"
     ],
     "translation_vi": [
       "móng đơn",
@@ -11227,8 +11228,8 @@
     "pronunciation": "STEM WAWL",
     "category": "concrete",
     "definition_en": "A relatively short foundation wall above a footing that supports the floor or superstructure and establishes the required grade transition.",
-    "explanation_ru": "Невысокая стенка над подошвой фундамента поднимает конструкцию до уровня пола и передаёт нагрузку в фундамент.",
-    "explanation_uk": "Невисока стінка над підошвою фундаменту піднімає конструкцію до рівня підлоги й передає навантаження на фундамент.",
+    "explanation_ru": "Невысокая стенка над фундаментной лентой поднимает конструкцию до уровня пола и передаёт нагрузку в фундамент.",
+    "explanation_uk": "Невисока стінка над фундаментною стрічкою піднімає конструкцію до рівня підлоги й передає навантаження на фундамент.",
     "translation_ru": [
       "цокольная стенка над фундаментной лентой"
     ],
@@ -11389,7 +11390,7 @@
       "đoạn ống"
     ],
     "example_en": "Check the pipe section length before counting delivery pieces.",
-    "scenario": "Check the the specified item length before counting delivery pieces.",
+    "scenario": "The storm main arrives on the truck in factory-made pieces; the crew lowers them one at a time and joins each one to the last.",
     "visual": "A straight barrel with end joints and length dimension.",
     "related_terms": [
       "pipe-cut-length",
@@ -11419,7 +11420,7 @@
       "ống thoát nước tự chảy"
     ],
     "example_en": "Verify gravity pipe slope between the upstream and downstream manholes.",
-    "scenario": "Verify the specified item slope between the upstream and downstream manholes.",
+    "scenario": "No pump moves the flow in this line; it works only because every length is laid with a steady fall toward the outlet.",
     "visual": "Sloping pipe between chambers with flow direction.",
     "related_terms": [
       "storm-sewer",
@@ -11449,7 +11450,7 @@
       "ống chịu áp lực"
     ],
     "example_en": "Check the pressure pipe rating before pricing a watermain connection.",
-    "scenario": "Check the the specified item rating before pricing a watermain connection.",
+    "scenario": "Water or pumped sewage pushes on the walls and joints of this line all the time, so it is ordered by the rating it must hold, not by its fall.",
     "visual": "Closed pressurized pipe with a pressure gauge.",
     "related_terms": [
       "watermain",
@@ -11479,7 +11480,7 @@
       "ống bê tông cốt thép"
     ],
     "example_en": "Price reinforced concrete pipe by diameter, class and joint type.",
-    "scenario": "Price the specified item by diameter, class and joint type.",
+    "scenario": "The culvert under the highway needs a rigid factory-made line with a steel cage cast inside its wall, ordered by strength class.",
     "visual": "Concrete pipe wall with an internal reinforcement ring.",
     "related_terms": [
       "culvert",
@@ -11509,7 +11510,7 @@
       "ống bê tông không cốt thép"
     ],
     "example_en": "Confirm non-reinforced concrete pipe class before placing the order.",
-    "scenario": "Confirm the specified item class before placing the order.",
+    "scenario": "This small rigid sewer line is cast at the plant with no steel cage in its wall, so it is used only where the design allows it.",
     "visual": "Plain concrete wall in circular pipe section.",
     "related_terms": [
       "reinforced-concrete-pipe",
@@ -11539,7 +11540,7 @@
       "ống gang dẻo"
     ],
     "example_en": "Confirm ductile iron pipe lining and restrained joint requirements.",
-    "scenario": "Confirm the specified item lining and restrained joint requirements.",
+    "scenario": "The watermain is made of a metal that bends a little instead of snapping, with cement mortar lining inside and corrosion protection outside where the soil needs it.",
     "visual": "Metal pipe section with lining and socket end.",
     "related_terms": [
       "pressure-pipe",
@@ -11569,7 +11570,7 @@
       "ống HDPE gân sóng"
     ],
     "example_en": "Check corrugated HDPE pipe stiffness and connection details.",
-    "scenario": "Check the specified item stiffness and connection details.",
+    "scenario": "The storm line is light plastic with ribs around the outside, and the specification sets the minimum stiffness for it.",
     "visual": "Round pipe with raised outside ribs and smooth bore.",
     "related_terms": [
       "hdpe-pipe",
@@ -11586,7 +11587,7 @@
     "term": "PVC SDR 35 pipe",
     "pronunciation": "P-V-C S-D-R 35 PYPE",
     "category": "drainage",
-    "definition_en": "PVC pipe identified by a standard diameter ratio near 35, typically specified in gravity sewers.",
+    "definition_en": "PVC pipe with a standard dimension ratio of 35 (outside diameter divided by wall thickness), typically specified in gravity sewers.",
     "explanation_ru": "SDR определяет отношение наружного диаметра к толщине стенки трубы.",
     "explanation_uk": "SDR визначає відношення зовнішнього діаметра до товщини стінки труби.",
     "translation_ru": [
@@ -11599,7 +11600,7 @@
       "ống PVC SDR 35"
     ],
     "example_en": "Use PVC SDR 35 pipe only where the owner's sewer specification permits.",
-    "scenario": "Use the specified item only where the owner's sewer specification permits.",
+    "scenario": "Of the two usual plastic sewer pipes, this is the one with the thinner wall; the owner's specification allows it for the gravity main.",
     "visual": "PVC wall section with an SDR ratio dimension.",
     "related_terms": [
       "pvc-drain-pipe",
@@ -11616,7 +11617,7 @@
     "term": "PVC SDR 28 pipe",
     "pronunciation": "P-V-C S-D-R 28 PYPE",
     "category": "drainage",
-    "definition_en": "PVC pipe identified by a standard diameter ratio near 28 for specified sewer applications.",
+    "definition_en": "PVC pipe with a standard dimension ratio of 28 (outside diameter divided by wall thickness), used where the sewer specification calls for it.",
     "explanation_ru": "Вариант ПВХ-трубы с другим отношением диаметра к стенке, чем SDR 35.",
     "explanation_uk": "Варіант ПВХ-труби з іншим відношенням діаметра до стінки, ніж SDR 35.",
     "translation_ru": [
@@ -11629,7 +11630,7 @@
       "ống PVC SDR 28"
     ],
     "example_en": "Confirm PVC SDR 28 pipe is required before buying service connections.",
-    "scenario": "Confirm the specified item is required before buying service connections.",
+    "scenario": "Of the two usual plastic sewer pipes, this is the one with the thicker wall; some specifications call for it on small service laterals.",
     "visual": "Side-by-side PVC cross-sections with differing walls.",
     "related_terms": [
       "pvc-sdr35",
@@ -11659,7 +11660,7 @@
       "đường kính danh nghĩa ống"
     ],
     "example_en": "Record nominal pipe diameter separately from outside diameter for a tie-in.",
-    "scenario": "Record the specified item separately from outside diameter for a tie-in.",
+    "scenario": "The plan calls the sewer 200 mm, but neither the bore nor the exterior measures exactly that; it is a size name used for ordering.",
     "visual": "Circular pipe with nominal size label.",
     "related_terms": [
       "pipe-inside-diameter",
@@ -11689,7 +11690,7 @@
       "đường kính trong của ống"
     ],
     "example_en": "Verify pipe inside diameter used for flow capacity calculations.",
-    "scenario": "Verify the specified item used for flow capacity calculations.",
+    "scenario": "The flow calculation uses the real clear bore, measured from inner wall to inner wall, not the size name on the plan.",
     "visual": "Inner diameter dimension spanning pipe opening.",
     "related_terms": [
       "pipe-outside-diameter",
@@ -11719,7 +11720,7 @@
       "đường kính ngoài của ống"
     ],
     "example_en": "Measure the pipe outside diameter before selecting a transition coupling.",
-    "scenario": "Measure the the specified item before selecting a transition coupling.",
+    "scenario": "Before ordering a transition coupling, the crew wraps a tape around the existing main and works out the distance across its exterior.",
     "visual": "Dimension between outer faces of a pipe section.",
     "related_terms": [
       "transition-coupling",
@@ -11749,7 +11750,7 @@
       "chiều dày thành ống"
     ],
     "example_en": "Check pipe wall thickness against the specified SDR.",
-    "scenario": "Check the specified item against the specified SDR.",
+    "scenario": "Take the clear bore away from the size across the exterior and halve the result; for the same exterior size, a higher SDR number makes this smaller.",
     "visual": "Radial dimension across pipe wall.",
     "related_terms": [
       "pipe-inside-diameter",
@@ -11779,7 +11780,7 @@
       "cấp chịu lực của ống"
     ],
     "example_en": "Confirm pipe class from the material schedule and applicable standard.",
-    "scenario": "Confirm the specified item from the material schedule and applicable standard.",
+    "scenario": "Two concrete pipes have the same diameter, but the one under the deeper fill is ordered to a higher strength category in the product standard.",
     "visual": "Pipe with class designation and load arrows.",
     "related_terms": [
       "reinforced-concrete-pipe",
@@ -11809,7 +11810,7 @@
       "độ cứng vòng của ống"
     ],
     "example_en": "Verify pipe stiffness for flexible storm drainage pipe.",
-    "scenario": "Verify the specified item for flexible storm drainage pipe.",
+    "scenario": "Two plastic sewer lines look alike; the specification asks for the one that resists squashing more when it is loaded between two plates in the lab.",
     "visual": "Circular pipe compressed by side and vertical arrows.",
     "related_terms": [
       "corrugated-hdpe-pipe",
@@ -11839,7 +11840,7 @@
       "đáy trong của ống"
     ],
     "example_en": "Check pipe invert at each manhole connection.",
-    "scenario": "Check the specified item at each manhole connection.",
+    "scenario": "At the manhole, the surveyor holds the rod on the lowest point inside the sewer pipe and books that elevation.",
     "visual": "Bottom inside point of circular pipe highlighted.",
     "related_terms": [
       "invert",
@@ -11869,7 +11870,7 @@
       "đỉnh trong của ống"
     ],
     "example_en": "Check the pipe crown against the design hydraulic grade.",
-    "scenario": "Check the the specified item against the design hydraulic grade.",
+    "scenario": "The sewer fills until the water touches the highest point of its inside surface; the designer compares that elevation with the hydraulic grade.",
     "visual": "Top inside point of circular pipe highlighted.",
     "related_terms": [
       "pipe-invert",
@@ -11899,7 +11900,7 @@
       "đường ngang qua tâm ống"
     ],
     "example_en": "Compact the embedment to pipe springline as detailed.",
-    "scenario": "Compact the embedment to the specified item as detailed.",
+    "scenario": "The trench detail asks for compacted embedment up to mid-height, the level where the round pipe is widest.",
     "visual": "Horizontal line through center of a pipe.",
     "related_terms": [
       "pipe-haunch",
@@ -11929,7 +11930,7 @@
       "vùng hông dưới của ống"
     ],
     "example_en": "Inspect fill below each pipe haunch before closing the trench.",
-    "scenario": "Inspect fill below each the specified item before closing the trench.",
+    "scenario": "Voids are easily left under this part of the buried pipe: the curved lower side between the bedding and mid-height.",
     "visual": "Lower side sectors of buried pipe highlighted.",
     "related_terms": [
       "haunching",
@@ -11959,7 +11960,7 @@
       "chiều sâu đất phủ trên đỉnh ống"
     ],
     "example_en": "Confirm pipe cover depth beneath the truck route.",
-    "scenario": "Confirm the specified item beneath the truck route.",
+    "scenario": "Loaded trucks will cross the new storm line, so the designer checks the distance from its outside top up to the road surface.",
     "visual": "Grade line and vertical dimension to outer pipe top.",
     "related_terms": [
       "pipe-crown",
@@ -11989,7 +11990,7 @@
       "độ dốc dọc đường ống"
     ],
     "example_en": "Calculate pipe gradient from surveyed inverts and horizontal run.",
-    "scenario": "Calculate the specified item from surveyed inverts and horizontal run.",
+    "scenario": "Subtract the outlet elevation of the sewer from the inlet elevation, divide by the horizontal length and write the answer as a percentage.",
     "visual": "Long profile with downstream falling grade.",
     "related_terms": [
       "pipe-invert",
@@ -12019,7 +12020,7 @@
       "vùng vật liệu đệm và bao quanh ống"
     ],
     "example_en": "Measure pipe embedment boundaries from the approved trench section.",
-    "scenario": "Measure the specified item boundaries from the approved trench section.",
+    "scenario": "The trench section shows one group of selected materials under, beside and just above the pipe: bedding, haunching and the first layer over the top.",
     "visual": "Pipe zone beneath and beside pipe shaded.",
     "related_terms": [
       "bedding",
@@ -12049,7 +12050,7 @@
       "lớp lấp ban đầu quanh ống"
     ],
     "example_en": "Use approved material for initial backfill above the storm pipe.",
-    "scenario": "Use approved material for the specified item above the storm pipe.",
+    "scenario": "With the haunches filled, the crew places selected material beside the pipe and a short way over its top, and keeps the heavy roller off it.",
     "visual": "Protection material immediately over the pipe highlighted.",
     "related_terms": [
       "pipe-embedment",
@@ -12079,7 +12080,7 @@
       "vật liệu lấp trả phía trên cuối cùng"
     ],
     "example_en": "Allow for final backfill under the pavement structure.",
-    "scenario": "Allow for the specified item under the pavement structure.",
+    "scenario": "The pipe is already protected; now the rest of the trench is filled and compacted in lifts up to the road subgrade.",
     "visual": "Upper trench material highlighted.",
     "related_terms": [
       "backfill",
@@ -12109,7 +12110,7 @@
       "vùng đặt và bảo vệ ống"
     ],
     "example_en": "Price pipe zone material separately from general backfill.",
-    "scenario": "Price the specified item material separately from general backfill.",
+    "scenario": "The detail marks a band of the trench, from the underside of the bedding to a set height over the pipe, where only approved material and careful compaction are allowed.",
     "visual": "Bracket around buried pipe and protective material.",
     "related_terms": [
       "pipe-embedment",
@@ -12139,7 +12140,7 @@
       "tim tuyến ống"
     ],
     "example_en": "Check pipe alignment at existing utility crossings.",
-    "scenario": "Check the specified item at existing utility crossings.",
+    "scenario": "On the plan view, the watermain follows the road, shifts sideways around a power pole and turns at the intersection; stations and offsets fix this route.",
     "visual": "Plan centreline and station labels.",
     "related_terms": [
       "alignment",
@@ -12169,7 +12170,7 @@
       "chiều dài đoạn ống cần cắt"
     ],
     "example_en": "Confirm pipe cut length between the new wye and existing lead.",
-    "scenario": "Confirm the specified item between the new wye and existing lead.",
+    "scenario": "The visible gap between the new wye and the old lead is not enough; the crew adds what goes inside both fittings and saws the piece to that dimension.",
     "visual": "Short closing piece with cut dimension.",
     "related_terms": [
       "short-pipe-section",
@@ -12199,7 +12200,7 @@
       "độ biến dạng méo của ống"
     ],
     "example_en": "Check pipe deflection after backfilling the flexible sewer.",
-    "scenario": "Check the specified item after backfilling the flexible sewer.",
+    "scenario": "Some weeks after backfilling, the flexible sewer is slightly oval: a little wider than it is high.",
     "visual": "Distorted oval pipe compared with circular outline.",
     "related_terms": [
       "pipe-stiffness",
@@ -12229,7 +12230,7 @@
       "đầu nong ống"
     ],
     "example_en": "Keep the pipe bell end clean before inserting the next section.",
-    "scenario": "Keep the the specified part clean before inserting the next section.",
+    "scenario": "This is the widened end of the pipe; the crew wipes it clean before the next length slides into it.",
     "visual": "Pipe socket and inserted spigot at an enlarged end.",
     "related_terms": [
       "pipe-spigot-end",
@@ -12259,7 +12260,7 @@
       "đầu trơn ống"
     ],
     "example_en": "Mark the insertion depth on the pipe spigot end before assembly.",
-    "scenario": "Mark the insertion depth on the the specified part before assembly.",
+    "scenario": "The crew marks the insertion depth on this straight, narrow end and then pushes it into the socket of the next pipe.",
     "visual": "Smooth pipe end entering a socket.",
     "related_terms": [
       "pipe-bell-end",
@@ -12289,7 +12290,7 @@
       "mối nối âm dương ống"
     ],
     "example_en": "Inspect the bell and spigot joint after pulling the pipes together.",
-    "scenario": "Inspect the the specified part after pulling the pipes together.",
+    "scenario": "On the concrete storm line, the widened end of one length receives the narrow end of the next; the connection is named after these two end shapes.",
     "visual": "Bell socket with spigot and sealing ring.",
     "related_terms": [
       "pipe-bell-end",
@@ -12319,7 +12320,7 @@
       "gioăng cao su nối ống"
     ],
     "example_en": "Fit the pipe rubber gasket in the approved joint location.",
-    "scenario": "Fit the the specified part in the approved joint location.",
+    "scenario": "Before two pipes go together, the crew seats this flexible seal in the socket so that the finished line does not leak.",
     "visual": "Joint section showing compressed black rubber ring.",
     "related_terms": [
       "bell-and-spigot-joint",
@@ -12349,7 +12350,7 @@
       "gioăng cao su chữ O"
     ],
     "example_en": "Confirm the pipe O-ring cross-section matches the supplied concrete pipe joint.",
-    "scenario": "Confirm the the specified part cross-section matches the supplied concrete pipe joint.",
+    "scenario": "The seal for this concrete pipe is round in cross-section, like a cord bent into a circle; a wedge-shaped one will not fit.",
     "visual": "Circular seal seated in a joint groove.",
     "related_terms": [
       "pipe-rubber-gasket",
@@ -12379,7 +12380,7 @@
       "rãnh đặt gioăng"
     ],
     "example_en": "Clean the gasket groove before assembling the sewer joint.",
-    "scenario": "Clean the the specified part before assembling the sewer joint.",
+    "scenario": "The crew brushes grit out of the narrow recess that holds the seal, because dirt there can cause a leak even with a new seal.",
     "visual": "Close-up of joint recess and rubber ring.",
     "related_terms": [
       "pipe-o-ring",
@@ -12409,7 +12410,7 @@
       "mối nối gioăng đẩy lắp"
     ],
     "example_en": "Use the required lubricant for the push-on joint during installation.",
-    "scenario": "Use the required lubricant for the the specified part during installation.",
+    "scenario": "The watermain crew lubricates the gasket and slides the next length home; there are no bolts to tighten, and nothing locks it against thrust.",
     "visual": "Two sections being pushed together at a socket.",
     "related_terms": [
       "bell-and-spigot-joint",
@@ -12439,7 +12440,7 @@
       "mối nối ống chống tuột"
     ],
     "example_en": "Check restrained joint lengths near the pressure main bend.",
-    "scenario": "Check the specified part lengths near the pressure main bend.",
+    "scenario": "Near the bend, thrust could pull the watermain apart, so these connections have locking glands or gripping gaskets instead of ordinary ones.",
     "visual": "Pressure main joint with mechanical restraint locks.",
     "related_terms": [
       "thrust-block",
@@ -12469,7 +12470,7 @@
       "mối nối ống cơ khí"
     ],
     "example_en": "Torque the mechanical joint fasteners to the specified sequence.",
-    "scenario": "Torque the the specified part fasteners to the specified sequence.",
+    "scenario": "At the iron watermain fitting, a gland squeezes a rubber seal into the socket as the crew tightens the bolts evenly around it.",
     "visual": "Gland with bolt set and sealing ring around pipe.",
     "related_terms": [
       "ductile-iron-pipe",
@@ -12499,7 +12500,7 @@
       "mối nối mặt bích"
     ],
     "example_en": "Install the flanged joint gasket without blocking the pipe bore.",
-    "scenario": "Install the the specified part gasket without blocking the pipe bore.",
+    "scenario": "Inside the valve chamber, two flat drilled rims meet with a gasket between them, and the crew tightens the bolts in a star pattern.",
     "visual": "Two bolted flanges joined with flat gasket.",
     "related_terms": [
       "pipe-flange",
@@ -12529,7 +12530,7 @@
       "mối hàn đối đầu ống nhựa"
     ],
     "example_en": "Document each butt fusion joint on the HDPE pressure main.",
-    "scenario": "Document each the specified part on the HDPE pressure main.",
+    "scenario": "Two ends of HDPE main were trimmed flat, heated on a plate and pressed together; the finished connection has a bead all the way around.",
     "visual": "Two polyethylene pipe ends heat-fused at a bead.",
     "related_terms": [
       "hdpe-pipe",
@@ -12559,7 +12560,7 @@
       "đầu chuyển mặt bích"
     ],
     "example_en": "Allow for a flange adaptor at the valve chamber equipment interface.",
-    "scenario": "Allow for a the specified part at the valve chamber equipment interface.",
+    "scenario": "The plain-end watermain must bolt to a valve that has a flat drilled rim, so the crew adds one component between them.",
     "visual": "Plain pipe transition to bolted flange plate.",
     "related_terms": [
       "flanged-joint",
@@ -12589,7 +12590,7 @@
       "co ống"
     ],
     "example_en": "Count each pipe elbow shown in the watermain plan.",
-    "scenario": "Count each the specified part shown in the watermain plan.",
+    "scenario": "The watermain turns 45 degrees at the corner of the lot, so the takeoff carries one fitting there.",
     "visual": "Bend fitting with flow arrow turning ninety degrees.",
     "related_terms": [
       "pressure-pipe",
@@ -12619,7 +12620,7 @@
       "tê ống"
     ],
     "example_en": "Include a pipe tee at the hydrant branch from the watermain.",
-    "scenario": "Include a the specified part at the hydrant branch from the watermain.",
+    "scenario": "The hydrant lead leaves the watermain at a right angle, so the takeoff carries one fitting with three openings there.",
     "visual": "T-shaped fitting on a horizontal watermain.",
     "related_terms": [
       "wye-fitting",
@@ -12649,7 +12650,7 @@
       "tê chữ thập ống"
     ],
     "example_en": "Confirm whether the pipe cross is specified at the four-way water distribution junction.",
-    "scenario": "Confirm whether the the specified part is specified at the four-way water distribution junction.",
+    "scenario": "Watermains from all four streets meet at the intersection in one fitting with four openings.",
     "visual": "Four-way cross fitting plan view.",
     "related_terms": [
       "pipe-tee",
@@ -12679,7 +12680,7 @@
       "nắp bịt đầu ống"
     ],
     "example_en": "Provide a temporary pipe cap at the end of the watermain extension.",
-    "scenario": "Provide a temporary the specified part at the end of the watermain extension.",
+    "scenario": "The watermain stops here until the next phase, so the crew closes it with a fitting that goes over the outside of the end.",
     "visual": "External cap covering end of a straight pipe.",
     "related_terms": [
       "pipe-plug",
@@ -12709,7 +12710,7 @@
       "nút bịt ống"
     ],
     "example_en": "Install the approved pipe plug before the isolation test.",
-    "scenario": "Install the approved the specified part before the isolation test.",
+    "scenario": "Before the sewer test, the crew closes each opening with a device that fits inside the pipe and seals against its wall.",
     "visual": "Plug seated inside a circular pipe opening.",
     "related_terms": [
       "pipe-cap",
@@ -12739,7 +12740,7 @@
       "mặt bích ống"
     ],
     "example_en": "Verify pipe flange bolt-hole pattern against the equipment drawing.",
-    "scenario": "Verify the specified part bolt-hole pattern against the equipment drawing.",
+    "scenario": "This flat rim on the end of a valve has bolt holes, and their pattern must match the rim it is bolted to.",
     "visual": "Flange ring with bolt holes around pipe.",
     "related_terms": [
       "flanged-joint",
@@ -12769,7 +12770,7 @@
       "hệ neo chống lực đẩy đường ống"
     ],
     "example_en": "Show pipe thrust restraint requirements near the fire hydrant tee.",
-    "scenario": "Show the specified part requirements near the fire hydrant tee.",
+    "scenario": "Water under pressure pushes outward at every bend, tee and dead end, so the drawings show how the fittings are held: blocks, ties or locked joints.",
     "visual": "Pressure pipe bend with thrust force arrows and restraint.",
     "related_terms": [
       "thrust-block",
@@ -12799,7 +12800,7 @@
       "ống vỏ bọc bảo vệ"
     ],
     "example_en": "Price the casing pipe separately from the carrier pipe under the rail crossing.",
-    "scenario": "Price the the specified part separately from the carrier pipe under the rail crossing.",
+    "scenario": "At the rail crossing, a steel tube is installed first and the watermain then slides through it; the tube itself carries no water.",
     "visual": "Large outer casing with smaller carrier inside.",
     "related_terms": [
       "carrier-pipe",
@@ -12829,7 +12830,7 @@
       "ống dẫn chính bên trong ống vỏ"
     ],
     "example_en": "Check the carrier pipe size and centralizers inside the steel casing.",
-    "scenario": "Check the the specified part size and centralizers inside the steel casing.",
+    "scenario": "Inside the steel tube under the highway runs the line that actually holds the water, sitting on supports that keep it centred.",
     "visual": "Inner service pipe centered inside protective casing.",
     "related_terms": [
       "casing-pipe",
@@ -12859,7 +12860,7 @@
       "con kê định tâm ống trong ống vỏ"
     ],
     "example_en": "Count casing spacer sets at the intervals specified by the crossing detail.",
-    "scenario": "Count the specified part sets at the intervals specified by the crossing detail.",
+    "scenario": "These supports are clamped around the watermain at set intervals so that it slides through the steel tube and stays centred in it.",
     "visual": "Two concentric pipes linked by small centering pads.",
     "related_terms": [
       "casing-pipe",
@@ -12889,7 +12890,7 @@
       "đai sửa chữa ống"
     ],
     "example_en": "Select a pipe repair clamp by actual outside diameter and pressure rating.",
-    "scenario": "Select a the specified part by actual outside diameter and pressure rating.",
+    "scenario": "A small crack leaks on the old main; the crew wraps a gasketed steel band around it and tightens the bolts instead of replacing the length.",
     "visual": "Band clamp surrounding a damaged pipe section.",
     "related_terms": [
       "pipe-outside-diameter",
@@ -12919,7 +12920,7 @@
       "đai lấy nhánh ống có áp"
     ],
     "example_en": "Use the specified pipe tapping sleeve for the live watermain branch.",
-    "scenario": "Use the specified the specified part for the live watermain branch.",
+    "scenario": "The branch must be connected while the main stays in service, so a split body with a flanged outlet is bolted around the main before drilling.",
     "visual": "Clamped sleeve over pressurized main with outlet flange.",
     "related_terms": [
       "saddle-connection",
@@ -12949,7 +12950,7 @@
       "độ lệch góc tại mối nối ống"
     ],
     "example_en": "Check pipe joint deflection at the curved alignment before installation.",
-    "scenario": "Check the specified part at the curved alignment before installation.",
+    "scenario": "The watermain follows a long curve without any bends, because each connection is turned by a small angle within the manufacturer's limit.",
     "visual": "Two pipes meeting at a slight measured angle.",
     "related_terms": [
       "pipe-deflection",
@@ -12979,7 +12980,7 @@
       "thi công lắp ống đào mở"
     ],
     "example_en": "Estimate open-cut pipe installation separately from the trenchless crossing.",
-    "scenario": "Estimate the specified activity separately from the trenchless crossing.",
+    "scenario": "The crew excavates from the surface, lays the sewer in the trench, backfills and then restores the road; no boring is used.",
     "visual": "Open trench with pipe suspended above bedding.",
     "related_terms": [
       "trench",
@@ -13009,7 +13010,7 @@
       "kích đẩy ống ngầm"
     ],
     "example_en": "Include launch and reception shafts for pipe jacking under the road.",
-    "scenario": "Include launch and reception shafts for the specified activity under the road.",
+    "scenario": "Hydraulic rams in a launch pit push concrete pipe under the railway toward a reception pit, so the tracks stay in service.",
     "visual": "Jacking ram pushing pipe from pit beneath a road.",
     "related_terms": [
       "casing-pipe",
@@ -13039,7 +13040,7 @@
       "khoan định hướng ngang"
     ],
     "example_en": "Check horizontal directional drilling bore length and entry pit limits.",
-    "scenario": "Check the specified activity bore length and entry pit limits.",
+    "scenario": "A steered bore makes a curved path under the river, the hole is reamed wider, and a long fused HDPE string is pulled back through it.",
     "visual": "Curved underground bore trajectory between entry and exit pits.",
     "related_terms": [
       "hdpe-pipe",
@@ -13069,7 +13070,7 @@
       "rải các đoạn ống dọc tuyến"
     ],
     "example_en": "Allow space and handling for pipe stringing along the watermain corridor.",
-    "scenario": "Allow space and handling for the specified activity along the watermain corridor.",
+    "scenario": "Before joining begins, the lengths for the new main are set out on the ground one after another beside the trench.",
     "visual": "Several pipe pieces arranged beside trench.",
     "related_terms": [
       "pipe-section",
@@ -13099,7 +13100,7 @@
       "hạ ống xuống rãnh"
     ],
     "example_en": "Include lifting equipment for pipe lowering in the heavy RCP installation rate.",
-    "scenario": "Include lifting equipment for the specified activity in the heavy RCP installation rate.",
+    "scenario": "A rigger attaches the sling, and the excavator sets each length down on the bedding in the trench.",
     "visual": "Crane lifting pipe onto trench bedding.",
     "related_terms": [
       "reinforced-concrete-pipe",
@@ -13129,7 +13130,7 @@
       "cắt ống theo chiều dài"
     ],
     "example_en": "Allow for pipe cutting at the final connection to the existing main.",
-    "scenario": "Allow for the specified activity at the final connection to the existing main.",
+    "scenario": "A full length does not fit in the last gap before the existing main, so a worker saws one down and dresses the edge.",
     "visual": "Saw cutting a straight pipe segment at marked line.",
     "related_terms": [
       "pipe-cut-length",
@@ -13159,7 +13160,7 @@
       "máy laser định tuyến ống"
     ],
     "example_en": "Use the pipe laser level to verify the sewer laying line.",
-    "scenario": "Use the the specified activity to verify the sewer laying line.",
+    "scenario": "This instrument sits in the manhole and sends a beam along the sewer; the crew sets each length to the target to keep line and grade.",
     "visual": "Laser reference beam across a trench pipe line.",
     "related_terms": [
       "pipe-gradient",
@@ -13189,7 +13190,7 @@
       "kiểm tra độ biến dạng ống"
     ],
     "example_en": "Schedule the pipe deflection test after backfill and required waiting period.",
-    "scenario": "Schedule the the specified activity after backfill and required waiting period.",
+    "scenario": "After the waiting period, a rigid gauge of a fixed size is pulled through the plastic sewer; if it jams, the line has gone too far out of round.",
     "visual": "Mandrel being pulled through a buried flexible pipe.",
     "related_terms": [
       "pipe-deflection",
@@ -13219,7 +13220,7 @@
       "thử kín ống bằng áp suất khí"
     ],
     "example_en": "Provide temporary plugs and gauges for the pipe air test.",
-    "scenario": "Provide temporary plugs and gauges for the the specified activity.",
+    "scenario": "The crew seals both ends of the gravity sewer, uses a compressor to bring it to a low pressure and times how fast the gauge falls.",
     "visual": "Isolated pipe run with gauge and end plugs.",
     "related_terms": [
       "gravity-pipe",
@@ -13249,7 +13250,7 @@
       "thử áp lực thủy tĩnh"
     ],
     "example_en": "Carry out the hydrostatic pressure test before the watermain is commissioned.",
-    "scenario": "Carry out the the specified activity before the watermain is commissioned.",
+    "scenario": "The new watermain is filled, trapped air is let out, and a pump holds it at the specified value for the specified time while the crew checks for loss.",
     "visual": "Water-filled main with pump and pressure gauge.",
     "related_terms": [
       "pressure-pipe",
@@ -13279,7 +13280,7 @@
       "thử rò rỉ đường ống"
     ],
     "example_en": "Record pipe leakage test results for each accepted sewer segment.",
-    "scenario": "Record the specified activity results for each accepted sewer segment.",
+    "scenario": "The inspector needs a result showing how much the finished sewer loses between two manholes, by whichever method the specification approves.",
     "visual": "Two capped pipe ends and leakage measuring device.",
     "related_terms": [
       "pipe-air-test",
@@ -13309,7 +13310,7 @@
       "kiểm tra ống bằng camera CCTV"
     ],
     "example_en": "Include CCTV pipe inspection and footage handover in the sanitary sewer scope.",
-    "scenario": "Include the specified activity and footage handover in the sanitary sewer scope.",
+    "scenario": "A small tractor with a light and a lens drives through the new sewer and records cracks, low spots and open joints for the report.",
     "visual": "Camera crawler in sewer pipe and video monitor.",
     "related_terms": [
       "sanitary-sewer",
@@ -13339,7 +13340,7 @@
       "súc rửa đường ống"
     ],
     "example_en": "Allow for pipe flushing before watermain commissioning tests.",
-    "scenario": "Allow for the specified activity before watermain commissioning tests.",
+    "scenario": "The crew opens the end of the new main and lets fast water carry sand and debris out of it.",
     "visual": "Flow arrows expelling sediment from end pipe.",
     "related_terms": [
       "watermain",
@@ -13369,7 +13370,7 @@
       "khử trùng đường ống cấp nước"
     ],
     "example_en": "Include watermain disinfection and clearance sampling before service.",
-    "scenario": "Include the specified activity and clearance sampling before service.",
+    "scenario": "Chlorine solution stands in the new main for the specified time; then it is removed safely, and a lab checks water samples before service begins.",
     "visual": "New watermain with treatment and water quality sample.",
     "related_terms": [
       "watermain",
@@ -13399,7 +13400,7 @@
       "bịt kín đường ống"
     ],
     "example_en": "Set up pipe plugging before the controlled bypass changeover.",
-    "scenario": "Set up the specified activity before the controlled bypass changeover.",
+    "scenario": "This step of the bypass plan closes the sewer from inside with inflatable devices, so that the upstream flow goes to the pumps.",
     "visual": "End plug and pressure restraint in pipe.",
     "related_terms": [
       "pipe-plug",
@@ -13429,7 +13430,7 @@
       "cô lập đoạn đường ống"
     ],
     "example_en": "Confirm the pipe isolation sequence with the utility owner.",
-    "scenario": "Confirm the the specified activity sequence with the utility owner.",
+    "scenario": "The utility crew closes valves on both sides of the break, locks them and proves that this part of the main is cut off from the network.",
     "visual": "Segment bracketed by closed valves.",
     "related_terms": [
       "valve",
@@ -13459,7 +13460,7 @@
       "chống đỡ vách rãnh đặt ống"
     ],
     "example_en": "Carry pipe trench shoring as a separate allowance when required.",
-    "scenario": "Carry the specified activity as a separate allowance when required.",
+    "scenario": "Hydraulic braces and sheeting hold the two sides of the excavation apart while the sewer is laid, and they come out as it is backfilled.",
     "visual": "Trench braces and shield around exposed pipe.",
     "related_terms": [
       "shoring",
@@ -13474,7 +13475,7 @@
   {
     "id": "pipe-joint-testing",
     "term": "pipe joint testing",
-    "pronunciation": "PYPE JOYNT TESTING",
+    "pronunciation": "PYPE JOYNT TEST-ing",
     "category": "utilities",
     "definition_en": "Verification of individual pipe joints by an approved air, water or mechanical procedure.",
     "explanation_ru": "Испытание отдельных стыков контролирует качество раструбов и уплотнений.",
@@ -13489,7 +13490,7 @@
       "kiểm tra kín mối nối ống"
     ],
     "example_en": "Complete pipe joint testing where the specification requires individual joint checks.",
-    "scenario": "Complete the specified activity where the specification requires individual joint checks.",
+    "scenario": "On the large concrete storm line, a ring with two inflatable seals covers one connection at a time, and only that small space is pressurized.",
     "visual": "Testing tool inserted across a gasketed pipe joint.",
     "related_terms": [
       "bell-and-spigot-joint",
@@ -13519,7 +13520,7 @@
       "hố ga bê tông đúc sẵn"
     ],
     "example_en": "Price each precast manhole by depth, diameter and complete section schedule.",
-    "scenario": "Price each the specified item by depth, diameter and complete section schedule.",
+    "scenario": "The sewer access chamber arrives as a base, barrel sections and a top, and the crew stacks them in the excavation instead of pouring it on site.",
     "visual": "Stack of concrete manhole sections below a metal cover.",
     "related_terms": [
       "manhole",
@@ -13549,7 +13550,7 @@
       "đáy hố ga đúc sẵn"
     ],
     "example_en": "Confirm precast manhole base openings and channel before delivery.",
-    "scenario": "Confirm the specified item openings and channel before delivery.",
+    "scenario": "This lowest piece of the access chamber is set on levelled gravel first; it has the openings for the sewer pipes.",
     "visual": "Round base section with two pipe inlet ports.",
     "related_terms": [
       "precast-manhole",
@@ -13579,7 +13580,7 @@
       "đốt thân hố ga đúc sẵn"
     ],
     "example_en": "Count each precast riser section using the available manufactured heights.",
-    "scenario": "Count the specified items using the available manufactured heights.",
+    "scenario": "The takeoff adds these concrete cylinders between the base and the cone until the chamber reaches the required height.",
     "visual": "Stackable cylinder between base and cone.",
     "related_terms": [
       "precast-manhole",
@@ -13609,7 +13610,7 @@
       "đốt côn lệch tâm hố ga"
     ],
     "example_en": "Verify eccentric cone section orientation relative to the sewer access side.",
-    "scenario": "Verify the specified item orientation relative to the sewer access side.",
+    "scenario": "The top piece of the access chamber tapers to one side, so one wall stays vertical and the steps run straight down it.",
     "visual": "Tapered top with off-centre circular opening.",
     "related_terms": [
       "precast-manhole",
@@ -13639,7 +13640,7 @@
       "đốt côn đồng tâm hố ga"
     ],
     "example_en": "Check concentric cone section availability for the specified manhole diameter.",
-    "scenario": "Check the specified item availability for the specified manhole diameter.",
+    "scenario": "The top piece of the access chamber tapers equally all around, so the opening sits over the centre of the barrel.",
     "visual": "Symmetrical cone top with centred access.",
     "related_terms": [
       "eccentric-cone-section",
@@ -13669,7 +13670,7 @@
       "tấm đan bê tông đúc sẵn hố ga"
     ],
     "example_en": "Use the precast flat top where the manhole detail shows no cone.",
-    "scenario": "Use the the specified item where the manhole detail shows no cone.",
+    "scenario": "The access chamber is too shallow for a tapered piece, so a level concrete slab with an opening closes the barrel and carries the frame.",
     "visual": "Flat chamber top slab with circular access opening.",
     "related_terms": [
       "precast-manhole",
@@ -13698,8 +13699,8 @@
     "translation_vi": [
       "vòng kê cao độ hố ga đúc sẵn"
     ],
-    "example_en": "Include each precast grade ring below the manhole frame in the final road elevation.",
-    "scenario": "Include the specified items below the manhole frame in the final road elevation.",
+    "example_en": "Count every precast grade ring needed to bring the manhole frame to the final road elevation.",
+    "scenario": "A few thin concrete hoops are stacked under the iron frame to bring it to the final road elevation.",
     "visual": "Thin round rings stacked directly below manhole frame.",
     "related_terms": [
       "manhole-frame",
@@ -13729,7 +13730,7 @@
       "bậc bước xuống hố ga"
     ],
     "example_en": "Check the manhole steps schedule and approved access orientation.",
-    "scenario": "Check the the specified item schedule and approved access orientation.",
+    "scenario": "These footholds in the chamber wall let a worker climb down, but they do not make entry safe by themselves.",
     "visual": "Series of access steps on inner manhole wall.",
     "related_terms": [
       "precast-manhole",
@@ -13759,7 +13760,7 @@
       "bệ tạo dốc trong hố ga"
     ],
     "example_en": "Allow for manhole benching at the sewer junction base.",
-    "scenario": "Allow for the specified item at the sewer junction base.",
+    "scenario": "On both sides of the flow path, the chamber floor is shaped concrete that slopes, so sewage runs back into the path instead of sitting there.",
     "visual": "Sloped bench surfaces on both sides of channel.",
     "related_terms": [
       "manhole-channel",
@@ -13789,7 +13790,7 @@
       "rãnh dẫn dòng trong hố ga"
     ],
     "example_en": "Match the manhole channel to incoming pipe diameters and angles.",
-    "scenario": "Match the the specified item to incoming pipe diameters and angles.",
+    "scenario": "The floor of the access chamber has a U-shaped path that guides sewage from the incoming pipe to the outgoing pipe.",
     "visual": "Concrete channel curved between two pipe ports.",
     "related_terms": [
       "manhole-benching",
@@ -13819,7 +13820,7 @@
       "hố lắng đáy hố ga"
     ],
     "example_en": "Confirm manhole sump depth before ordering the special base.",
-    "scenario": "Confirm the specified item depth before ordering the special base.",
+    "scenario": "The bottom of this storm access chamber is lower than its outgoing pipe, so grit settles there and is cleaned out later.",
     "visual": "Lowered collection recess below the outlet.",
     "related_terms": [
       "precast-manhole-base",
@@ -13849,7 +13850,7 @@
       "hố ga có ống tụt"
     ],
     "example_en": "Detail the drop manhole inlet fitting and downstream channel.",
-    "scenario": "Detail the the specified item inlet fitting and downstream channel.",
+    "scenario": "One sewer arrives much higher than the outgoing line, so a vertical pipe at the wall brings the flow down to the bottom of the access chamber.",
     "visual": "Incoming high pipe connecting down by vertical drop.",
     "related_terms": [
       "precast-manhole",
@@ -13879,7 +13880,7 @@
       "gioăng cổ ống xuyên thành hố ga"
     ],
     "example_en": "Verify manhole pipe boot outside-diameter limits for the entering pipe.",
-    "scenario": "Verify the specified item outside-diameter limits for the entering pipe.",
+    "scenario": "A flexible rubber sleeve is clamped around the sewer pipe where it enters the chamber wall, so small movements do not open a leak.",
     "visual": "Flexible boot sealing pipe through concrete wall.",
     "related_terms": [
       "precast-manhole",
@@ -13909,7 +13910,7 @@
       "lỗ khoan lõi thành hố ga"
     ],
     "example_en": "Order each manhole cored opening at the approved elevation and angle.",
-    "scenario": "Order each the specified item at the approved elevation and angle.",
+    "scenario": "The existing chamber has no hole at the new elevation, so a round one is drilled through its concrete wall with a diamond bit.",
     "visual": "Circular cored hole in chamber wall.",
     "related_terms": [
       "manhole-pipe-boot",
@@ -13939,7 +13940,7 @@
       "hố thu nước mưa bê tông đúc sẵn"
     ],
     "example_en": "Check precast catch basin size, outlet location and casting type.",
-    "scenario": "Check the specified item size, outlet location and casting type.",
+    "scenario": "The road drainage inlet arrives as a finished concrete box; the iron frame and grate for it are ordered separately.",
     "visual": "Rectangular concrete catch basin with street grate.",
     "related_terms": [
       "catch-basin",
@@ -13969,7 +13970,7 @@
       "hố lắng cặn của hố thu"
     ],
     "example_en": "Verify catch basin sump depth and cleaning access.",
-    "scenario": "Verify the specified item depth and cleaning access.",
+    "scenario": "Below the outlet pipe of the roadside inlet box there is extra depth where sand collects, and a vacuum truck empties it.",
     "visual": "Catch basin with outlet high above sediment sump.",
     "related_terms": [
       "precast-catch-basin",
@@ -13999,7 +14000,7 @@
       "cửa xả ống từ hố thu"
     ],
     "example_en": "Set the catch basin outlet invert before pipe lead installation.",
-    "scenario": "Set the the specified item invert before pipe lead installation.",
+    "scenario": "The lead to the storm main starts at this opening in the wall of the roadside inlet box.",
     "visual": "Side outlet leading to storm lateral.",
     "related_terms": [
       "catch-basin-lead",
@@ -14029,7 +14030,7 @@
       "bể kỹ thuật bê tông đúc sẵn"
     ],
     "example_en": "Price the precast utility vault separately from valves and access castings.",
-    "scenario": "Price the the specified item separately from valves and access castings.",
+    "scenario": "The valves and the water meter go into a buried concrete room that comes from the plant ready-made, with an access hatch in its roof.",
     "visual": "Rectangular precast vault with removable roof.",
     "related_terms": [
       "utility-chamber",
@@ -14059,7 +14060,7 @@
       "hộp nối bê tông đúc sẵn"
     ],
     "example_en": "Confirm precast junction box openings before casting or fabrication.",
-    "scenario": "Confirm the specified item openings before casting or fabrication.",
+    "scenario": "Several storm pipes meet in a buried factory-made concrete box; it connects the lines but takes no water from the road surface.",
     "visual": "Rectangular buried box with several pipe ports.",
     "related_terms": [
       "precast-utility-vault",
@@ -14089,7 +14090,7 @@
       "cống hộp bê tông đúc sẵn"
     ],
     "example_en": "Count precast box culvert sections by length, size and load design.",
-    "scenario": "Count the specified item sections by length, size and load design.",
+    "scenario": "The creek passes under the road through rectangular concrete units that come from the plant and are set end to end.",
     "visual": "Rectangular concrete barrel carrying water beneath road.",
     "related_terms": [
       "culvert",
@@ -14119,7 +14120,7 @@
       "mối nối đốt cống hộp"
     ],
     "example_en": "Include box culvert joint sealant and alignment checks.",
-    "scenario": "Include the specified item sealant and alignment checks.",
+    "scenario": "Sealant and alignment are checked at the place where one rectangular creek-crossing unit meets the next.",
     "visual": "Two rectangular precast sections at a sealed joint.",
     "related_terms": [
       "precast-box-culvert",
@@ -14149,7 +14150,7 @@
       "tường đầu cống đúc sẵn"
     ],
     "example_en": "Verify precast headwall opening size matches the culvert barrel.",
-    "scenario": "Verify the specified item opening size matches the culvert barrel.",
+    "scenario": "The culvert ends in a concrete wall across its opening; the wall is made at the plant, set by crane and holds back the road fill.",
     "visual": "Concrete end wall around culvert outlet.",
     "related_terms": [
       "headwall",
@@ -14179,7 +14180,7 @@
       "tường cánh cống đúc sẵn"
     ],
     "example_en": "Include precast wingwall lifting and foundation requirements.",
-    "scenario": "Include the specified item lifting and foundation requirements.",
+    "scenario": "A factory-made concrete wall angles away from the side of the culvert opening and holds back the bank beside it.",
     "visual": "Angled concrete sidewalls on culvert mouth.",
     "related_terms": [
       "precast-headwall",
@@ -14209,7 +14210,7 @@
       "móc neo nâng cấu kiện bê tông đúc sẵn"
     ],
     "example_en": "Check precast lifting anchor locations before unloading the vault.",
-    "scenario": "Check the specified item locations before unloading the vault.",
+    "scenario": "This steel insert is cast into the vault at the plant, and the rigger may pick up the unit only at these points.",
     "visual": "Lifting insert embedded in concrete with crane link.",
     "related_terms": [
       "precast-concrete",
@@ -14239,7 +14240,7 @@
       "khóa móc nâng cấu kiện bê tông đúc sẵn"
     ],
     "example_en": "Use the manufacturer-matched precast lifting clutch during manhole installation.",
-    "scenario": "Use the manufacturer-matched the specified item during manhole installation.",
+    "scenario": "The rigger locks this reusable steel connector onto the insert in the concrete unit and takes it off again after the unit is set.",
     "visual": "Lifting clutch connected to anchor at top of precast vault.",
     "related_terms": [
       "precast-lifting-anchor",
@@ -14269,7 +14270,7 @@
       "chất trám kín mối nối bê tông đúc sẵn"
     ],
     "example_en": "Use approved precast joint sealant between the manhole riser sections.",
-    "scenario": "Use approved the specified item between the manhole riser sections.",
+    "scenario": "Before the next chamber section is set, the crew lays a strip of butyl around the whole edge to keep groundwater out.",
     "visual": "Precast concrete section joint with continuous sealing bead.",
     "related_terms": [
       "precast-riser-section",
@@ -14299,7 +14300,7 @@
       "chi tiết gang đúc hạ tầng kỹ thuật"
     ],
     "example_en": "Confirm utility casting type and load rating separately from the precast structure.",
-    "scenario": "Confirm the specified assembly type and load rating separately from the precast structure.",
+    "scenario": "Frames, covers and grates are ordered from the foundry as one group, separately from the concrete chambers they sit on.",
     "visual": "Three icons: circular manhole frame, cover and grate.",
     "related_terms": [
       "manhole-frame",
@@ -14329,7 +14330,7 @@
       "sản phẩm đúc bằng gang xám"
     ],
     "example_en": "Check cast iron casting material and manufacturer certification.",
-    "scenario": "Check the specified assembly material and manufacturer certification.",
+    "scenario": "The old frame at road level is made of the traditional grey foundry metal: heavy, hard and able to crack under a sharp blow.",
     "visual": "Cross-section of cast iron cover with stiffening ribs.",
     "related_terms": [
       "utility-casting",
@@ -14359,7 +14360,7 @@
       "sản phẩm đúc bằng gang dẻo"
     ],
     "example_en": "Verify ductile iron casting grade and traffic loading.",
-    "scenario": "Verify the specified assembly grade and traffic loading.",
+    "scenario": "The new frame at road level is made of the tougher foundry metal, the one that bends before it breaks.",
     "visual": "Ductile iron grille and material mark.",
     "related_terms": [
       "cast-iron-casting",
@@ -14377,7 +14378,7 @@
     "pronunciation": "MAN-hohl FRAYM",
     "category": "utilities",
     "definition_en": "Metal seating frame fitted into the top of a manhole to carry the removable cover.",
-    "explanation_ru": "Рама чугунного люка опирается на регулируемые кольца или иной утверждённый узел.",
+    "explanation_ru": "Рама чугунного люка опирается на регулировочные кольца или иной утверждённый узел.",
     "explanation_uk": "Рама чавунного люка спирається на регулювальні кільця або інший затверджений вузол.",
     "translation_ru": [
       "рама люка колодца"
@@ -14389,7 +14390,7 @@
       "khung nắp hố ga"
     ],
     "example_en": "Install the manhole frame flush with finished paving elevation.",
-    "scenario": "Install the the specified assembly flush with finished paving elevation.",
+    "scenario": "This iron ring is bedded on top of the access chamber at road level; it stays in place when the lid is lifted out.",
     "visual": "Circular frame ring seated atop precast collar.",
     "related_terms": [
       "manhole-cover",
@@ -14419,7 +14420,7 @@
       "nắp hố ga"
     ],
     "example_en": "Order the manhole cover with the specified sewer identification.",
-    "scenario": "Order the the specified assembly with the specified sewer identification.",
+    "scenario": "The crew lifts this heavy round piece of iron out of its seat to get into the sewer chamber.",
     "visual": "Round removable lid within cast metal frame.",
     "related_terms": [
       "manhole-frame",
@@ -14449,7 +14450,7 @@
       "bộ khung và nắp hố ga"
     ],
     "example_en": "Carry one manhole frame and cover assembly per specified access opening.",
-    "scenario": "Carry one the specified assembly assembly per specified access opening.",
+    "scenario": "The supplier quotes the iron ring and its matching lid as one set for each access chamber.",
     "visual": "Matched ring frame plus fitted circular cover.",
     "related_terms": [
       "manhole-frame",
@@ -14479,7 +14480,7 @@
       "khung nắp hố ga điều chỉnh cao độ"
     ],
     "example_en": "Use the specified adjustable manhole frame in the arterial road section.",
-    "scenario": "Use the specified the specified assembly in the arterial road section.",
+    "scenario": "The upper part of this iron assembly moves up or down in its sleeve, so the lid can be brought level with the new pavement.",
     "visual": "Telescoping manhole frame adjusted to road surface.",
     "related_terms": [
       "manhole-frame",
@@ -14509,7 +14510,7 @@
       "vòng nâng cao khung nắp hố ga"
     ],
     "example_en": "Confirm approval before using a manhole riser ring on the paved road.",
-    "scenario": "Confirm approval before using a the specified assembly on the paved road.",
+    "scenario": "The road gets a new layer of asphalt, so a thin metal hoop is set in the existing frame to lift the lid by the same amount.",
     "visual": "Narrow steel riser ring between frame and cover.",
     "related_terms": [
       "precast-grade-ring",
@@ -14539,7 +14540,7 @@
       "khung song chắn rác hố thu"
     ],
     "example_en": "Order the catch basin frame to match the precast box opening.",
-    "scenario": "Order the the specified assembly to match the precast box opening.",
+    "scenario": "This iron piece is bedded on top of the concrete inlet box, and the slotted top drops into it.",
     "visual": "Rectangular frame around catch basin opening.",
     "related_terms": [
       "precast-catch-basin",
@@ -14569,7 +14570,7 @@
       "song chắn rác hố thu nước"
     ],
     "example_en": "Include the catch basin grate and frame in the drainage takeoff.",
-    "scenario": "Include the the specified assembly and frame in the drainage takeoff.",
+    "scenario": "Road water falls into the inlet box through the slots of this iron piece, and branches stay on top.",
     "visual": "Slotted rectangular grate over drainage box.",
     "related_terms": [
       "catch-basin-frame",
@@ -14599,7 +14600,7 @@
       "bộ miệng thu nước sát bó vỉa đúc gang"
     ],
     "example_en": "Check curb inlet casting orientation with the curb and gutter profile.",
-    "scenario": "Check the specified assembly orientation with the curb and gutter profile.",
+    "scenario": "This iron piece is shaped to match the curb and gutter and takes the place of a short length of curb where the road water enters.",
     "visual": "Curb face opening feeding an inlet casting.",
     "related_terms": [
       "side-inlet-casting",
@@ -14629,7 +14630,7 @@
       "bộ miệng thu nước bên hông đúc gang"
     ],
     "example_en": "Use the specified side inlet casting at the depressed curb location.",
-    "scenario": "Use the specified the specified assembly at the depressed curb location.",
+    "scenario": "Road water enters this iron piece horizontally, through an opening in its vertical face, not only down through slots on top.",
     "visual": "Side entry hole cut in curb above drainage box.",
     "related_terms": [
       "curb-inlet-casting",
@@ -14659,7 +14660,7 @@
       "cửa thu nước kết hợp miệng bên và nắp song"
     ],
     "example_en": "Measure both grate and curb opening for the combination inlet detail.",
-    "scenario": "Measure both grate and curb opening for the the specified assembly detail.",
+    "scenario": "Road water can enter through slots in the gutter and through a second opening in the curb face at the same spot.",
     "visual": "Top grate and curb side opening feeding one chamber.",
     "related_terms": [
       "catch-basin-grate",
@@ -14689,7 +14690,7 @@
       "vách chắn hoặc chụp miệng ra của hố thu"
     ],
     "example_en": "Include the catch basin hood if the outlet detail requires one.",
-    "scenario": "Include the the specified assembly if the outlet detail requires one.",
+    "scenario": "Inside the roadside inlet box, a curved shield covers the outlet pipe so that floating litter stays behind.",
     "visual": "Internal hood covering an outlet port inside the chamber.",
     "related_terms": [
       "catch-basin-outlet",
@@ -14719,7 +14720,7 @@
       "song chắn rác rãnh thoát nước tuyến tính"
     ],
     "example_en": "Count trench drain grate lengths by channel type and load class.",
-    "scenario": "Count the specified assembly lengths by channel type and load class.",
+    "scenario": "The long narrow channel across the loading area has removable slotted pieces on top, counted by length and load class.",
     "visual": "Long channel with successive narrow slotted grates.",
     "related_terms": [
       "trench-drain",
@@ -14749,7 +14750,7 @@
       "nắp hố ga kín nước"
     ],
     "example_en": "Specify a watertight manhole cover where flood inflow protection is required.",
-    "scenario": "Specify a the specified assembly where flood inflow protection is required.",
+    "scenario": "The access chamber stands in a low area that floods, so its lid has a gasket and bolts to keep surface water out of the sewer.",
     "visual": "Round lid with sealing gasket around rim.",
     "related_terms": [
       "manhole-cover",
@@ -14779,7 +14780,7 @@
       "nắp hố ga có lỗ thông khí"
     ],
     "example_en": "Check whether the vented manhole cover is allowed on the sanitary system.",
-    "scenario": "Check whether the the specified assembly is allowed on the sanitary system.",
+    "scenario": "This lid has holes that let sewer air out, but rain can also get in, so the utility owner must allow it.",
     "visual": "Manhole cover with several ventilation holes.",
     "related_terms": [
       "manhole-cover",
@@ -14809,7 +14810,7 @@
       "nắp hố ga có khóa"
     ],
     "example_en": "Include the locking manhole cover hardware at the secure vault.",
-    "scenario": "Include the the specified assembly hardware at the secure vault.",
+    "scenario": "The lid over the telecom chamber needs a special key or captive bolts, so that the public cannot open it.",
     "visual": "Circular metal lid with locking bolt.",
     "related_terms": [
       "manhole-cover",
@@ -14839,7 +14840,7 @@
       "bộ nắp khung gang chịu tải xe"
     ],
     "example_en": "Check traffic-rated casting requirements beneath the truck route.",
-    "scenario": "Check the specified assembly requirements beneath the truck route.",
+    "scenario": "The frame and grate lie in a truck lane, so the order must show the wheel-load class they are made for.",
     "visual": "Truck wheel load arrow over a road-rated grate.",
     "related_terms": [
       "utility-casting",
@@ -14869,7 +14870,7 @@
       "điều chỉnh cao độ khung nắp hố ga"
     ],
     "example_en": "Include casting grade adjustment at all affected asphalt overlay locations.",
-    "scenario": "Include the specified assembly at all affected asphalt overlay locations.",
+    "scenario": "After the overlay, the crew breaks out around each iron top in the road, raises it and sets it level with the new asphalt.",
     "visual": "Street profile showing frame reset flush with new asphalt.",
     "related_terms": [
       "manhole-frame",
@@ -14899,7 +14900,7 @@
       "đỉnh ngoài của ống"
     ],
     "example_en": "Show the top of pipe elevation where the watermain crosses the storm sewer.",
-    "scenario": "Show the the measured feature elevation where the watermain crosses the storm sewer.",
+    "scenario": "Where the watermain passes over the storm line, the crew surveys the highest point on the outside of the storm line to check the gap.",
     "visual": "Cross-section of a pipe where the vertical reference points to the outer upper wall.",
     "related_terms": [
       "pipe-crown",
@@ -14914,7 +14915,7 @@
   {
     "id": "bottom-of-pipe",
     "term": "bottom of pipe",
-    "pronunciation": "BOTTOM OF PIPE",
+    "pronunciation": "BOT-um of PYPE",
     "category": "drawings",
     "definition_en": "The lowest outside surface of a pipe barrel, used for checking clearance and support elevations.",
     "explanation_ru": "Нижняя наружная поверхность трубы; находится ниже внутреннего invert на толщину стенки.",
@@ -14929,7 +14930,7 @@
       "đáy ngoài của ống"
     ],
     "example_en": "Confirm the bottom of pipe elevation above the utility crossing.",
-    "scenario": "Confirm the the measured feature elevation above the utility crossing.",
+    "scenario": "Where the watermain passes over the storm line, the gap is measured from the lowest point on the outside of the watermain.",
     "visual": "Cross-section of a pipe where the vertical reference points to the lowest exterior wall.",
     "related_terms": [
       "pipe-invert",
@@ -14944,7 +14945,7 @@
   {
     "id": "pipe-centerline-elevation",
     "term": "pipe centerline elevation",
-    "pronunciation": "PIPE CENTERLINE ELEVATION",
+    "pronunciation": "PYPE SEN-ter-lyne el-uh-VAY-shun",
     "category": "drawings",
     "definition_en": "The elevation of the geometric centreline of a pipe section at a stated station or location.",
     "explanation_ru": "Отметка геометрической оси трубы, рассчитываемая с учётом фактического внутреннего диаметра при переводе из invert.",
@@ -14959,7 +14960,7 @@
       "cao độ tim ống"
     ],
     "example_en": "Use the pipe centerline elevation to coordinate the pressurized main crossing.",
-    "scenario": "Use the the measured feature to coordinate the pressurized main crossing.",
+    "scenario": "The profile of the pressure main gives one elevation, exactly halfway between the inside bottom and the inside top.",
     "visual": "Cross-section of circular pipe with horizontal centreline and a surveyed elevation marker.",
     "related_terms": [
       "pipe-invert",
@@ -14974,7 +14975,7 @@
   {
     "id": "upstream-invert",
     "term": "upstream invert",
-    "pronunciation": "UPSTREAM INVERT",
+    "pronunciation": "UP-streem IN-vert",
     "category": "drawings",
     "definition_en": "The pipe invert elevation at the upstream end of a run or at the entry to a structure.",
     "explanation_ru": "Отметка внутреннего низа трубы выше по потоку, от которой задают начальную высоту самотечного участка.",
@@ -14989,7 +14990,7 @@
       "cao độ đáy ống thượng lưu"
     ],
     "example_en": "Verify the upstream invert before setting the first gravity sewer section.",
-    "scenario": "Verify the the measured feature before setting the first gravity sewer section.",
+    "scenario": "The surveyor books the lowest inside elevation at the high end of the sewer run, where the flow enters it.",
     "visual": "Profile of gravity pipe entering a structure from the upstream side with an invert callout.",
     "related_terms": [
       "pipe-invert",
@@ -15004,7 +15005,7 @@
   {
     "id": "downstream-invert",
     "term": "downstream invert",
-    "pronunciation": "DOWNSTREAM INVERT",
+    "pronunciation": "DOWN-streem IN-vert",
     "category": "drawings",
     "definition_en": "The pipe invert elevation at the downstream end of a run or at the exit from a structure.",
     "explanation_ru": "Отметка внутреннего низа ниже по потоку, используемая для расчёта падения и уклона.",
@@ -15019,7 +15020,7 @@
       "cao độ đáy ống hạ lưu"
     ],
     "example_en": "Check the downstream invert against the outfall connection detail.",
-    "scenario": "Check the the measured feature against the outfall connection detail.",
+    "scenario": "The surveyor books the lowest inside elevation at the low end of the sewer run, where the flow leaves it.",
     "visual": "Profile of a gravity pipe leaving a chamber with the downstream invert elevation highlighted.",
     "related_terms": [
       "pipe-invert",
@@ -15034,7 +15035,7 @@
   {
     "id": "manhole-invert-drop",
     "term": "manhole invert drop",
-    "pronunciation": "MANHOLE INVERT DROP",
+    "pronunciation": "MAN-hohl IN-vert DROP",
     "category": "drawings",
     "definition_en": "Difference in invert elevations between incoming and outgoing pipes through a manhole.",
     "explanation_ru": "Разность отметок лотков входящей и выходящей труб внутри колодца; допустимые значения задаются проектом.",
@@ -15049,7 +15050,7 @@
       "độ chênh cao độ đáy ống trong hố ga"
     ],
     "example_en": "Measure the manhole invert drop from inlet to outlet elevations.",
-    "scenario": "Measure the the measured feature from inlet to outlet elevations.",
+    "scenario": "One pipe enters the access chamber a little higher than the other leaves it, and the design states the difference between the two elevations.",
     "visual": "Manhole section showing inlet and outlet invert levels with a vertical difference.",
     "related_terms": [
       "upstream-invert",
@@ -15064,7 +15065,7 @@
   {
     "id": "crown-matching",
     "term": "crown matching",
-    "pronunciation": "CROWN MATCHING",
+    "pronunciation": "KROWN MATCH-ing",
     "category": "drawings",
     "definition_en": "A connection design approach aligning or controlling the relative inner crown elevations of pipes with different sizes.",
     "explanation_ru": "Привязка входящей и выходящей трубы по внутреннему своду; при разных диаметрах это создаёт разные отметки лотков.",
@@ -15079,7 +15080,7 @@
       "căn bằng cao độ đỉnh trong các ống"
     ],
     "example_en": "Confirm crown matching requirements where a 200 mm inlet joins a larger sanitary outlet.",
-    "scenario": "Confirm the measured feature requirements where a 200 mm inlet joins a larger sanitary outlet.",
+    "scenario": "A smaller sewer joins a larger one, and the designer sets the inside tops of both pipes at the same elevation.",
     "visual": "Manhole elevation profile with two different pipe diameters sharing an inner top reference.",
     "related_terms": [
       "pipe-crown",
@@ -15094,7 +15095,7 @@
   {
     "id": "pipe-barrel",
     "term": "pipe barrel",
-    "pronunciation": "PIPE BARREL",
+    "pronunciation": "PYPE BAIR-ul",
     "category": "utilities",
     "definition_en": "The main cylindrical body of a manufactured pipe section between its joint ends.",
     "explanation_ru": "Тело звена трубы между раструбом и гладким концом, без учёта особенности стыкового профиля.",
@@ -15109,7 +15110,7 @@
       "thân ống"
     ],
     "example_en": "Inspect the pipe barrel for cracks before lowering the precast section.",
-    "scenario": "Inspect the the measured feature for cracks before lowering the precast section.",
+    "scenario": "The inspector looks for cracks along the straight cylindrical part of the pipe, between its two ends.",
     "visual": "Side view of a manufactured pipe with the plain cylindrical body shaded between end joints.",
     "related_terms": [
       "pipe-section",
@@ -15139,7 +15140,7 @@
       "chiều dài lắp đặt hữu dụng của đốt ống"
     ],
     "example_en": "Use the pipe lay length to estimate the number of reinforced concrete pipe sections.",
-    "scenario": "Use the the measured feature to estimate the number of reinforced concrete pipe sections.",
+    "scenario": "Each concrete pipe loses a little of its length inside the next one, so the count for the run uses what one pipe really adds.",
     "visual": "Side view of bell-and-spigot pipe with effective installed length dimension.",
     "related_terms": [
       "pipe-section",
@@ -15154,7 +15155,7 @@
   {
     "id": "pipe-crossing-clearance",
     "term": "pipe crossing clearance",
-    "pronunciation": "PIPE CROSSING CLEARANCE",
+    "pronunciation": "PYPE KROSS-ing KLEER-uns",
     "category": "drawings",
     "definition_en": "Minimum clear separation measured between external surfaces of two pipes at an underground crossing.",
     "explanation_ru": "Чистый зазор между наружными стенками труб в месте пересечения, который сравнивают с нормативом владельца.",
@@ -15169,7 +15170,7 @@
       "khoảng cách thông thủy tại vị trí ống giao nhau"
     ],
     "example_en": "Check pipe crossing clearance before finalizing the sanitary sewer profile.",
-    "scenario": "Check the measured feature before finalizing the sanitary sewer profile.",
+    "scenario": "The watermain passes over the sewer, and the designer checks the gap between the outside of one and the outside of the other.",
     "visual": "Section showing two pipes crossing with a vertical clear space dimension between outer surfaces.",
     "related_terms": [
       "top-of-pipe",
@@ -15184,7 +15185,7 @@
   {
     "id": "hydraulic-grade-line",
     "term": "hydraulic grade line",
-    "pronunciation": "HYDRAULIC GRADE LINE",
+    "pronunciation": "hy-DRAW-lik GRAYD LYNE",
     "category": "drawings",
     "definition_en": "Line indicating the level to which water would rise in piezometers along a hydraulic system.",
     "explanation_ru": "Линия гидравлического напора показывает потенциальный уровень воды в системе при заданном режиме, важна при подпоре.",
@@ -15199,7 +15200,7 @@
       "đường mực nước thủy lực HGL"
     ],
     "example_en": "Review the hydraulic grade line at the proposed manhole connection.",
-    "scenario": "Review the the measured feature at the proposed manhole connection.",
+    "scenario": "On the storm profile, this shows how high the water would rise in the manholes during the design storm.",
     "visual": "Longitudinal sewer profile with hydraulic water surface line above pipe crown.",
     "related_terms": [
       "pipe-crown",
@@ -15243,6 +15244,1475 @@
     ],
     "common_mistakes": [
       "A pipe for conveying fluid is not automatically interchangeable with an electrical conduit, and pipe size alone does not define joint or strength class."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "tender",
+    "term": "tender",
+    "pronunciation": "TEN-der",
+    "category": "tendering",
+    "definition_en": "A contractor's formal offer to do the specified work for a stated price, submitted in the required form before the closing time.",
+    "explanation_ru": "Официальное предложение подрядчика: цена, заполненные формы и обязательные приложения, поданные до закрытия торгов. В Канаде словом tender называют и саму процедуру закупки («the tender closes Thursday»), поэтому смысл определяют по контексту.",
+    "explanation_uk": "Офіційна пропозиція підрядника: ціна, заповнені форми та обов'язкові додатки, подані до закриття торгів. У Канаді словом tender називають і саму процедуру закупівлі («the tender closes Thursday»), тому зміст визначають за контекстом.",
+    "translation_ru": [
+      "тендерное предложение",
+      "тендерная заявка"
+    ],
+    "translation_uk": [
+      "тендерна пропозиція",
+      "тендерна заявка"
+    ],
+    "translation_vi": [
+      "hồ sơ dự thầu"
+    ],
+    "example_en": "The contractor delivered its tender before the 2:00 p.m. closing.",
+    "scenario": "A contractor hands the owner a signed, priced offer on the required forms just before bids close.",
+    "visual": "A priced, signed offer moves from the bidder to the owner before the closing time on the clock.",
+    "related_terms": [
+      "schedule-of-quantities-and-prices",
+      "addendum",
+      "bid-bond"
+    ],
+    "common_mistakes": [
+      "In Canada the same word also means the whole bidding process; read the sentence before you translate it.",
+      "A tender that is late or missing a mandatory form can be rejected no matter how good the price is."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "schedule-of-quantities-and-prices",
+    "term": "schedule of quantities and prices",
+    "pronunciation": "SKED-jool of KWON-ti-teez and PRY-siz",
+    "category": "tendering",
+    "definition_en": "The table in a unit-price tender form that lists every payment item with its unit, the owner's estimated quantity, the bidder's unit price and the extended amount.",
+    "explanation_ru": "Таблица в форме предложения: для каждой позиции указаны единица измерения и ориентировочный объём, подрядчик вписывает расценку, а сумма — это объём × расценка. Перед подачей сверяют номера позиций с последним addendum и проверяют арифметику.",
+    "explanation_uk": "Таблиця у формі пропозиції: для кожної позиції вказано одиницю виміру та орієнтовний обсяг, підрядник вписує розцінку, а сума — це обсяг × розцінка. Перед поданням звіряють номери позицій з останнім addendum і перевіряють арифметику.",
+    "translation_ru": [
+      "ведомость объёмов работ и цен",
+      "таблица цен тендерного предложения"
+    ],
+    "translation_uk": [
+      "відомість обсягів робіт і цін",
+      "таблиця цін тендерної пропозиції"
+    ],
+    "translation_vi": [
+      "bảng khối lượng và giá dự thầu",
+      "bảng tiên lượng dự thầu"
+    ],
+    "example_en": "Check the schedule of quantities and prices against the latest addendum before closing.",
+    "scenario": "The bidder fills in a rate beside each measured work item, and the extended amounts add up to the total bid.",
+    "visual": "A tender form table with columns for item, unit, quantity, unit price and amount; the price column is being filled in.",
+    "related_terms": [
+      "bid-item",
+      "unit-price",
+      "quantity-takeoff"
+    ],
+    "common_mistakes": [
+      "The listed quantities are the owner's estimate; check them against your own takeoff.",
+      "Do not leave a line blank without reading what the tender instructions say about unpriced items."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "unit-rate-contract",
+    "term": "unit rate contract",
+    "pronunciation": "YOO-nit rayt KON-trakt",
+    "category": "tendering",
+    "definition_en": "A contract that pays for each item of work at an agreed rate multiplied by the quantity actually measured and accepted. BC tender documents usually call it a unit price contract.",
+    "explanation_ru": "Подрядчик отвечает за расценку, а оплата зависит от фактически измеренного и принятого объёма. Если трубы уложили больше, чем в ведомости, сумма растёт при той же расценке. В документах BC чаще пишут unit price contract.",
+    "explanation_uk": "Підрядник відповідає за розцінку, а оплата залежить від фактично виміряного та прийнятого обсягу. Якщо труби уклали більше, ніж у відомості, сума зростає за тієї самої розцінки. У документах BC частіше пишуть unit price contract.",
+    "translation_ru": [
+      "договор с оплатой по единичным расценкам",
+      "контракт по единичным расценкам"
+    ],
+    "translation_uk": [
+      "договір з оплатою за одиничними розцінками",
+      "контракт за одиничними розцінками"
+    ],
+    "translation_vi": [
+      "hợp đồng theo đơn giá"
+    ],
+    "example_en": "Under a unit rate contract, the final payment follows the measured quantity of pipe installed.",
+    "scenario": "The tender listed 200 m of pipe, the crew installed 210 m, and the contractor is paid the same price per metre for all 210.",
+    "visual": "The measured length is longer than the length listed in the tender; measured quantity times the agreed rate gives the payment.",
+    "related_terms": [
+      "unit-price",
+      "lump-sum",
+      "schedule-of-quantities-and-prices"
+    ],
+    "common_mistakes": [
+      "The quantities in the tender are estimates; payment follows the measured work.",
+      "Work described as incidental has no line of its own, so its cost must be inside another rate."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "bid-bond",
+    "term": "bid bond",
+    "pronunciation": "BID bond",
+    "category": "tendering",
+    "definition_en": "A surety's written guarantee, submitted with a bid, that the bidder will sign the contract and provide the required bonds if its bid is accepted.",
+    "explanation_ru": "Гарантия поручителя (surety), которую прикладывают к предложению. Если победитель отказывается подписать договор или не предоставляет обязательные гарантии, заказчик получает возмещение в пределах суммы гарантии.",
+    "explanation_uk": "Гарантія поручителя (surety), яку додають до пропозиції. Якщо переможець відмовляється підписати договір або не надає обов'язкових гарантій, замовник отримує відшкодування в межах суми гарантії.",
+    "translation_ru": [
+      "тендерная гарантия",
+      "обеспечение тендерной заявки"
+    ],
+    "translation_uk": [
+      "тендерна гарантія",
+      "забезпечення тендерної пропозиції"
+    ],
+    "translation_vi": [
+      "bảo lãnh dự thầu",
+      "bảo đảm dự thầu"
+    ],
+    "example_en": "Request the bid bond from the surety early and check that the amount and wording match the tender instructions.",
+    "scenario": "The owner wants protection in case the low bidder walks away instead of signing the contract.",
+    "visual": "Surety, bidder and owner: the surety backs the bidder's promise to the owner with a sealed document.",
+    "related_terms": [
+      "tender",
+      "prequalification"
+    ],
+    "common_mistakes": [
+      "A bid bond covers the bid stage; performance and labour-and-material payment bonds cover the contract itself."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "incidentals",
+    "term": "incidentals",
+    "pronunciation": "in-si-DEN-tulz",
+    "category": "estimating",
+    "definition_en": "Small supporting tasks and materials that the contract does not pay separately, so their cost has to be included in the price of a related item.",
+    "explanation_ru": "Мелкие сопутствующие работы и материалы без собственной строки оплаты. Если в разделе об оплате написано incidental to the work, их стоимость закладывают в расценку основной позиции.",
+    "explanation_uk": "Дрібні супутні роботи та матеріали без власного рядка оплати. Якщо в розділі про оплату написано incidental to the work, їхню вартість закладають у розцінку основної позиції.",
+    "translation_ru": [
+      "сопутствующие работы и затраты",
+      "работы без отдельной оплаты"
+    ],
+    "translation_uk": [
+      "супутні роботи та витрати",
+      "роботи без окремої оплати"
+    ],
+    "translation_vi": [
+      "công việc phụ trợ đã tính trong đơn giá",
+      "chi phí phụ kèm theo"
+    ],
+    "example_en": "Carry the incidentals, such as couplings and marker tape, in the pipe unit price.",
+    "scenario": "The payment clause has no separate line for small fittings and clean-up, so the estimator spreads their cost into the main item.",
+    "visual": "One price tag for a pipe item, with the smaller tasks that have no pay line of their own shown inside it.",
+    "related_terms": [
+      "bid-item",
+      "unit-price",
+      "scope-gap"
+    ],
+    "common_mistakes": [
+      "Incidental does not mean free or optional; it means there is no separate payment."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "tender-extension",
+    "term": "tender extension",
+    "pronunciation": "TEN-der ik-STEN-shun",
+    "category": "tendering",
+    "definition_en": "An official change, usually issued by addendum, that moves a tender's closing to a later date or time.",
+    "explanation_ru": "Заказчик официально переносит закрытие торгов, обычно через addendum. До письменного уведомления действует прежний срок; после него обновляют график запросов цен и проверяют срок действия котировок.",
+    "explanation_uk": "Замовник офіційно переносить закриття торгів, зазвичай через addendum. До письмового повідомлення діє попередній строк; після нього оновлюють графік запитів цін і перевіряють строк дії котирувань.",
+    "translation_ru": [
+      "перенос срока закрытия тендера",
+      "продление срока подачи предложений"
+    ],
+    "translation_uk": [
+      "перенесення строку закриття тендеру",
+      "продовження строку подання пропозицій"
+    ],
+    "translation_vi": [
+      "gia hạn thời điểm đóng thầu",
+      "gia hạn thời gian nộp hồ sơ dự thầu"
+    ],
+    "example_en": "The tender extension gives suppliers one more week to send their quotes.",
+    "scenario": "An addendum moves the closing from Tuesday to the following Thursday.",
+    "visual": "Two calendar pages on a timeline: the original closing is crossed out and the new one is marked later.",
+    "related_terms": [
+      "tender",
+      "addendum",
+      "price-validity"
+    ],
+    "common_mistakes": [
+      "Asking for more time is not an extension; keep working to the original closing until the owner issues one.",
+      "Check that supplier quotes stay valid past the new closing date."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "construction-plan",
+    "term": "construction plan",
+    "pronunciation": "kun-STRUK-shun plan",
+    "category": "estimating",
+    "definition_en": "The contractor's outline of how the work will be built: the order of operations, access, crews, equipment and main constraints.",
+    "explanation_ru": "Описание того, как подрядчик собирается строить: последовательность, доступ на площадку, бригады, техника и ограничения. Расценки считают по этому плану. Не путайте с construction plans (во множественном числе) — так часто называют рабочие чертежи.",
+    "explanation_uk": "Опис того, як підрядник збирається будувати: послідовність, доступ на майданчик, бригади, техніка та обмеження. Розцінки рахують за цим планом. Не плутайте з construction plans (у множині) — так часто називають робочі креслення.",
+    "translation_ru": [
+      "план производства работ",
+      "план организации работ"
+    ],
+    "translation_uk": [
+      "план виконання робіт",
+      "план організації робіт"
+    ],
+    "translation_vi": [
+      "kế hoạch thi công",
+      "biện pháp tổ chức thi công"
+    ],
+    "example_en": "Agree on the construction plan before you price crews and equipment.",
+    "scenario": "Before pricing, the estimator sketches where trucks enter, which run is dug first and which crew follows.",
+    "visual": "Four steps - access, excavate, lay pipe, restore - joined by arrows above a bar schedule.",
+    "related_terms": [
+      "construction-sequencing",
+      "site-setup",
+      "production-rate"
+    ],
+    "common_mistakes": [
+      "A schedule shows when; a construction plan also explains how and with what.",
+      "On drawings, \"construction plans\" usually means the issued-for-construction drawings, not the method."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "utility-locate",
+    "term": "utility locate",
+    "pronunciation": "yoo-TIL-i-tee LOH-kayt",
+    "category": "utilities",
+    "definition_en": "The step before digging that establishes where buried utilities run, using owners' records and locating equipment, and marks them on the ground.",
+    "explanation_ru": "До начала земляных работ запрашивают схемы у владельцев сетей (в BC — заявка в BC 1 Call), а специалист по трассировке размечает линии на местности. Разметка показывает примерное положение в плане; точное место и глубину подтверждают вскрытием.",
+    "explanation_uk": "До початку земляних робіт запитують схеми у власників мереж (у BC — заявка до BC 1 Call), а фахівець із трасування розмічає лінії на місцевості. Розмітка показує приблизне положення в плані; точне місце та глибину підтверджують розкриттям.",
+    "translation_ru": [
+      "трассировка подземных коммуникаций",
+      "определение местоположения коммуникаций"
+    ],
+    "translation_uk": [
+      "трасування підземних комунікацій",
+      "визначення місця підземних комунікацій"
+    ],
+    "translation_vi": [
+      "dò tìm công trình ngầm",
+      "định vị công trình ngầm trước khi đào"
+    ],
+    "example_en": "Book the utility locate before the crew mobilizes, and keep the records on site.",
+    "scenario": "Painted lines and flags appear on the road before the excavator arrives, because gas and water lines are buried there.",
+    "visual": "Section: a locator sweeps the ground above buried lines, with paint marks and flags on the surface.",
+    "related_terms": [
+      "daylighting",
+      "utility-conflict",
+      "excavation"
+    ],
+    "common_mistakes": [
+      "Paint marks do not give depth or exact position; expose the line before digging close to it.",
+      "Records can miss private lines, so ask the site owner too."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "site-setup",
+    "term": "site setup",
+    "pronunciation": "SYT SET-up",
+    "category": "site-logistics",
+    "definition_en": "The first work on a job: putting in access, fencing, site office, power and storage areas so that crews can start.",
+    "explanation_ru": "До основных работ устраивают въезд, ограждение, бытовки, временные сети и площадки складирования. Проверьте, оплачивается ли это отдельной строкой или входит в мобилизацию.",
+    "explanation_uk": "До основних робіт облаштовують в'їзд, огорожу, побутівки, тимчасові мережі та майданчики складування. Перевірте, чи оплачується це окремим рядком, чи входить до мобілізації.",
+    "translation_ru": [
+      "обустройство строительной площадки"
+    ],
+    "translation_uk": [
+      "облаштування будівельного майданчика"
+    ],
+    "translation_vi": [
+      "chuẩn bị và bố trí công trường",
+      "thiết lập công trường"
+    ],
+    "example_en": "Allow for site setup before the excavation crew starts.",
+    "scenario": "The gate, fence, trailer and laydown area go in before any production work begins.",
+    "visual": "Plan of a fenced work area with a gate, site office, power and a laydown area.",
+    "related_terms": [
+      "mobilization",
+      "construction-gate",
+      "temporary-fencing"
+    ],
+    "common_mistakes": [
+      "Do not assume the mobilization item covers every temporary facility; read what it includes."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "backhauling",
+    "term": "backhauling",
+    "pronunciation": "BAK-haw-ling",
+    "category": "estimating",
+    "definition_en": "Loading a truck for its return trip, so that it carries material both ways instead of driving back empty.",
+    "explanation_ru": "Самосвал вывозит грунт и на обратном пути везёт щебень или песок. Порожний пробег исчезает, и перевозка тонны обходится дешевле, если совпадают маршрут, время и чистота кузова.",
+    "explanation_uk": "Самоскид вивозить ґрунт і на зворотному шляху везе щебінь або пісок. Порожній пробіг зникає, і перевезення тонни обходиться дешевше, якщо збігаються маршрут, час і чистота кузова.",
+    "translation_ru": [
+      "перевозка с обратной загрузкой",
+      "попутный груз на обратном рейсе"
+    ],
+    "translation_uk": [
+      "перевезення зі зворотним завантаженням",
+      "попутний вантаж на зворотному рейсі"
+    ],
+    "translation_vi": [
+      "chở vật liệu chiều về",
+      "tận dụng chuyến xe chiều về"
+    ],
+    "example_en": "Backhauling gravel from the pit cut the number of empty truck trips.",
+    "scenario": "A truck dumps surplus soil at the disposal site, loads gravel next door and returns to the job full.",
+    "visual": "Truck loop between the job and the pit: soil goes out, gravel comes back.",
+    "related_terms": [
+      "trucking",
+      "haul-distance",
+      "truck-cycle-time"
+    ],
+    "common_mistakes": [
+      "Check that both loads are ready at the same time; waiting for a return load can cost more than an empty trip.",
+      "A box that carried clay or contaminated soil may not be fit for clean gravel."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "activity",
+    "term": "activity",
+    "pronunciation": "ak-TIV-i-tee",
+    "category": "estimating",
+    "definition_en": "One defined operation inside an estimate or schedule, with its own quantity, crew and production rate.",
+    "explanation_ru": "Сметчик делит строку оплаты на операции: выемка, устройство постели, укладка трубы, засыпка. У каждой свой объём, бригада и производительность, а сумма операций даёт себестоимость строки.",
+    "explanation_uk": "Кошторисник ділить рядок оплати на операції: виїмка, влаштування постелі, укладання труби, засипка. У кожної свій обсяг, бригада та продуктивність, а сума операцій дає собівартість рядка.",
+    "translation_ru": [
+      "операция в смете",
+      "вид работ"
+    ],
+    "translation_uk": [
+      "операція в кошторисі",
+      "вид робіт"
+    ],
+    "translation_vi": [
+      "công tác trong dự toán",
+      "đầu việc"
+    ],
+    "example_en": "Add a separate activity for trench excavation under the storm pipe bid item.",
+    "scenario": "One pipe item is broken down into digging, bedding, laying and filling, each with its own crew.",
+    "visual": "One pay item branching into four operations: dig, bed, lay and backfill.",
+    "related_terms": [
+      "bid-item",
+      "production-rate",
+      "construction-sequencing"
+    ],
+    "common_mistakes": [
+      "An activity is the contractor's own breakdown; the owner pays by bid item."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "labour-equipment-materials",
+    "term": "labour, equipment and materials",
+    "pronunciation": "LAY-ber, ee-KWIP-ment and muh-TEER-ee-ulz",
+    "category": "estimating",
+    "definition_en": "The three resource groups behind the direct cost of an operation: workers' time, machine time and supplied materials. On site, an LEM is also the daily sheet that records them for extra work.",
+    "explanation_ru": "Три составляющие прямых затрат: труд рабочих, работа техники и материалы. Сокращение LEM встречается и на площадке: LEM sheet — ежедневный лист учёта часов, техники и материалов по дополнительным работам.",
+    "explanation_uk": "Три складові прямих витрат: праця робітників, робота техніки та матеріали. Скорочення LEM трапляється і на майданчику: LEM sheet — щоденний лист обліку годин, техніки та матеріалів за додатковими роботами.",
+    "translation_ru": [
+      "труд, техника и материалы"
+    ],
+    "translation_uk": [
+      "праця, техніка та матеріали"
+    ],
+    "translation_vi": [
+      "nhân công, máy thi công và vật liệu"
+    ],
+    "example_en": "Price labour, equipment and materials for each operation before adding overhead.",
+    "scenario": "The foreman writes down crew hours, excavator hours and loads of gravel used on the extra work.",
+    "visual": "Crew hours, machine hours and material loads adding up to one direct cost.",
+    "related_terms": [
+      "activity",
+      "production-rate",
+      "bid-item"
+    ],
+    "common_mistakes": [
+      "Subcontractors, trucking and overhead are usually carried separately."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "clearing",
+    "term": "clearing",
+    "pronunciation": "KLEER-ing",
+    "category": "earthworks",
+    "definition_en": "Cutting and removing trees, brush and other growth above the ground from the work area.",
+    "explanation_ru": "С участка убирают деревья, кустарник и другую растительность над землёй. Пни и корни остаются: их удаление — отдельная операция grubbing.",
+    "explanation_uk": "З ділянки прибирають дерева, чагарник та іншу рослинність над землею. Пні та корені залишаються: їх видалення — окрема операція grubbing.",
+    "translation_ru": [
+      "расчистка от леса и кустарника",
+      "расчистка территории"
+    ],
+    "translation_uk": [
+      "розчищення від лісу та чагарнику",
+      "розчищення території"
+    ],
+    "translation_vi": [
+      "phát quang mặt bằng",
+      "chặt cây dọn mặt bằng"
+    ],
+    "example_en": "Finish clearing inside the marked limits before the grubbing crew starts.",
+    "scenario": "Trees and brush are cut and hauled away, but the stumps are still in the ground.",
+    "visual": "Before and after: standing trees on the left, cut stumps with roots still in the ground on the right.",
+    "related_terms": [
+      "grubbing",
+      "stripping",
+      "demolition"
+    ],
+    "common_mistakes": [
+      "Clearing stops at ground level; stumps, roots and topsoil are separate operations."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "grubbing",
+    "term": "grubbing",
+    "pronunciation": "GRUB-ing",
+    "category": "earthworks",
+    "definition_en": "Digging out stumps, roots and buried wood after the trees have been cut.",
+    "explanation_ru": "После вырубки экскаватор извлекает пни и корни, чтобы под насыпью не осталось гниющей древесины. Материал вывозят отдельно: его не используют для обратной засыпки.",
+    "explanation_uk": "Після вирубування екскаватор витягує пні та корені, щоб під насипом не залишилося деревини, яка гниє. Матеріал вивозять окремо: його не використовують для зворотної засипки.",
+    "translation_ru": [
+      "корчевание пней и корней",
+      "корчёвка"
+    ],
+    "translation_uk": [
+      "корчування пнів і коренів"
+    ],
+    "translation_vi": [
+      "đào bỏ gốc và rễ cây",
+      "đánh gốc cây"
+    ],
+    "example_en": "Price the grubbing by area, and allow for hauling the stumps away.",
+    "scenario": "After the trees are cut, an excavator pulls the stumps and roots out of the ground.",
+    "visual": "Excavator bucket lifting a stump with its roots out of the hole it leaves.",
+    "related_terms": [
+      "clearing",
+      "stripping",
+      "excavation"
+    ],
+    "common_mistakes": [
+      "Cutting a tree at ground level is clearing; taking out the root ball is grubbing."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "stripping",
+    "term": "stripping",
+    "pronunciation": "STRIP-ing",
+    "category": "earthworks",
+    "definition_en": "Removing the organic topsoil layer over the work area before excavation or fill placement begins.",
+    "explanation_ru": "Снимают растительный слой по всей площади работ на глубину из отчёта геотехника и складируют его или вывозят. Объём считают отдельно: площадь × толщина слоя. Для опалубки то же слово означает распалубку.",
+    "explanation_uk": "Знімають рослинний шар по всій площі робіт на глибину зі звіту геотехніка та складують його або вивозять. Обсяг рахують окремо: площа × товщина шару. Для опалубки те саме слово означає розпалублення.",
+    "translation_ru": [
+      "снятие растительного слоя",
+      "срезка растительного грунта"
+    ],
+    "translation_uk": [
+      "зняття рослинного шару",
+      "зрізання родючого шару ґрунту"
+    ],
+    "translation_vi": [
+      "bóc lớp đất mặt",
+      "bóc đất hữu cơ"
+    ],
+    "example_en": "Measure stripping separately from the deeper excavation.",
+    "scenario": "A dozer peels off the dark organic layer across the whole site before the deeper cut starts.",
+    "visual": "Section with a dozer blade peeling the thin organic layer off the mineral soil below.",
+    "related_terms": [
+      "topsoil",
+      "bulk-excavation",
+      "stockpile"
+    ],
+    "common_mistakes": [
+      "Do not count the stripped layer again in the bulk excavation volume.",
+      "On concrete work, stripping means taking the forms off."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "topsoil",
+    "term": "topsoil",
+    "pronunciation": "TOP-soyl",
+    "category": "earthworks",
+    "definition_en": "The dark upper layer of natural soil, rich in organic matter and roots, that lies above the mineral subsoil.",
+    "explanation_ru": "Верхний плодородный слой с органикой и корнями. Под дорогой и насыпью его не оставляют: органика разлагается и даёт осадку. Обычно его снимают, складируют и возвращают на озеленение.",
+    "explanation_uk": "Верхній родючий шар з органікою та коренями. Під дорогою та насипом його не залишають: органіка розкладається і спричиняє осідання. Зазвичай його знімають, складують і повертають на озеленення.",
+    "translation_ru": [
+      "растительный грунт",
+      "плодородный слой почвы"
+    ],
+    "translation_uk": [
+      "рослинний ґрунт",
+      "родючий шар ґрунту"
+    ],
+    "translation_vi": [
+      "đất mặt",
+      "lớp đất màu"
+    ],
+    "example_en": "Stockpile the topsoil for landscaping and keep it out of the structural fill.",
+    "scenario": "The excavator first meets a dark layer full of roots, with lighter mineral soil below it.",
+    "visual": "Section with grass and a dark, root-filled layer above lighter mineral soil.",
+    "related_terms": [
+      "stripping",
+      "growing-medium",
+      "stockpile"
+    ],
+    "common_mistakes": [
+      "Topsoil is not structural fill: its organic matter decays and settles.",
+      "Site topsoil is not automatically the growing medium in the landscape specification."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "growing-medium",
+    "term": "growing medium",
+    "pronunciation": "GROH-ing MEE-dee-um",
+    "category": "earthworks",
+    "definition_en": "Soil or a soil blend made to a landscape specification so that plants can root and grow in it.",
+    "explanation_ru": "Почвосмесь для газонов и посадок с заданным составом: песок, мелкие частицы, органика, кислотность. Обычный растительный грунт с площадки подходит, только если анализ это подтвердит.",
+    "explanation_uk": "Ґрунтосуміш для газонів і насаджень із заданим складом: пісок, дрібні частинки, органіка, кислотність. Звичайний рослинний ґрунт із майданчика підходить, лише якщо це підтвердить аналіз.",
+    "translation_ru": [
+      "почвосмесь для озеленения",
+      "растительная почвосмесь"
+    ],
+    "translation_uk": [
+      "ґрунтосуміш для озеленення",
+      "рослинний субстрат"
+    ],
+    "translation_vi": [
+      "hỗn hợp đất trồng cây",
+      "giá thể trồng cây"
+    ],
+    "example_en": "Price the growing medium by volume, at the depth shown for each planting area.",
+    "scenario": "The landscape drawing calls for a tested soil blend at a set depth under the shrubs and lawn.",
+    "visual": "Planting bed with a shrub rooted in a highlighted soil blend over the subgrade.",
+    "related_terms": [
+      "topsoil",
+      "finish-grade",
+      "imported-fill"
+    ],
+    "common_mistakes": [
+      "Do not price site topsoil in its place until a test shows that it meets the specification.",
+      "Depth changes with the planting type, so measure lawn, shrub beds and tree pits separately."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "test-pit",
+    "term": "test pit",
+    "pronunciation": "TEST pit",
+    "category": "earthworks",
+    "definition_en": "A small hole dug, usually by an excavator, to look at soil layers and groundwater at one spot before design, pricing or construction.",
+    "explanation_ru": "Шурф копают экскаватором, чтобы увидеть слои грунта и уровень воды; результат записывают в журнал шурфа (test pit log). Он показывает условия только в этой точке, между шурфами грунт может быть другим.",
+    "explanation_uk": "Шурф копають екскаватором, щоб побачити шари ґрунту та рівень води; результат записують у журнал шурфу (test pit log). Він показує умови лише в цій точці, між шурфами ґрунт може бути іншим.",
+    "translation_ru": [
+      "разведочный шурф",
+      "геологический шурф"
+    ],
+    "translation_uk": [
+      "розвідувальний шурф",
+      "геологічний шурф"
+    ],
+    "translation_vi": [
+      "hố đào thăm dò địa chất",
+      "hố đào khảo sát"
+    ],
+    "example_en": "The test pit log shows fill over silty sand and water near the bottom.",
+    "scenario": "An excavator opens a small hole so that the engineer can describe each soil layer.",
+    "visual": "Section of a narrow pit cut through three soil layers, with the groundwater level marked.",
+    "related_terms": [
+      "geotechnical-report",
+      "groundwater",
+      "bearing-capacity"
+    ],
+    "common_mistakes": [
+      "One pit does not prove the ground is the same across the site.",
+      "A pit dug to find a buried pipe is daylighting, not soil investigation."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "bearing-capacity",
+    "term": "bearing capacity",
+    "pronunciation": "BAIR-ing kuh-PAS-i-tee",
+    "category": "earthworks",
+    "definition_en": "The pressure that soil or rock can carry from a footing before the ground shears and gives way.",
+    "explanation_ru": "Показывает, какое давление от фундамента выдержит грунт. В отчётах геотехников в BC обычно указаны два значения: ULS — по прочности грунта и SLS — по осадке.",
+    "explanation_uk": "Показує, який тиск від фундаменту витримає ґрунт. У звітах геотехніків у BC зазвичай вказано два значення: ULS — за міцністю ґрунту та SLS — за осіданням.",
+    "translation_ru": [
+      "несущая способность грунта"
+    ],
+    "translation_uk": [
+      "несна здатність ґрунту",
+      "несуча здатність ґрунту"
+    ],
+    "translation_vi": [
+      "sức chịu tải của đất nền"
+    ],
+    "example_en": "Confirm the bearing capacity with the geotechnical engineer before pouring the footing.",
+    "scenario": "The geotechnical engineer says how hard the footing may press on the soil before the ground fails.",
+    "visual": "Footing pressing on soil, with arrows spreading the load and a curved line where the ground would shear.",
+    "related_terms": [
+      "footing",
+      "geotechnical-report",
+      "subgrade"
+    ],
+    "common_mistakes": [
+      "Settlement can govern before strength does, so do not judge the ground by strength alone.",
+      "Do not guess it from how the soil looks."
+    ],
+    "difficulty": 4
+  },
+  {
+    "id": "geotechnical-report",
+    "term": "geotechnical report",
+    "pronunciation": "jee-oh-TEK-ni-kul ree-PORT",
+    "category": "earthworks",
+    "definition_en": "An engineer's report on the ground at a site: borehole and test pit logs, groundwater, test results and recommendations for excavation, fill and foundations.",
+    "explanation_ru": "Отчёт инженера-геотехника: журналы скважин и шурфов, уровень воды, испытания и рекомендации по выемке, откосам, засыпке и фундаментам. Сметчик берёт из него глубину снятия грунта, пригодность для засыпки и риск водопонижения.",
+    "explanation_uk": "Звіт інженера-геотехніка: журнали свердловин і шурфів, рівень води, випробування та рекомендації щодо виїмки, укосів, засипки та фундаментів. Кошторисник бере з нього глибину зняття ґрунту, придатність для засипки та ризик водозниження.",
+    "translation_ru": [
+      "геотехнический отчёт",
+      "отчёт об инженерно-геологических изысканиях"
+    ],
+    "translation_uk": [
+      "геотехнічний звіт",
+      "звіт про інженерно-геологічні вишукування"
+    ],
+    "translation_vi": [
+      "báo cáo khảo sát địa chất công trình",
+      "báo cáo địa kỹ thuật"
+    ],
+    "example_en": "Read the geotechnical report before you assume that excavated soil can be reused as backfill.",
+    "scenario": "The estimator opens the document with borehole logs to see how deep the groundwater and the soft soil are.",
+    "visual": "Report page beside a borehole log with soil layers and a groundwater mark.",
+    "related_terms": [
+      "test-pit",
+      "bearing-capacity",
+      "groundwater"
+    ],
+    "common_mistakes": [
+      "Logs describe single points; conditions between them are interpreted.",
+      "Check whether the report is part of the contract or for information only."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "rough-grading",
+    "term": "rough grading",
+    "pronunciation": "RUF GRAY-ding",
+    "category": "earthworks",
+    "definition_en": "Moving earth to bring the site close to the design elevations and slopes, leaving the final trimming for later.",
+    "explanation_ru": "Грунт перемещают до отметок, близких к проектным, с оговорённым допуском. Точную доводку под покрытие или газон делают потом, это уже fine grading.",
+    "explanation_uk": "Ґрунт переміщують до позначок, близьких до проєктних, з обумовленим допуском. Точне доведення під покриття або газон роблять потім, це вже fine grading.",
+    "translation_ru": [
+      "черновая планировка",
+      "предварительная планировка участка"
+    ],
+    "translation_uk": [
+      "чорнове планування",
+      "попереднє планування ділянки"
+    ],
+    "translation_vi": [
+      "san gạt sơ bộ",
+      "san nền thô"
+    ],
+    "example_en": "Complete the rough grading before the underground utilities are installed.",
+    "scenario": "Dozers shape the site close to design levels, and a grader will trim it later.",
+    "visual": "Ground not cut yet on the right, a nearly level graded surface on the left and the dashed design grade just below it.",
+    "related_terms": [
+      "finish-grade",
+      "cut",
+      "fill"
+    ],
+    "common_mistakes": [
+      "Rough grade is not the finished surface; carry fine grading as its own operation."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "embankment",
+    "term": "embankment",
+    "pronunciation": "em-BANK-ment",
+    "category": "earthworks",
+    "definition_en": "A raised bank of fill, placed and compacted in layers with side slopes, that carries a road or holds back water above the natural ground.",
+    "explanation_ru": "Насыпь с откосами, которую отсыпают и уплотняют слоями, например под дорогу или в виде дамбы. Объём считают по проектному сечению в уплотнённом состоянии.",
+    "explanation_uk": "Насип з укосами, який відсипають і ущільнюють шарами, наприклад під дорогу або у вигляді дамби. Об'єм рахують за проєктним перерізом в ущільненому стані.",
+    "translation_ru": [
+      "земляная насыпь",
+      "дорожная насыпь"
+    ],
+    "translation_uk": [
+      "земляний насип",
+      "дорожній насип"
+    ],
+    "translation_vi": [
+      "nền đường đắp",
+      "khối đắp"
+    ],
+    "example_en": "Build the embankment in compacted lifts up to the subgrade elevation.",
+    "scenario": "The road has to cross low ground, so it is raised on a compacted bank of fill with side slopes.",
+    "visual": "Road on a raised trapezoid of fill built in horizontal lifts above the original ground.",
+    "related_terms": [
+      "fill",
+      "lift",
+      "compaction"
+    ],
+    "common_mistakes": [
+      "Embankment is measured compacted in place; trucks carry loose material, so convert before counting loads."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "borrow",
+    "term": "borrow",
+    "pronunciation": "BOR-oh",
+    "category": "earthworks",
+    "definition_en": "Suitable soil or gravel dug from a separate source area because the job's own excavation does not supply enough fill.",
+    "explanation_ru": "Когда своего пригодного грунта для насыпи не хватает, его берут из отдельного места — карьера или резерва (borrow pit). Материал должен пройти проверку, а разработка, погрузка и перевозка входят в цену.",
+    "explanation_uk": "Коли власного придатного ґрунту для насипу не вистачає, його беруть з окремого місця — кар'єру або резерву (borrow pit). Матеріал має пройти перевірку, а розробка, навантаження та перевезення входять до ціни.",
+    "translation_ru": [
+      "грунт из резерва или карьера"
+    ],
+    "translation_uk": [
+      "ґрунт із резерву або кар'єру"
+    ],
+    "translation_vi": [
+      "đất đắp lấy từ mỏ",
+      "đất mượn"
+    ],
+    "example_en": "The cut does not cover the fill, so price borrow from an approved pit.",
+    "scenario": "The cut gives less usable soil than the fill needs, so material is dug from an approved pit nearby.",
+    "visual": "Excavator digging in a separate pit and a truck carrying the soil to the road fill.",
+    "related_terms": [
+      "imported-fill",
+      "cut",
+      "fill"
+    ],
+    "common_mistakes": [
+      "Borrow is dug for the job from a chosen source; imported fill is the wider name for any fill brought in, including purchased gravel.",
+      "State the volume basis: bank in the pit, loose in the truck, compacted in the fill."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "common-excavation",
+    "term": "common excavation",
+    "pronunciation": "KOM-un eks-kuh-VAY-shun",
+    "category": "earthworks",
+    "definition_en": "The contract's payment class for digging everything that is not classed as rock, normally soil that an excavator can remove without blasting or breaking.",
+    "explanation_ru": "Класс оплаты для всего, что договор не относит к скале: обычно это грунт, который экскаватор берёт без взрыва и гидромолота. Граница со скалой, размер валунов и оплата непригодного грунта указаны в договоре.",
+    "explanation_uk": "Клас оплати для всього, що договір не відносить до скелі: зазвичай це ґрунт, який екскаватор бере без вибуху та гідромолота. Межа зі скелею, розмір валунів і оплата непридатного ґрунту вказані в договорі.",
+    "translation_ru": [
+      "выемка нескального грунта"
+    ],
+    "translation_uk": [
+      "виїмка нескельного ґрунту"
+    ],
+    "translation_vi": [
+      "đào đất thông thường",
+      "đào đất không phải đá"
+    ],
+    "example_en": "Confirm whether boulders are paid as common excavation or as rock.",
+    "scenario": "The bid form has one line for soil an excavator can dig and another for material that must be blasted.",
+    "visual": "Section of a cut: the soil an excavator digs is highlighted, and rock below the contact line is a separate class.",
+    "related_terms": [
+      "bulk-excavation",
+      "excavation",
+      "unsuitable-material"
+    ],
+    "common_mistakes": [
+      "The limit between soil and rock is a contract definition, not an impression from the field."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "gradation",
+    "term": "gradation",
+    "pronunciation": "gray-DAY-shun",
+    "category": "earthworks",
+    "definition_en": "The mix of particle sizes in a soil or aggregate, shown as the percentage that passes each sieve size.",
+    "explanation_ru": "Сколько в материале крупных и мелких частиц. Пробу просеивают через набор сит и строят кривую «процент прохода — размер сита»; она должна лечь между пределами из спецификации.",
+    "explanation_uk": "Скільки в матеріалі великих і дрібних частинок. Пробу просіюють через набір сит і будують криву «відсоток проходу — розмір сита»; вона має лягти між межами зі специфікації.",
+    "translation_ru": [
+      "гранулометрический состав",
+      "зерновой состав"
+    ],
+    "translation_uk": [
+      "гранулометричний склад",
+      "зерновий склад"
+    ],
+    "translation_vi": [
+      "thành phần hạt",
+      "cấp phối hạt"
+    ],
+    "example_en": "Send the gravel supplier's gradation to the engineer for approval.",
+    "scenario": "The lab shakes a gravel sample through a stack of sieves and plots the percent passing each size.",
+    "visual": "Stack of sieves beside a curve of percent passing, with the specification limits as dashed lines.",
+    "related_terms": [
+      "aggregate",
+      "crushed-granular-base",
+      "fractured-face"
+    ],
+    "common_mistakes": [
+      "The size in the name, such as 19 mm minus, gives only the top size, not the whole gradation."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "fractured-face",
+    "term": "fractured face",
+    "pronunciation": "FRAK-cherd fays",
+    "category": "earthworks",
+    "definition_en": "A flat, sharp-edged surface made when a stone is crushed. Specifications set the share of stones that must have one or more.",
+    "explanation_ru": "Поверхность скола на зерне после дробления. Такие зёрна сцепляются друг с другом, а окатанная галька скользит. Спецификация задаёт минимальную долю зёрен с одной или двумя гранями скола.",
+    "explanation_uk": "Поверхня сколу на зерні після дроблення. Такі зерна зчіплюються між собою, а обкатана галька ковзає. Специфікація задає мінімальну частку зерен з однією або двома гранями сколу.",
+    "translation_ru": [
+      "грань скола зерна",
+      "дроблёная грань"
+    ],
+    "translation_uk": [
+      "грань сколу зерна",
+      "дроблена грань"
+    ],
+    "translation_vi": [
+      "mặt vỡ của hạt đá",
+      "mặt nghiền vỡ"
+    ],
+    "example_en": "The lab counted the stones with at least one fractured face.",
+    "scenario": "The lab sorts crushed stones from smooth, rounded ones and reports the percentage.",
+    "visual": "Smooth rounded stone beside a crushed stone with one broken face highlighted.",
+    "related_terms": [
+      "aggregate",
+      "gradation",
+      "crushed-granular-base"
+    ],
+    "common_mistakes": [
+      "Rounded river gravel can have the right gradation and still fail for lack of fractured faces."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "pit-run-gravel",
+    "term": "pit run gravel",
+    "pronunciation": "PIT run GRAV-ul",
+    "category": "earthworks",
+    "definition_en": "Natural sand and gravel dug from a pit and used with little or no screening or crushing, so stone sizes vary.",
+    "explanation_ru": "Песок и гравий прямо из карьера, без дробления и почти без рассева, поэтому попадаются крупные камни. Часто идёт в нижний слой основания и засыпку, если состав подходит по спецификации.",
+    "explanation_uk": "Пісок і гравій просто з кар'єру, без дроблення і майже без розсіву, тому трапляється велике каміння. Часто йде в нижній шар основи та засипку, якщо склад відповідає специфікації.",
+    "translation_ru": [
+      "природная песчано-гравийная смесь",
+      "ПГС"
+    ],
+    "translation_uk": [
+      "природна піщано-гравійна суміш",
+      "ПГС"
+    ],
+    "translation_vi": [
+      "cấp phối thiên nhiên",
+      "sỏi cát nguyên khai"
+    ],
+    "example_en": "Get a price for pit run gravel and ask the pit for a sieve analysis.",
+    "scenario": "The loader takes sand, gravel and cobbles straight from the bank into the truck with no crushing.",
+    "visual": "Natural bank of sand, gravel and cobbles of mixed sizes, loaded straight into a truck.",
+    "related_terms": [
+      "aggregate",
+      "gradation",
+      "subbase"
+    ],
+    "common_mistakes": [
+      "Pit run is not crushed base: its stones are rounded and its sizes vary from load to load."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "clear-crush",
+    "term": "clear crush",
+    "pronunciation": "KLEER krush",
+    "category": "earthworks",
+    "definition_en": "Crushed, angular stone screened to one size range with the fine particles removed, so water drains freely through it.",
+    "explanation_ru": "Дроблёный щебень без мелких частиц и пыли. Между камнями остаются пустоты, поэтому он хорошо пропускает воду; его берут для дренажа и под плиты. Размер и допустимую долю мелких частиц берут из спецификации.",
+    "explanation_uk": "Дроблений щебінь без дрібних частинок і пилу. Між каменями залишаються порожнини, тому він добре пропускає воду; його беруть для дренажу та під плити. Розмір і допустиму частку дрібних частинок беруть зі специфікації.",
+    "translation_ru": [
+      "щебень без мелкой фракции",
+      "чистый дренажный щебень"
+    ],
+    "translation_uk": [
+      "щебінь без дрібної фракції",
+      "чистий дренажний щебінь"
+    ],
+    "translation_vi": [
+      "đá dăm sạch không lẫn bột đá",
+      "đá dăm thoát nước"
+    ],
+    "example_en": "Place clear crush around the perimeter drain and wrap it in filter fabric.",
+    "scenario": "The drain needs angular stone with open gaps between the pieces and no sand or dust.",
+    "visual": "Section of angular stones with open gaps; water runs down through them to a drain pipe.",
+    "related_terms": [
+      "aggregate",
+      "gradation",
+      "bedding"
+    ],
+    "common_mistakes": [
+      "Drain rock is often round; clear crush is crushed and angular. Check which one the detail asks for.",
+      "Fine soil can wash into the gaps, so many details add filter fabric."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "native-material",
+    "term": "native material",
+    "pronunciation": "NAY-tiv muh-TEER-ee-ul",
+    "category": "earthworks",
+    "definition_en": "Soil or rock that was already on the site, as opposed to material brought in by truck.",
+    "explanation_ru": "Грунт, который был на площадке до начала работ. После выемки его можно вернуть в засыпку, только если влажность, состав и камни соответствуют требованиям; иначе его вывозят и завозят другой.",
+    "explanation_uk": "Ґрунт, який був на майданчику до початку робіт. Після виїмки його можна повернути в засипку, лише якщо вологість, склад і каміння відповідають вимогам; інакше його вивозять і завозять інший.",
+    "translation_ru": [
+      "местный грунт",
+      "грунт естественного залегания"
+    ],
+    "translation_uk": [
+      "місцевий ґрунт",
+      "ґрунт природного залягання"
+    ],
+    "translation_vi": [
+      "đất tại chỗ",
+      "vật liệu đào tại chỗ"
+    ],
+    "example_en": "Test the native material before you plan to reuse it as trench backfill.",
+    "scenario": "The soil came out of this trench, not from a gravel pit, and the inspector decides if it can go back in.",
+    "visual": "Trench in the site soil with its own spoil pile, beside a truck bringing imported gravel.",
+    "related_terms": [
+      "native-backfill",
+      "imported-fill",
+      "unsuitable-material"
+    ],
+    "common_mistakes": [
+      "Coming from the site does not make it acceptable; it still has to meet the backfill requirements."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "modified-proctor-density",
+    "term": "Modified Proctor density",
+    "pronunciation": "MOD-i-fyd PROK-ter DEN-si-tee",
+    "category": "earthworks",
+    "definition_en": "The highest dry density a soil reaches in the Modified Proctor laboratory test; compaction in the field is specified as a percentage of it.",
+    "explanation_ru": "Лаборатория уплотняет образцы при разной влажности и строит кривую; её вершина даёт максимальную сухую плотность и оптимальную влажность. На площадке требуют процент от этой плотности. У Standard Proctor энергия уплотнения меньше, поэтому и плотность ниже.",
+    "explanation_uk": "Лабораторія ущільнює зразки за різної вологості та будує криву; її вершина дає максимальну суху щільність і оптимальну вологість. На майданчику вимагають відсоток від цієї щільності. У Standard Proctor енергія ущільнення менша, тому й щільність нижча.",
+    "translation_ru": [
+      "максимальная плотность по модифицированному методу Проктора"
+    ],
+    "translation_uk": [
+      "максимальна щільність за модифікованим методом Проктора"
+    ],
+    "translation_vi": [
+      "khối lượng thể tích khô lớn nhất theo Proctor cải tiến"
+    ],
+    "example_en": "Compact each lift to the specified percentage of Modified Proctor density.",
+    "scenario": "The field result is reported as a percentage of the highest dry density found in the lab with the heavy hammer.",
+    "visual": "Curve of dry density against moisture content with the peak marked as 100 % and the specified field level below it.",
+    "related_terms": [
+      "compaction",
+      "lift",
+      "gradation"
+    ],
+    "common_mistakes": [
+      "95% of Modified Proctor is a denser result than 95% of Standard Proctor for the same soil, so read which test the specification names.",
+      "The reference is dry density; do not compare it with the wet density from the gauge."
+    ],
+    "difficulty": 4
+  },
+  {
+    "id": "in-place-volume",
+    "term": "in-place volume",
+    "pronunciation": "IN plays VOL-yoom",
+    "category": "estimating",
+    "definition_en": "Volume measured where the material sits, either undisturbed in the ground or compacted in its final position, not loose in a truck or pile.",
+    "explanation_ru": "Объём материала там, где он лежит: в естественном залегании до выемки или в уплотнённом слое после укладки. Рыхлый объём в кузове больше, поэтому рядом с цифрой всегда пишут, в каком состоянии он измерен.",
+    "explanation_uk": "Об'єм матеріалу там, де він лежить: у природному заляганні до виїмки або в ущільненому шарі після укладання. Розпушений об'єм у кузові більший, тому поруч із цифрою завжди пишуть, у якому стані його виміряно.",
+    "translation_ru": [
+      "объём в плотном теле",
+      "объём на месте"
+    ],
+    "translation_uk": [
+      "об'єм у щільному тілі",
+      "об'єм на місці"
+    ],
+    "translation_vi": [
+      "thể tích tại chỗ",
+      "thể tích nguyên thổ hoặc sau khi đầm"
+    ],
+    "example_en": "Pay quantities are in-place volume, so convert them before you order trucks.",
+    "scenario": "The surveyor measures the hole itself rather than counting truck boxes.",
+    "visual": "Measured block of ground beside the larger loose pile that the same soil makes after digging.",
+    "related_terms": [
+      "bank-cubic-metre",
+      "loose-cubic-metre",
+      "swell-factor"
+    ],
+    "common_mistakes": [
+      "Say which in-place state you mean: bank in the ground or compacted in the fill.",
+      "Do not divide an in-place volume by truck box size without a swell factor."
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "weigh-ticket",
+    "term": "weigh ticket",
+    "pronunciation": "WAY TIK-it",
+    "category": "estimating",
+    "definition_en": "A printed or electronic slip from a truck scale showing gross, tare and net weight for one load.",
+    "explanation_ru": "Талон с автомобильных весов на каждый рейс: брутто, тара и нетто. Материал, который оплачивают за тонну, принимают по нетто, поэтому талоны собирают ежедневно и сверяют с числом рейсов.",
+    "explanation_uk": "Талон з автомобільних ваг на кожен рейс: брутто, тара і нетто. Матеріал, який оплачують за тонну, приймають за нетто, тому талони збирають щодня і звіряють з кількістю рейсів.",
+    "translation_ru": [
+      "весовой талон",
+      "талон с автомобильных весов"
+    ],
+    "translation_uk": [
+      "ваговий талон",
+      "талон з автомобільних ваг"
+    ],
+    "translation_vi": [
+      "phiếu cân xe",
+      "phiếu cân"
+    ],
+    "example_en": "Match every weigh ticket to a delivery before approving the gravel invoice.",
+    "scenario": "The truck is weighed full and empty, and the driver hands over a slip with the difference.",
+    "visual": "Loaded truck on a scale beside a slip with gross, tare and net weight.",
+    "related_terms": [
+      "trucking",
+      "aggregate",
+      "unit-price"
+    ],
+    "common_mistakes": [
+      "Net weight is gross minus tare; do not pay on gross.",
+      "Tonnes are not cubic metres: converting needs an agreed density."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "letdown-fan",
+    "term": "letdown fan",
+    "pronunciation": "LET-down fan",
+    "category": "concrete",
+    "definition_en": "A flared side panel of a curb letdown that slopes from the lowered section back up to full curb height.",
+    "explanation_ru": "Letdown в BC — понижение бордюра у перехода или въезда. Fan — боковая треугольная панель, которая плавно поднимается от понижения к обычной высоте тротуара. При обмере проверьте, куда входит её площадь: в letdown или в тротуар.",
+    "explanation_uk": "Letdown у BC — пониження бордюру біля переходу або в'їзду. Fan — бічна трикутна панель, яка плавно піднімається від пониження до звичайної висоти тротуару. Під час обміру перевірте, куди входить її площа: до letdown чи до тротуару.",
+    "translation_ru": [
+      "боковой откос понижения бордюра",
+      "боковое крыло пандуса"
+    ],
+    "translation_uk": [
+      "бічний укіс пониження бордюру",
+      "бічне крило пандуса"
+    ],
+    "translation_vi": [
+      "cánh vát bên của đoạn hạ bó vỉa"
+    ],
+    "example_en": "Add the area of each letdown fan to the letdown takeoff.",
+    "scenario": "The takeoff has the middle panel of the crossing but misses the triangular concrete on each side.",
+    "visual": "Curb ramp with the two triangular side flares highlighted beside the centre panel.",
+    "related_terms": [
+      "curb-ramp",
+      "driveway-letdown",
+      "curb-ramp-landing"
+    ],
+    "common_mistakes": [
+      "The fan is sloped concrete, not flat sidewalk; leaving it out shorts the takeoff at every corner."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "driveway-letdown",
+    "term": "driveway letdown",
+    "pronunciation": "DRYV-way LET-down",
+    "category": "concrete",
+    "definition_en": "A lowered length of curb and sidewalk that lets vehicles cross from the road into a driveway.",
+    "explanation_ru": "Участок, где бордюр понижен, чтобы машина могла заехать во двор; по краям он поднимается до обычной высоты. На плане отмечают начало и конец переходов: обычный бордюр заканчивается там, где начинается понижение.",
+    "explanation_uk": "Ділянка, де бордюр понижено, щоб машина могла заїхати у двір; по краях він піднімається до звичайної висоти. На плані позначають початок і кінець переходів: звичайний бордюр закінчується там, де починається пониження.",
+    "translation_ru": [
+      "понижение бордюра на въезде"
+    ],
+    "translation_uk": [
+      "пониження бордюру на в'їзді"
+    ],
+    "translation_vi": [
+      "đoạn hạ bó vỉa cho lối xe ra vào"
+    ],
+    "example_en": "Check the driveway letdown width against the access detail.",
+    "scenario": "A new house needs cars to cross the curb, so a length of curb is rebuilt lower at the entrance.",
+    "visual": "View from the road: the curb drops to a low lip at the driveway and rises again on both sides.",
+    "related_terms": [
+      "concrete-driveway",
+      "curb-ramp",
+      "letdown-fan"
+    ],
+    "common_mistakes": [
+      "A driveway letdown is for vehicles; a curb ramp is for pedestrians and has its own slope and tactile rules."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "curb-ramp-landing",
+    "term": "curb ramp landing",
+    "pronunciation": "CURB ramp LAN-ding",
+    "category": "concrete",
+    "definition_en": "The nearly level area next to a curb ramp, usually at the top, where a person can stop, turn or wait.",
+    "explanation_ru": "Почти горизонтальная площадка у пандуса, обычно наверху: здесь разворачивается коляска. Уклон и размеры берут из чертежа узла, а при обмере площадку отделяют от наклонной части.",
+    "explanation_uk": "Майже горизонтальний майданчик біля пандуса, зазвичай угорі: тут розвертається візок. Ухил і розміри беруть із креслення вузла, а під час обміру майданчик відокремлюють від похилої частини.",
+    "translation_ru": [
+      "площадка у бордюрного пандуса"
+    ],
+    "translation_uk": [
+      "майданчик біля бордюрного пандуса"
+    ],
+    "translation_vi": [
+      "chiếu nghỉ của dốc hạ vỉa hè"
+    ],
+    "example_en": "Keep poles and signs out of the curb ramp landing.",
+    "scenario": "A wheelchair user needs a level place to turn before rolling down to the crossing.",
+    "visual": "The level turning area highlighted behind the top of the ramp.",
+    "related_terms": [
+      "curb-ramp",
+      "running-slope",
+      "cross-slope"
+    ],
+    "common_mistakes": [
+      "Level here still means a slight slope for drainage; use the value in the detail."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "running-slope",
+    "term": "running slope",
+    "pronunciation": "RUN-ing SLOHP",
+    "category": "concrete",
+    "definition_en": "The slope measured along the direction people travel, for example down a ramp.",
+    "explanation_ru": "Уклон вдоль пути пешехода: на пандусе — сверху вниз, к дороге. Считают как перепад высоты, делённый на длину по горизонтали. Уклон поперёк пути — это cross slope.",
+    "explanation_uk": "Ухил уздовж шляху пішохода: на пандусі — згори вниз, до дороги. Рахують як перепад висоти, поділений на довжину по горизонталі. Ухил упоперек шляху — це cross slope.",
+    "translation_ru": [
+      "уклон вдоль пути движения",
+      "продольный уклон пандуса"
+    ],
+    "translation_uk": [
+      "ухил уздовж напрямку руху",
+      "поздовжній ухил пандуса"
+    ],
+    "translation_vi": [
+      "độ dốc dọc theo hướng đi"
+    ],
+    "example_en": "Check the running slope from the landing down to the gutter.",
+    "scenario": "The inspector lays the level along the ramp, in the direction people walk.",
+    "visual": "Side section of a ramp with an arrow down the slope and the rise and run marked.",
+    "related_terms": [
+      "curb-ramp",
+      "cross-slope",
+      "grade-break"
+    ],
+    "common_mistakes": [
+      "It is measured along the travel path, not along the curb line."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "cross-slope",
+    "term": "cross slope",
+    "pronunciation": "KRAWS slohp",
+    "category": "concrete",
+    "definition_en": "The slope measured across the direction of travel; on roads and sidewalks it moves water to the side.",
+    "explanation_ru": "Уклон поперёк движения. На дороге и тротуаре он отводит воду к лотку; на пешеходном пути его делают небольшим, чтобы коляску не уводило в сторону. В Канаде чаще говорят crossfall.",
+    "explanation_uk": "Ухил упоперек руху. На дорозі та тротуарі він відводить воду до лотка; на пішохідному шляху його роблять невеликим, щоб візок не вело вбік. У Канаді частіше кажуть crossfall.",
+    "translation_ru": [
+      "поперечный уклон"
+    ],
+    "translation_uk": [
+      "поперечний ухил"
+    ],
+    "translation_vi": [
+      "độ dốc ngang"
+    ],
+    "example_en": "The sidewalk cross slope drains toward the gutter.",
+    "scenario": "The inspector turns the level ninety degrees, so that it lies across the walking route.",
+    "visual": "Section across a sidewalk with the surface falling toward the curb.",
+    "related_terms": [
+      "running-slope",
+      "concrete-sidewalk",
+      "curb-ramp"
+    ],
+    "common_mistakes": [
+      "Do not mix it up with running slope: one is across the path, the other along it."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "detectable-warning-surface",
+    "term": "detectable warning surface",
+    "pronunciation": "di-TEK-tuh-bul WARN-ing SUR-fis",
+    "category": "concrete",
+    "definition_en": "A strip of raised, flat-topped domes that people with low vision can feel underfoot or with a cane where the sidewalk meets the road.",
+    "explanation_ru": "Полоса с рядами усечённых куполов у края дороги. Незрячий человек чувствует её ногой или тростью. В канадских документах её обычно называют TWSI (tactile walking surface indicator). При обмере считают плиты или площадь.",
+    "explanation_uk": "Смуга з рядами зрізаних куполів біля краю дороги. Незряча людина відчуває її ногою або тростиною. У канадських документах її зазвичай називають TWSI (tactile walking surface indicator). Під час обміру рахують плити або площу.",
+    "translation_ru": [
+      "тактильная предупреждающая полоса",
+      "тактильная плитка"
+    ],
+    "translation_uk": [
+      "тактильна попереджувальна смуга",
+      "тактильна плитка"
+    ],
+    "translation_vi": [
+      "dải cảnh báo xúc giác",
+      "gạch chấm bi cảnh báo"
+    ],
+    "example_en": "Install the detectable warning surface across the full width of the curb ramp at the road edge.",
+    "scenario": "A person with a white cane feels rows of small domes just before the roadway.",
+    "visual": "Curb ramp with the domed strip at the road edge, and a side view of the domes.",
+    "related_terms": [
+      "curb-ramp",
+      "curb-ramp-landing",
+      "running-slope"
+    ],
+    "common_mistakes": [
+      "Domes mean stop or caution; long raised bars show direction. They are different products."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "estimate",
+    "term": "estimate",
+    "pronunciation": "ES-tuh-mit",
+    "category": "estimating",
+    "definition_en": "A calculated forecast of what defined work will cost, built from quantities, crews, prices and stated assumptions.",
+    "explanation_ru": "Расчёт ожидаемых затрат на работы: объёмы, бригады, цены и записанные допущения. Это ещё не цена предложения: к затратам добавляют накладные расходы и прибыль.",
+    "explanation_uk": "Розрахунок очікуваних витрат на роботи: обсяги, бригади, ціни та записані припущення. Це ще не ціна пропозиції: до витрат додають накладні витрати і прибуток.",
+    "translation_ru": [
+      "смета",
+      "расчёт стоимости работ"
+    ],
+    "translation_uk": [
+      "кошторис",
+      "розрахунок вартості робіт"
+    ],
+    "translation_vi": [
+      "dự toán",
+      "bản dự toán chi phí"
+    ],
+    "example_en": "Update the estimate when an addendum changes the pipe quantities.",
+    "scenario": "Quantities, crew hours, supplier prices and written assumptions are added up to show what the job should cost, before markup turns it into a bid.",
+    "visual": "Cost sheet with rows for pipe, machine and labour that add up to one highlighted total.",
+    "related_terms": [
+      "quantity-takeoff",
+      "production-rate",
+      "contingency"
+    ],
+    "common_mistakes": [
+      "The cost forecast is not the bid price: overhead and profit are added to it, and the final cost can still be different."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "crew",
+    "term": "crew",
+    "pronunciation": "KROO",
+    "category": "estimating",
+    "definition_en": "A group of workers, usually with the equipment they use, planned and priced as one unit for an operation.",
+    "explanation_ru": "Группа рабочих, обычно вместе с техникой, которую в расчёте считают одной единицей: у неё есть стоимость в день и производительность.",
+    "explanation_uk": "Група робітників, зазвичай разом із технікою, яку в розрахунку вважають однією одиницею: вона має вартість за день і продуктивність.",
+    "translation_ru": [
+      "бригада",
+      "звено рабочих"
+    ],
+    "translation_uk": [
+      "бригада",
+      "ланка робітників"
+    ],
+    "translation_vi": [
+      "tổ đội thi công",
+      "đội thi công"
+    ],
+    "example_en": "Check the daily cost of the pipe crew before you change its production rate.",
+    "scenario": "A foreman, an operator, two pipelayers and an excavator are priced together as one daily cost for the sewer work.",
+    "visual": "Three workers and an excavator inside one dashed boundary.",
+    "related_terms": [
+      "production-rate",
+      "labour-equipment-materials",
+      "activity"
+    ],
+    "common_mistakes": [
+      "Some companies count only the workers here and price the equipment separately. Check what the daily rate includes."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "native-backfill",
+    "term": "native backfill",
+    "pronunciation": "NAY-tiv BAK-fil",
+    "category": "earthworks",
+    "definition_en": "Suitable soil dug from the site and placed back into the excavation instead of imported material.",
+    "explanation_ru": "Обратная засыпка грунтом, который вынули здесь же, если он подходит по требованиям. Экономит вывоз и завоз, но под дорогой заказчик может требовать привозной гранулированный материал.",
+    "explanation_uk": "Зворотна засипка ґрунтом, який вийняли тут само, якщо він відповідає вимогам. Заощаджує вивезення і завезення, але під дорогою замовник може вимагати привізний гранульований матеріал.",
+    "translation_ru": [
+      "обратная засыпка местным грунтом"
+    ],
+    "translation_uk": [
+      "зворотна засипка місцевим ґрунтом"
+    ],
+    "translation_vi": [
+      "đắp trả bằng đất đào tại chỗ",
+      "đất đắp trả tại chỗ"
+    ],
+    "example_en": "Use native backfill above the pipe zone only where the specification allows it.",
+    "scenario": "The approved spoil beside the trench goes back in above the pipe zone, so no gravel is trucked in for that part.",
+    "visual": "Trench with a pipe in its bedding and an arrow from the spoil pile back into the trench.",
+    "related_terms": [
+      "native-material",
+      "backfill",
+      "imported-fill"
+    ],
+    "common_mistakes": [
+      "Under a paved road the owner may require imported granular material. Read the trench detail before you plan to reuse the excavated soil."
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "survey",
+    "term": "survey",
+    "pronunciation": "SUR-vay",
+    "category": "drawings",
+    "definition_en": "Measurement of positions and elevations on the ground, used to record existing conditions, set out new work and check what was built.",
+    "explanation_ru": "Измерение положения и отметок на местности: съёмка существующего состояния, разбивка новых работ и проверка построенного.",
+    "explanation_uk": "Вимірювання положення та позначок на місцевості: знімання наявного стану, розбивка нових робіт і перевірка збудованого.",
+    "translation_ru": [
+      "геодезическая съёмка",
+      "геодезические измерения"
+    ],
+    "translation_uk": [
+      "геодезичне знімання",
+      "геодезичні вимірювання"
+    ],
+    "translation_vi": [
+      "khảo sát trắc địa",
+      "đo đạc hiện trường"
+    ],
+    "example_en": "Order a survey of the existing manhole inverts before you price the tie-in.",
+    "scenario": "Before design starts, two people with a total station and a rod measure where the road edges, manholes and ground levels are.",
+    "visual": "Instrument on a tripod, a sight line and a person holding a rod on sloping ground.",
+    "related_terms": [
+      "benchmark",
+      "elevation",
+      "stationing"
+    ],
+    "common_mistakes": [
+      "In British Columbia, legal property boundaries are set by a BC Land Surveyor. Construction layout does not replace that work."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "quotation",
+    "term": "quotation",
+    "pronunciation": "kwoh-TAY-shun",
+    "category": "tendering",
+    "definition_en": "A supplier's or subcontractor's written offer to provide stated goods or work at a stated price and on stated conditions.",
+    "explanation_ru": "Письменное предложение поставщика или субподрядчика: что входит, по какой цене, на каких условиях и до какой даты.",
+    "explanation_uk": "Письмова пропозиція постачальника або субпідрядника: що входить, за якою ціною, на яких умовах і до якої дати.",
+    "translation_ru": [
+      "ценовое предложение",
+      "коммерческое предложение"
+    ],
+    "translation_uk": [
+      "цінова пропозиція",
+      "комерційна пропозиція"
+    ],
+    "translation_vi": [
+      "báo giá",
+      "bản báo giá"
+    ],
+    "example_en": "The pipe supplier's quotation covers delivery to site but not unloading.",
+    "scenario": "A pipe supplier answers the request in writing with a price for each size, the delivery terms and the date until which the prices hold.",
+    "visual": "Supplier building sending a priced sheet with pipe sizes and a date to the contractor.",
+    "related_terms": [
+      "rfq",
+      "subcontractor-quote",
+      "price-validity"
+    ],
+    "common_mistakes": [
+      "Delivery, unloading, taxes or fittings can be left out. Read the exclusions before you compare prices."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "risk",
+    "term": "risk",
+    "pronunciation": "RISK",
+    "category": "estimating",
+    "definition_en": "A possible event or condition that would change the cost, time or safety of the work if it happened.",
+    "explanation_ru": "Возможное событие или условие, которое изменит стоимость, срок или безопасность работ. Его записывают, оценивают и решают, кто его несёт.",
+    "explanation_uk": "Можлива подія або умова, яка змінить вартість, строк або безпеку робіт. Її записують, оцінюють і вирішують, хто її несе.",
+    "translation_ru": [
+      "риск"
+    ],
+    "translation_uk": [
+      "ризик"
+    ],
+    "translation_vi": [
+      "rủi ro"
+    ],
+    "example_en": "Rock in the trench is a risk, so decide who pays if it is found.",
+    "scenario": "The two boreholes are far apart, so rock may or may not be met between them; the team writes this down with its likely cost.",
+    "visual": "Trench line between two boreholes with a dashed outline of possible rock and a warning triangle.",
+    "related_terms": [
+      "contingency",
+      "geotechnical-report",
+      "allowance"
+    ],
+    "common_mistakes": [
+      "This is what may happen; the contingency is the money carried for it."
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "connection",
+    "term": "connection",
+    "pronunciation": "kuh-NEK-shun",
+    "category": "utilities",
+    "definition_en": "The place or part where two pipes, cables or structures are joined so that flow, power or load can pass between them.",
+    "explanation_ru": "Место или деталь, где соединены две трубы, кабеля или конструкции. В обмере такие места считают штуками, отдельно от длины трубы.",
+    "explanation_uk": "Місце або деталь, де з'єднані дві труби, кабелі чи конструкції. В обмірі такі місця рахують штуками, окремо від довжини труби.",
+    "translation_ru": [
+      "соединение",
+      "подключение"
+    ],
+    "translation_uk": [
+      "з'єднання",
+      "підключення"
+    ],
+    "translation_vi": [
+      "điểm đấu nối",
+      "mối nối"
+    ],
+    "example_en": "Count each connection to the existing main separately from the pipe length.",
+    "scenario": "The pipe length is measured already; now the estimator counts every place where the new line is joined to a main, a manhole or a building.",
+    "visual": "One main with a manhole and a building line; each joining place is ringed.",
+    "related_terms": [
+      "tie-in",
+      "service-connection",
+      "pipe-coupling"
+    ],
+    "common_mistakes": [
+      "On a utility bid the word can mean the fitting, the work or the whole line to a property. Check the pay item."
     ],
     "difficulty": 1
   }

@@ -33,7 +33,8 @@
       "plan-view",
       "scope-of-work",
       "mobilization",
-      "utility-conflict"
+      "utility-conflict",
+      "survey"
     ]
   },
   {
@@ -71,7 +72,11 @@
       "price-validity",
       "addendum",
       "rfi",
-      "rfq"
+      "rfq",
+      "estimate",
+      "crew",
+      "quotation",
+      "risk"
     ]
   },
   {
@@ -170,7 +175,8 @@
       "manhole-frame-and-cover",
       "catch-basin-grate",
       "pipe-crown",
-      "pipe-invert"
+      "pipe-invert",
+      "connection"
     ]
   },
   {
@@ -253,7 +259,13 @@
       "concrete-driveway",
       "temporary-pavement-marking",
       "permanent-pavement-marking",
-      "marking-removal"
+      "marking-removal",
+      "letdown-fan",
+      "driveway-letdown",
+      "curb-ramp-landing",
+      "running-slope",
+      "cross-slope",
+      "detectable-warning-surface"
     ]
   },
   {
@@ -939,6 +951,71 @@
       "locking-manhole-cover",
       "traffic-rated-casting",
       "casting-grade-adjustment"
+    ]
+  },
+  {
+    "id": "civil-estimating-methodology",
+    "title": "Civil Estimating Methodology",
+    "icon": "📋",
+    "level": "Core",
+    "description": "Tender structure, payment, construction planning, resource buildup and haul logistics.",
+    "roles": [
+      "estimator",
+      "coordinator",
+      "student"
+    ],
+    "focus": "estimating",
+    "term_ids": [
+      "tender",
+      "schedule-of-quantities-and-prices",
+      "unit-rate-contract",
+      "bid-bond",
+      "incidentals",
+      "tender-extension",
+      "construction-plan",
+      "utility-locate",
+      "site-setup",
+      "backhauling",
+      "activity",
+      "labour-equipment-materials"
+    ]
+  },
+  {
+    "id": "earthworks-materials-and-testing",
+    "title": "Earthworks, Materials & Testing",
+    "icon": "⛰️",
+    "level": "Core",
+    "description": "Site preparation, soil investigation, excavation classifications, aggregate and compaction vocabulary.",
+    "roles": [
+      "estimator",
+      "coordinator",
+      "field",
+      "engineer",
+      "student"
+    ],
+    "focus": "earthworks",
+    "term_ids": [
+      "clearing",
+      "grubbing",
+      "stripping",
+      "topsoil",
+      "growing-medium",
+      "test-pit",
+      "bearing-capacity",
+      "geotechnical-report",
+      "rough-grading",
+      "embankment",
+      "borrow",
+      "common-excavation",
+      "gradation",
+      "fractured-face",
+      "pit-run-gravel",
+      "clear-crush",
+      "native-material",
+      "modified-proctor-density",
+      "in-place-volume",
+      "weigh-ticket",
+      "native-backfill"
     ]
   }
 ]

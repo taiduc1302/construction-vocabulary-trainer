@@ -1,12 +1,12 @@
-import {renderTermVisual} from './visuals-all.js';
+import {renderTermVisual,hasOwnDrawing} from './visuals-all.js';
 import {renderConstructionSequence,installSequenceControls} from './visual-sequences.js';
 import {getDrawingScenes,randomDrawingTarget,renderDrawingScene} from './drawing-challenges.js';
 import {
-  recallMatches,selectPracticePool,preferUnseen,buildUniqueOptions,mergeTermMetadata,
-  pickTypedPrompt,drawingLabelTerms,pickDrawingLabel,estimatorChallengesForPool,pickEstimatorChallenge,focusRecencyMultiplier
+  typedAnswerMatches,distractorPool,termOptions,selectPracticePool,preferUnseen,buildUniqueOptions,mergeTermMetadata,
+  pickTypedPrompt,drawingLabelTerms,pictureQuestionPool,pickDrawingLabel,estimatorChallengesForPool,pickEstimatorChallenge,focusRecencyMultiplier,mixedPracticeModes
 } from './practice-engine.js';
 import {
-  loadLearningState,saveLearningState,recordFor,dueNow,recordAnswer,weaknessScore,
+  STATE_KEY,loadLearningState,saveLearningState,recordFor,dueNow,recordAnswer,weaknessScore,
   adaptiveWeight,weightedPick,dailySummary,calculateStreak,setDailyGoal,recordSession,
   localDateKey
 } from './learning-state.js';
@@ -45,7 +45,10 @@ const confusablePairs=[
   ['bedding','backfill'],['duct-bank','conduit'],['unit-price','lump-sum'],
   ['plan-view','profile'],['rfi','rfq'],['cut','fill'],
   ['sanitary-sewer','storm-sewer'],['force-main','sanitary-sewer'],
-  ['base-course','subbase'],['daylighting','excavation']
+  ['base-course','subbase'],['daylighting','excavation'],
+  ['clearing','grubbing'],['topsoil','growing-medium'],['borrow','imported-fill'],
+  ['rough-grading','finish-grade'],['unit-rate-contract','lump-sum'],
+  ['running-slope','cross-slope'],['driveway-letdown','curb-ramp']
 ];
 
 const drawingScenes=getDrawingScenes();
@@ -112,6 +115,18 @@ function speak(text){
 
 function updateProgress(id,correct){
   recordAnswer(learningState,id,correct,intervals);
+  renderStats();
+  renderDailyGoal();
+  renderReviewLists();
+  renderProgressView();
+  if(viewActive('dictionary'))renderDictionary();
+  window.dispatchEvent(new CustomEvent('trainer-progress-changed'));
+}
+
+// The lesson page, or another tab, writes to the same store. Without this the next answer
+// here would save the old copy over it.
+function reloadStoredProgress(){
+  learningState=loadLearningState();
   renderStats();
   renderDailyGoal();
   renderReviewLists();
@@ -225,6 +240,15 @@ function renderDictionaryDetail(t){
   });
 }
 
+// The dictionary row is a link to the term page. Where the preview panel is shown, a plain click fills the panel instead.
+function openDictionaryTerm(t,event){
+  if(!els.dictionaryDetail?.getClientRects().length||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  event.preventDefault();
+  try{sessionStorage.setItem('construction-vocab-dictionary-selected',t.id)}catch{}
+  renderDictionaryDetail(t);
+  document.querySelectorAll('#dictionaryGrid .term-card').forEach(card=>card.classList.toggle('is-selected',card.dataset.termId===t.id));
+}
+
 function renderDictionary(){
   if(!terms.length)return;
   const q=els.search.value.trim();
@@ -245,7 +269,12 @@ function renderDictionary(){
   filtered.forEach(t=>{
     const node=tpl.content.cloneNode(true);
     node.querySelector('.category-pill').textContent=categoryLabel(t.category);
-    node.querySelector('.term-title').textContent=t.term;
+    const rowLink=document.createElement('a');
+    rowLink.className='term-open';
+    rowLink.href=`term.html?term=${encodeURIComponent(t.id)}`;
+    rowLink.textContent=t.term;
+    rowLink.addEventListener('click',event=>openDictionaryTerm(t,event));
+    node.querySelector('.term-title').append(rowLink);
     const pronunciation=node.querySelector('.pronunciation');
     pronunciation.textContent=t.pronunciation||'';
     if(t.drawing_labels?.length){
@@ -286,18 +315,6 @@ function renderDictionary(){
         }catch{}
       });
     }
-    node.querySelector('.term-preview')?.addEventListener('click',()=>{
-      if(matchMedia('(max-width:760px)').matches){
-        location.href=`term.html?term=${encodeURIComponent(t.id)}`;
-      }else{
-        try{sessionStorage.setItem('construction-vocab-dictionary-selected',t.id)}catch{}
-        renderDictionaryDetail(t);
-        document.querySelectorAll('#dictionaryGrid .term-card').forEach(card=>card.classList.remove('is-selected'));
-        node.querySelector?.('.term-card')?.classList.add('is-selected');
-        const card=document.querySelector(`.term-card[data-term-id="${t.id}"]`);
-        card?.classList.add('is-selected');
-      }
-    });
     const cardArticle=node.querySelector('.term-card');
     cardArticle?.setAttribute('data-term-id',t.id);
     els.grid.appendChild(node);
@@ -344,7 +361,7 @@ function shuffle(a){
   return out;
 }
 function unique(values){return [...new Set(values.filter(Boolean))]}
-function chooseDistractors(correct,field,pool=terms){return unique(shuffle(pool.filter(t=>t.id!==correct.id)).map(t=>field(t))).slice(0,3)}
+function chooseDistractors(correct,field,pool=terms){return unique(shuffle(distractorPool(correct,pool)).map(t=>field(t))).slice(0,3)}
 function blankExample(t){
   const source=fillExamples[t.id]||t.example_en;
   const re=new RegExp(t.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
@@ -402,12 +419,10 @@ function makeContrastQuestion(pool,{allowRepeatedTargets=true}={}){
   if(session.active)candidates=preferUnseen(candidates,session.seenIds);
   const target=weightedPick(candidates,practiceWeight);
   const other=target.id===first.id?second:first;
-  const sameCategory=shuffle(terms.filter(t=>t.category===target.category&&t.id!==target.id&&t.id!==other.id)).map(t=>t.term);
-  const fallback=shuffle(terms.filter(t=>t.id!==target.id&&t.id!==other.id)).map(t=>t.term);
   return {
     term:target,compareWith:other,answer:target.term,
     prompt:`Which term best fits this situation? ${target.scenario}`,
-    options:shuffle(buildUniqueOptions(target.term,[other.term,...sameCategory],fallback,4)),extra:''
+    options:shuffle(termOptions(target,terms,{compareWith:other,order:shuffle})),extra:''
   };
 }
 
@@ -418,12 +433,10 @@ function makeDrawingLabelQuestion(pool,{allowRepeatedTargets=true}={}){
   const target=pickPracticeTerm(labeled);
   const label=pickDrawingLabel(target);
   if(!target||!label)return null;
-  const sameCategory=shuffle(drawingLabelTerms(terms).filter(t=>t.category===target.category&&t.id!==target.id)).map(t=>t.term);
-  const fallback=shuffle(terms.filter(t=>t.id!==target.id)).map(t=>t.term);
   return {
     term:target,answer:target.term,
     prompt:`A civil drawing uses “${label}”. What does this abbreviation most likely mean?`,
-    options:shuffle(buildUniqueOptions(target.term,sameCategory,fallback,4)),
+    options:shuffle(termOptions(target,terms,{candidates:drawingLabelTerms(terms),order:shuffle})),
     extra:`<div class="contrast-note"><strong>Drawing abbreviation practice.</strong> ${escapeHtml(drawingLabelNote)}</div>`
   };
 }
@@ -498,7 +511,7 @@ function makeQuestion(){
 
   let mode=els.practiceMode.value;
   const mixed=mode==='mixed';
-  if(mixed)mode=shuffle(['typed','drawing-label','estimator','en-ru','ru-en','vi-en','definition','scenario','visual','fill','contrast'])[0];
+  if(mixed)mode=shuffle(mixedPracticeModes(loadProfile()?.supportLanguage||'en'))[0];
 
   if(mode==='typed'){
     const t=pickPracticeTerm(pool);
@@ -530,8 +543,16 @@ function makeQuestion(){
     }
   }
 
+  let candidatePool=pool;
+  if(mode==='visual'){
+    const drawn=pictureQuestionPool(pool,hasOwnDrawing,{seenIds:session.seenIds,avoidRepeats:mixed&&session.active});
+    if(drawn.length)candidatePool=drawn;
+    else if(mixed)mode='scenario';
+    else{renderEmptyPractice('No term in this practice selection has its own drawing yet. Broaden the scope or choose another mode.');return}
+  }
+
   if(mode!=='contrast'){
-    t=pickPracticeTerm(pool);
+    t=pickPracticeTerm(candidatePool);
     if(mode==='en-ru'){prompt=`What does “${t.term}” mean in Russian?`;answer=t.translation_ru[0];field=x=>x.translation_ru[0]}
     else if(mode==='ru-en'){prompt=`What is the English term for “${t.translation_ru[0]}”?`;answer=t.term;field=x=>x.term}
     else if(mode==='uk-en'){prompt=`What is the English construction term for “${t.translation_uk[0]}”?`;answer=t.term;field=x=>x.term}
@@ -541,7 +562,7 @@ function makeQuestion(){
     else if(mode==='visual'){prompt='Identify the construction term shown by this diagram.';answer=t.term;field=x=>x.term;extra=renderTermVisual(t,{quiz:true})}
     else{prompt=`Complete the sentence: ${blankExample(t)}`;answer=t.term;field=x=>x.term}
     const candidates=chooseDistractors(t,field);
-    const fallback=shuffle(terms.filter(x=>x.id!==t.id)).map(field);
+    const fallback=shuffle(distractorPool(t,terms)).map(field);
     options=shuffle(buildUniqueOptions(answer,candidates,fallback,4));
   }
 
@@ -621,7 +642,7 @@ function submitTypedAnswer(){
   const input=document.querySelector('#typedAnswer');
   const raw=input?.value.trim()||'';
   if(!raw){input?.focus();return}
-  completeAnswer(recallMatches(raw,currentQuestion.answer,currentQuestion.term.aliases_en||[]),{userAnswer:raw});
+  completeAnswer(typedAnswerMatches(raw,currentQuestion.term,currentQuestion.promptKind),{userAnswer:raw});
 }
 
 function nextQuestion(){makeQuestion()}
@@ -918,6 +939,8 @@ async function init(){
   };
   const loadStatus=document.querySelector('#appLoadStatus');
   if(loadStatus)loadStatus.hidden=true;
+  window.addEventListener('pageshow',event=>{if(event.persisted)reloadStoredProgress()});
+  window.addEventListener('storage',event=>{if(event.key===STATE_KEY)reloadStoredProgress()});
   window.dispatchEvent(new CustomEvent('trainer-ready',{detail:window.ConstructionTrainer}));
   try{
     const savedScroll=Number(sessionStorage.getItem('construction-vocab-dictionary-scroll')||'0');

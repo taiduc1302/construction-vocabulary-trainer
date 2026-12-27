@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import {getDrawingScenes} from '../src/drawing-challenges.js';
+import {renderTermVisual,hasOwnDrawing,standInIds} from '../src/visuals-all.js';
 
 const terms=[
   ...JSON.parse(fs.readFileSync(new URL('../data/terms.json',import.meta.url),'utf8')),
@@ -25,6 +26,25 @@ const errors=[];
 
 const missing=terms.filter(term=>!visualSources.includes(`'${term.id}':`)).map(term=>term.id);
 if(missing.length)errors.push(`Missing dedicated visual diagrams: ${missing.join(', ')}`);
+
+// Two terms with the same drawing: at most one of them can be shown right. The known ones are listed as
+// stand-ins; a new one fails. The list only gets shorter: redraw the term, then take it out.
+const byDrawing=new Map();
+for(const term of terms){
+  const drawing=renderTermVisual(term,{quiz:true});
+  byDrawing.set(drawing,[...(byDrawing.get(drawing)||[]),term]);
+}
+for(const same of byDrawing.values()){
+  const unlisted=same.length>1?same.filter(hasOwnDrawing):[];
+  if(unlisted.length)errors.push(`${unlisted.map(term=>term.id).join(', ')}: same drawing as another term (${same.map(term=>term.id).join(', ')}); draw the term itself`);
+}
+const STAND_IN_LIMIT=185;
+if(standInIds.length>STAND_IN_LIMIT)errors.push(`${standInIds.length} stand-in drawings, more than the ${STAND_IN_LIMIT} allowed; draw the new term instead of listing it`);
+for(const id of standInIds){
+  if(!termIds.has(id)){errors.push(`Stand-in list names a missing term: ${id}`);continue}
+  const card=renderTermVisual(termById.get(id));
+  if(card.includes('<figcaption>'+termById.get(id).visual.slice(0,20)))errors.push(`${id}: the caption describes a picture that is not there`);
+}
 
 const requiredIds=[
   'practiceScope','practiceCategory','practiceMode','quizCard','dictionaryGrid','quickSession',
@@ -68,8 +88,34 @@ function containsPhrase(text,phrase){
 }
 
 const definedTv=classesDefined(cssSources,'tv-');
+// The labels are English for everyone; the card shows the translation in the learner's own language.
+const translated=terms.filter(term=>[...renderTermVisual(term).matchAll(/<text\b[^>]*>([^<]*)<\/text>/g)].some(match=>/\p{Script=Cyrillic}/u.test(match[1])));
+if(translated.length)errors.push(`${translated.length} drawings carry a Russian or Ukrainian label whatever language the learner chose: ${translated.map(term=>term.id).join(', ')}`);
 const missingTv=[...classesUsed(visualSources,'tv-')].filter(name=>!definedTv.has(name));
 if(missingTv.length)errors.push(`Visual SVG classes missing CSS definitions: ${missingTv.join(', ')}`);
+
+// A class can be defined and still give its shape no fill, when the rule is written for child elements only.
+// SVG then paints the shape solid black. Each shape needs a fill of its own or from the group around it.
+const fillSelectors=new Set();
+for(const [,selectors,body] of cssSources.matchAll(/([^{}]+)\{([^{}]*)\}/g)){
+  if(/(?:^|;)\s*fill\s*:/.test(body))for(const selector of selectors.split(','))fillSelectors.add(selector.trim());
+}
+function shapesWithoutFill(html){
+  const open=[],found=[];
+  for(const [,closing,tag,attributes,selfClosing] of html.matchAll(/<(\/?)([a-z]+)([^>]*?)(\/?)>/gi)){
+    if(closing){open.pop();continue}
+    const classes=(attributes.match(/class="([^"]*)"/)?.[1]||'').split(/\s+/).filter(Boolean);
+    const filled=/\bfill="/.test(attributes)||classes.some(name=>fillSelectors.has(`.${name}`));
+    const filledByGroup=open.some(group=>group.filled||group.classes.some(name=>fillSelectors.has(`.${name} ${tag}`)));
+    if(/^(?:path|rect|circle|ellipse|polygon)$/.test(tag)&&!filled&&!filledByGroup)found.push(classes.length?`${tag}.${classes.join('.')}`:`${tag} without a class`);
+    if(!selfClosing)open.push({classes,filled});
+  }
+  return found;
+}
+for(const term of terms){
+  const black=shapesWithoutFill(renderTermVisual(term));
+  if(black.length)errors.push(`${term.id}: shapes without a fill render solid black: ${[...new Set(black)].join(', ')}`);
+}
 
 const sceneIds=new Set();
 let drawingTargets=0;
@@ -107,7 +153,7 @@ if(errors.length){
   process.exit(1);
 }
 
-console.log(`Visual coverage OK: ${terms.length}/${terms.length} terms have dedicated diagrams.`);
+console.log(`Visual coverage OK: ${terms.length-standInIds.length}/${terms.length} terms have a drawing of their own, ${standInIds.length} a listed stand-in.`);
 console.log(`Visual CSS coverage OK: ${definedTv.size} tv-* classes defined; every used class resolves.`);
 console.log(`Drawing challenge coverage OK: ${scenes.length} scenes / ${drawingTargets} valid callouts; every dc-* class resolves and answer text stays hidden.`);
 console.log('Practice app contract OK: focus scope, strict practice engine and frozen Quick 10 pool are wired.');

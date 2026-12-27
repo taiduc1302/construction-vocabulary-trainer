@@ -202,6 +202,32 @@ await scenario('Work-term lookup, multilingual term page and personal My Words',
   assert.ok(focus.terms.some(t=>t.id==='duct-bank'));
 });
 
+await scenario('Phone: a tap on a dictionary row opens its term page',async({page})=>{
+  await openApp(page);
+  await page.locator('.tabs .tab[data-view="dictionary"]').click();
+  await page.locator('#searchInput').fill('culvert');
+  const row=page.locator('#dictionaryGrid .term-card[data-term-id="precast-headwall"]');
+  await row.waitFor();
+  await row.tap();
+  await page.waitForURL(/term\.html\?term=precast-headwall$/,{timeout:8000});
+  await page.locator('#termPage h1').waitFor();
+  assert.match(await page.locator('#termPage h1').innerText(),/precast headwall/i);
+},{mobile:true});
+
+await scenario('Desktop: a dictionary row fills the preview by mouse and by keyboard',async({page})=>{
+  await openApp(page);
+  await page.locator('.tabs .tab[data-view="dictionary"]').click();
+  await page.locator('#searchInput').fill('culvert');
+  const row=id=>page.locator('#dictionaryGrid .term-card[data-term-id="'+id+'"]');
+  await row('precast-headwall').click();
+  assert.match(await page.locator('#dictionaryDetail h2').innerText(),/precast headwall/i);
+  assert.equal(await page.locator('#dictionaryGrid .term-card.is-selected').count(),1);
+  await row('culvert').locator('a.term-open').focus();
+  await page.keyboard.press('Enter');
+  assert.match(await page.locator('#dictionaryDetail h2').innerText(),/^culvert$/i);
+  assert.ok(new URL(page.url()).pathname.endsWith('/'),'the list stays open beside the preview');
+});
+
 await scenario('Offline PWA reload retains shell and dictionary',async({page,context})=>{
   await openApp(page);
   await page.evaluate(async()=>{await navigator.serviceWorker.ready});
@@ -312,6 +338,37 @@ await scenario('390px mobile process diagram: no horizontal overflow, buttons re
   assert.equal(await demo.getAttribute('data-step'),'1');
 },{mobile:true});
 
+
+await scenario('Term drawing: Expand hides no part of it, on a phone and on a wide screen',async({page})=>{
+  // As an overlay the button hid labels on 35 cards at 390px; these are three of them.
+  for(const width of [390,1280]){
+    await page.setViewportSize({width,height:844});
+    for(const id of ['native-backfill','cement-stabilized-base','statement-of-qualifications']){
+      await page.goto(origin+'/term.html?term='+id,{waitUntil:'domcontentloaded'});
+      await page.locator('.term-public-visual svg').first().waitFor();
+      const at=await page.evaluate(()=>({
+        drawing:document.querySelector('.term-public-visual svg').getBoundingClientRect().bottom,
+        button:document.querySelector('.diagram-expand').getBoundingClientRect().top
+      }));
+      assert.ok(at.button>=at.drawing,id+' at '+width+'px: the button covers the drawing '+JSON.stringify(at));
+    }
+  }
+});
+
+await scenario('Placeholder drawing: the card says so and picture practice leaves the term out',async({page})=>{
+  await page.goto(origin+'/term.html?term=pipe-stringing',{waitUntil:'domcontentloaded'});
+  assert.match(await page.locator('.term-public-visual figcaption').innerText(),/placeholder drawing/i);
+  await openApp(page);
+  await page.evaluate(()=>localStorage.setItem('construction-vocab-personal-focus-v1',JSON.stringify({version:1,terms:[{id:'pipe-stringing',source:'capture',added_at:'2026-12-01',last_requested_at:'2026-12-01',request_count:1}]})));
+  await openApp(page);
+  await page.locator('.tabs .tab[data-view="practice"]').click();
+  await page.locator('.practice-settings summary').click();
+  await page.locator('#practiceScope').selectOption('focus');
+  await page.locator('#practiceMode').selectOption('visual');
+  await page.waitForFunction(()=>/own drawing yet/.test(document.querySelector('#quizCard')?.textContent||''));
+  await page.locator('#practiceMode').selectOption('scenario');
+  await page.locator('#quizCard[data-answered="no"]').waitFor();
+});
 
 await scenario('Unicode dictionary search supports Russian, Vietnamese, aliases and punctuation',async({page})=>{
   await openApp(page);
@@ -555,6 +612,31 @@ await scenario('Duct bank lesson: a wrong answer is explained, the right one unl
   assert.match(await page.locator('#main .cea-eyebrow').innerText(),/step 2 of 9/i);
   await page.locator('#skip').click();
   assert.match(await page.locator('#main .cea-eyebrow').innerText(),/step 3 of 9/i);
+});
+
+await scenario('Duct bank lesson: a missed term survives a reload and is in the Due list of the app',async({page})=>{
+  await page.goto(origin+'/lesson.html#8',{waitUntil:'domcontentloaded'});
+  await page.locator('#main .opts').nth(1).locator('button').first().click();
+  assert.match(await page.locator('#main .fb.no').first().innerText(),/Not this one/);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#pegs button').nth(8).click();
+  const row=page.locator('.plan tbody tr',{hasText:'concrete encasement'});
+  assert.match(await row.innerText(),/missed in this lesson[\s\S]*today/);
+  assert.match(await page.locator('#main .lead').innerText(),/1 is in the app.s Due list now/);
+  // Answered right in the app since then: the lesson says so, and a second miss makes it due again.
+  await page.evaluate(()=>{
+    const key='construction-vocab-state-v3',state=JSON.parse(localStorage.getItem(key)),record=state.progress['concrete-encasement'];
+    Object.assign(record,{status:'review',level:2,correct:2,recentResults:[false,true,true],due:new Date(Date.now()+3*86400000).toISOString()});
+    localStorage.setItem(key,JSON.stringify(state));
+  });
+  await page.reload({waitUntil:'domcontentloaded'});
+  assert.match(await page.locator('#main .lead').innerText(),/1 comes back later/);
+  await page.locator('#pegs button').nth(7).click();
+  await page.locator('#main .opts').nth(1).locator('button').first().click();
+  await page.locator('#pegs button').nth(8).click();
+  assert.match(await row.innerText(),/missed in this lesson[\s\S]*today/,'a second miss after a reload is scheduled again');
+  await page.locator('#main a[href="./?view=review"]').click();
+  await page.waitForFunction(()=>/concrete encasement/i.test(document.querySelector('#reviewList')?.textContent||''),null,{timeout:20000});
 });
 
 await scenario('390px mobile Explorer and lesson: no horizontal overflow, 44px controls',async({page})=>{

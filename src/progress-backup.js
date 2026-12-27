@@ -1,4 +1,4 @@
-import {STATE_KEY,exportableState,importLearningState} from './learning-state.js';
+import {browserStorage,STATE_KEY,exportableState,importLearningState} from './learning-state.js';
 import {PROFILE_KEY,PERSONAL_FOCUS_KEY,normalizeProfile,normalizePersonalFocus} from './learner-profile.js';
 import {ACTIVE_SESSION_KEY} from './active-session.js';
 
@@ -71,14 +71,14 @@ function writeValues(storage,values){
   }
 }
 
-export function hasPreImportSnapshot(storage=globalThis.localStorage){
+export function hasPreImportSnapshot(storage=browserStorage()){
   try{
     const value=JSON.parse(storage?.getItem(PRE_IMPORT_SNAPSHOT_KEY)||'null');
     return value?.type===BACKUP_TYPE&&isObject(value.values);
   }catch{return false}
 }
 
-export function applyProgressBackup(parsed,storage=globalThis.localStorage){
+export function applyProgressBackup(parsed,storage=browserStorage()){
   if(!storage?.getItem||!storage?.setItem||!storage?.removeItem)throw new Error('Local storage is unavailable. Export your progress first.');
   if(!isObject(parsed?.learningState)||!isObject(parsed.learningState.progress))throw new Error('Import has not been validated.');
   const previous=readValues(storage);
@@ -104,7 +104,7 @@ export function applyProgressBackup(parsed,storage=globalThis.localStorage){
   return true;
 }
 
-export function undoLastProgressImport(storage=globalThis.localStorage){
+export function undoLastProgressImport(storage=browserStorage()){
   if(!hasPreImportSnapshot(storage))throw new Error('No previous import to undo.');
   const snapshot=JSON.parse(storage.getItem(PRE_IMPORT_SNAPSHOT_KEY));
   const current=readValues(storage);

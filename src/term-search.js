@@ -14,7 +14,7 @@ function cleanStrings(values){
 
 export function normalizeTermSearch(value){
   return String(value||'')
-    .toLocaleLowerCase()
+    .toLowerCase()
     .normalize('NFKC')
     .replace(/[^\p{L}\p{N}]+/gu,' ')
     .trim()
@@ -32,12 +32,13 @@ function translations(term){
 export function findExactVocabularyTerm(terms,value){
   const key=normalizeTermSearch(value);
   if(!key)return null;
-  for(const term of Array.isArray(terms)?terms:[]){
-    if(normalizeTermSearch(term?.id)===key||normalizeTermSearch(term?.term)===key)return term;
-    if(searchableAliases(term).some(alias=>normalizeTermSearch(alias)===key))return term;
-    if(translations(term).some(item=>normalizeTermSearch(item)===key))return term;
-  }
-  return null;
+  const list=Array.isArray(terms)?terms:[];
+  const byName=list.find(term=>normalizeTermSearch(term?.id)===key||normalizeTermSearch(term?.term)===key)
+    ||list.find(term=>searchableAliases(term).some(alias=>normalizeTermSearch(alias)===key));
+  if(byName)return byName;
+  // Two cards can share one translation. Then the learner has to choose.
+  const byTranslation=list.filter(term=>translations(term).some(item=>normalizeTermSearch(item)===key));
+  return byTranslation.length===1?byTranslation[0]:null;
 }
 
 export function searchVocabulary(terms,value,{limit=5}={}){

@@ -94,7 +94,7 @@ function handleQuickAction(action){
 }
 
 function trainerReady(){
-  return (document.querySelector('#categoryFilter')?.options.length||0)>1;
+  return Boolean(window.ConstructionTrainer);
 }
 
 function setQuickActionsReady(ready){
@@ -110,16 +110,9 @@ function bindQuickActions(){
   buttons.forEach(button=>button.addEventListener('click',()=>handleQuickAction(button.dataset.quickAction)));
   setQuickActionsReady(false);
 
-  let attempts=0;
-  const wait=()=>{
-    if(trainerReady()){
-      setQuickActionsReady(true);
-      return;
-    }
-    attempts++;
-    if(attempts<120)setTimeout(wait,50);
-  };
-  wait();
+  // The app says when its data is loaded, however slow the connection is.
+  if(trainerReady())setQuickActionsReady(true);
+  else window.addEventListener('trainer-ready',()=>setQuickActionsReady(true),{once:true});
 }
 
 function bindTabAria(){
@@ -141,7 +134,6 @@ function applyDensity(compact){
   document.body.classList.toggle('compact-cards',compact);
   const button=document.querySelector('#toggleCardDensity');
   if(button){
-    button.setAttribute('aria-pressed',String(compact));
     button.textContent=compact?'Detailed cards':'Compact cards';
     button.title=compact?'Show diagrams, examples and extra notes':'Show a faster scan-friendly dictionary';
   }
