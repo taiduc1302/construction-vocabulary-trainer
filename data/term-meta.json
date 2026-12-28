@@ -2478,6 +2478,12 @@
         "borrow fill"
       ]
     },
+    "common-excavation": {
+      "aliases_en": [
+        "earth excavation",
+        "common material excavation"
+      ]
+    },
     "gradation": {
       "aliases_en": [
         "grain size distribution",
