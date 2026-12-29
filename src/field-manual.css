@@ -221,7 +221,9 @@ main#mainContent:focus{outline:none}
 .term-card .translation-block.translation-ru,.term-card .translation-block.translation-uk,.term-card .translation-block.translation-vi{grid-column:3;grid-row:1;font-size:var(--cea-t-14);color:var(--cea-ink-2)}
 .term-card .translation-block strong{display:none}
 .term-card .status-badge{grid-column:4;grid-row:1;justify-self:end}
-body[data-support-language="en"] .term-card .definition,body:not([data-support-language]) .term-card .definition{display:block;grid-column:3;grid-row:1;font-size:var(--cea-t-14);color:var(--cea-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+body[data-support-language="en"] .term-card .definition,body:not([data-support-language]) .term-card .definition{display:block;grid-column:3;grid-row:1;font-size:var(--cea-t-14);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+/* The colour stays out of the language rule above: that rule outranks .is-selected and would keep dark text on the dark selected row. */
+.term-card .definition{color:var(--cea-ink-2)}
 .term-card.is-selected .definition{color:var(--cea-paper-3)}
 .term-card.is-selected .drawing-label-note,.term-card.is-selected .translation-block,.term-card.is-selected .status-badge{color:var(--cea-paper-3)}
 .term-card .category-pill,.term-card .pronunciation,.term-card .tiny-muted,.term-card .visual-box,.term-card .definition,.term-card details,.term-card .example-box,.term-card .card-actions,.compact-cards .term-card .construction-sequence,.term-card .construction-sequence{display:none}

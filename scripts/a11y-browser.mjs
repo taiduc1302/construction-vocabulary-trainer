@@ -20,6 +20,25 @@ async function ready(page,complete=true){
     await page.locator('#learnerOnboarding').waitFor({state:'detached'});
   }
 }
+// Contrast of every element inside `scope` that is on screen and has text of its own; drawings are left out.
+async function textContrast(page,scope,elements){
+  return page.evaluate(({scope,elements})=>{
+    const rgb=value=>(value.match(/[\d.]+/g)||[]).map(Number);
+    const lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+    const background=node=>{for(let el=node;el;el=el.parentElement){const c=rgb(getComputedStyle(el).backgroundColor);if(c.length>=3&&(c[3]===undefined||c[3]>.95))return c}return [255,255,255]};
+    const found=[];
+    document.querySelectorAll(scope).forEach(root=>root.querySelectorAll(elements).forEach(node=>{
+      if(node.closest('svg')||!node.offsetParent)return;
+      const own=[...node.childNodes].some(child=>child.nodeType===3&&child.textContent.trim().length>1);
+      if(!own)return;
+      const style=getComputedStyle(node);if(+style.opacity<1)return;
+      const a=lum(rgb(style.color)),b=lum(background(node));
+      found.push({name:node.className||node.tagName.toLowerCase(),text:node.textContent.trim().slice(0,30),ratio:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)});
+    }));
+    return found;
+  },{scope,elements});
+}
+const tooLow=found=>[...new Set(found.filter(item=>item.ratio<4.5).map(item=>item.text+' '+item.ratio.toFixed(2)))].slice(0,12);
 async function scenario(name,settings,fn){
   const context=await browser.newContext({viewport:{width:1280,height:800},serviceWorkers:'block',...settings});
   const page=await context.newPage();
@@ -153,26 +172,26 @@ await scenario('Dark colour scheme: Explorer, lesson and term page text contrast
   for(const route of ['/explorer.html','/lesson.html','/term.html?term=base-spacer','/term.html?term=culvert']){
     await page.goto(origin+route,{waitUntil:'domcontentloaded'});
     await page.locator('svg').first().waitFor();
-    const low=await page.evaluate(()=>{
-      const rgb=value=>(value.match(/[\d.]+/g)||[]).map(Number);
-      const lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
-      const background=node=>{for(let el=node;el;el=el.parentElement){const c=rgb(getComputedStyle(el).backgroundColor);if(c.length>=3&&(c[3]===undefined||c[3]>.95))return c}return [255,255,255]};
-      const bad=[];
-      document.querySelectorAll('h1,h2,h3,p,dd,dt,li,button,a,span').forEach(node=>{
-        if(node.closest('svg')||!node.offsetParent)return;
-        const own=[...node.childNodes].some(child=>child.nodeType===3&&child.textContent.trim().length>1);
-        if(!own)return;
-        const style=getComputedStyle(node);if(+style.opacity<1)return;
-        const a=lum(rgb(style.color)),b=lum(background(node));
-        const ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
-        if(ratio<4.5)bad.push(node.textContent.trim().slice(0,30)+' '+ratio.toFixed(2));
-      });
-      return [...new Set(bad)].slice(0,12);
-    });
+    const low=tooLow(await textContrast(page,'body','h1,h2,h3,p,dd,dt,li,button,a,span'));
     assert.deepEqual(low,[],route+' has text under 4.5:1 in dark mode');
   }
   await snap(page,'term-dark');
 });
+for(const colorScheme of ['light','dark'])for(const width of [375,1280]){
+  await scenario(`Selected dictionary row: text contrast, ${colorScheme}, ${width}px`,{colorScheme,viewport:{width,height:800}},async page=>{
+    await ready(page);
+    await page.locator('.tabs .tab[data-view="dictionary"]').click();
+    await page.locator('#searchInput').fill('catch basin');
+    await page.locator('.term-card.is-selected[data-term-id="catch-basin"]').waitFor();
+    // The row shows the definition to English-only learners and one translation to the others.
+    for(const [language,text] of [['en','definition'],['ru','ru-text'],['uk','uk-text'],['vi','vi-text']]){
+      await page.evaluate(value=>{document.body.dataset.supportLanguage=value},language);
+      const found=await textContrast(page,'.term-card.is-selected','*');
+      for(const part of ['term-open','status-badge',text])assert.ok(found.some(item=>item.name.split(' ').includes(part)),language+': the row shows no '+part);
+      assert.deepEqual(tooLow(found),[],language+': the selected row has text under 4.5:1');
+    }
+  });
+}
 await scenario('Server fetch error is visible and recoverable',{},async page=>{
   await page.route('**/data/terms.json',route=>route.fulfill({status:503,contentType:'text/plain',body:'Offline QA failure'}));
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
