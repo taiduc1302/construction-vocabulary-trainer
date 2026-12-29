@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import {getDrawingScenes} from '../src/drawing-challenges.js';
-import {renderTermVisual,hasOwnDrawing,standInIds} from '../src/visuals-all.js';
+import {renderTermVisual,hasOwnDrawing,notDrawnIds} from '../src/visuals-all.js';
 
 const terms=[
   ...JSON.parse(fs.readFileSync(new URL('../data/terms.json',import.meta.url),'utf8')),
@@ -24,26 +24,27 @@ const cssSources=[
 const scenes=getDrawingScenes();
 const errors=[];
 
-const missing=terms.filter(term=>!visualSources.includes(`'${term.id}':`)).map(term=>term.id);
+const inSources=term=>visualSources.includes(`'${term.id}':`);
+const missing=terms.filter(term=>hasOwnDrawing(term)&&!inSources(term)).map(term=>term.id);
 if(missing.length)errors.push(`Missing dedicated visual diagrams: ${missing.join(', ')}`);
+const hidden=terms.filter(term=>!hasOwnDrawing(term)&&inSources(term)).map(term=>term.id);
+if(hidden.length)errors.push(`Drawn, but still listed as not drawn: ${hidden.join(', ')}`);
 
-// Two terms with the same drawing: at most one of them can be shown right. The known ones are listed as
-// stand-ins; a new one fails. The list only gets shorter: redraw the term, then take it out.
+// Two terms with the same drawing: at most one of them can be shown right. Terms without a drawing are listed
+// and say so on the card. The list only gets shorter: draw the term, then take it out.
 const byDrawing=new Map();
-for(const term of terms){
+for(const term of terms.filter(hasOwnDrawing)){
   const drawing=renderTermVisual(term,{quiz:true});
   byDrawing.set(drawing,[...(byDrawing.get(drawing)||[]),term]);
 }
 for(const same of byDrawing.values()){
-  const unlisted=same.length>1?same.filter(hasOwnDrawing):[];
-  if(unlisted.length)errors.push(`${unlisted.map(term=>term.id).join(', ')}: same drawing as another term (${same.map(term=>term.id).join(', ')}); draw the term itself`);
+  if(same.length>1)errors.push(`${same.map(term=>term.id).join(', ')}: the same drawing; draw each term itself`);
 }
-const STAND_IN_LIMIT=185;
-if(standInIds.length>STAND_IN_LIMIT)errors.push(`${standInIds.length} stand-in drawings, more than the ${STAND_IN_LIMIT} allowed; draw the new term instead of listing it`);
-for(const id of standInIds){
-  if(!termIds.has(id)){errors.push(`Stand-in list names a missing term: ${id}`);continue}
-  const card=renderTermVisual(termById.get(id));
-  if(card.includes('<figcaption>'+termById.get(id).visual.slice(0,20)))errors.push(`${id}: the caption describes a picture that is not there`);
+const NOT_DRAWN_LIMIT=155;
+if(notDrawnIds.length>NOT_DRAWN_LIMIT)errors.push(`${notDrawnIds.length} terms without a drawing, more than the ${NOT_DRAWN_LIMIT} allowed; draw the new term instead of listing it`);
+for(const id of notDrawnIds){
+  if(!termIds.has(id)){errors.push(`The list of terms without a drawing names a missing term: ${id}`);continue}
+  if(/<svg|<figcaption/.test(renderTermVisual(termById.get(id))))errors.push(`${id}: listed as not drawn, but the card shows a picture`);
 }
 
 const requiredIds=[
@@ -153,7 +154,7 @@ if(errors.length){
   process.exit(1);
 }
 
-console.log(`Visual coverage OK: ${terms.length-standInIds.length}/${terms.length} terms have a drawing of their own, ${standInIds.length} a listed stand-in.`);
+console.log(`Visual coverage OK: ${terms.length-notDrawnIds.length}/${terms.length} terms have a drawing of their own, ${notDrawnIds.length} say that there is none yet.`);
 console.log(`Visual CSS coverage OK: ${definedTv.size} tv-* classes defined; every used class resolves.`);
 console.log(`Drawing challenge coverage OK: ${scenes.length} scenes / ${drawingTargets} valid callouts; every dc-* class resolves and answer text stays hidden.`);
 console.log('Practice app contract OK: focus scope, strict practice engine and frozen Quick 10 pool are wired.');

@@ -1,4 +1,4 @@
-import {renderTermVisual} from './visuals-all.js';
+import {renderTermVisual,hasOwnDrawing} from './visuals-all.js';
 import {renderConstructionSequence,installSequenceControls} from './visual-sequences.js';
 import {mergeTermMetadata} from './practice-engine.js';
 import {findExactVocabularyTerm} from './term-search.js';
@@ -77,7 +77,7 @@ async function init(){
   if(supportLanguage)document.body.dataset.supportLanguage=supportLanguage;
   const legacyVisual=`
       <div class="term-public-visual">
-        <button class="diagram-expand secondary" type="button" aria-expanded="false">Expand diagram</button>
+        ${hasOwnDrawing(term)?'<button class="diagram-expand secondary" type="button" aria-expanded="false">Expand diagram</button>':''}
         ${renderTermVisual(term)}
       </div>
       ${renderConstructionSequence(term.id)}`;

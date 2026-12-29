@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {renderLoadingVisual} from '../src/visuals-loading.js';
-import {renderTermVisual} from '../src/visuals-all.js';
+import {renderTermVisual,hasOwnDrawing} from '../src/visuals-all.js';
 
 const readJson=(name)=>JSON.parse(fs.readFileSync(new URL(`../data/${name}`,import.meta.url),'utf8'));
 const terms=[...readJson('terms.json'),...readJson('terms-expansion.json')];
@@ -46,6 +46,7 @@ for(const id of newIds){
     assert.ok(term[field].length>0,`${id}: missing ${field}`);
   }
   assert.ok(focusById.has(id),`${id}: must be in maintainer Focus`);
+  if(!hasOwnDrawing(term))continue;
   const detailed=renderLoadingVisual(term);
   assert.ok(detailed&&detailed.includes('<svg')&&detailed.includes('<figcaption>'),`${id}: dedicated SVG not rendered`);
   const quiz=renderTermVisual(term,{quiz:true});

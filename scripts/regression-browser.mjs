@@ -355,9 +355,16 @@ await scenario('Term drawing: Expand hides no part of it, on a phone and on a wi
   }
 });
 
-await scenario('Placeholder drawing: the card says so and picture practice leaves the term out',async({page})=>{
+await scenario('No drawing yet: the card says so in the learner's language and picture practice leaves the term out',async({page})=>{
   await page.goto(origin+'/term.html?term=pipe-stringing',{waitUntil:'domcontentloaded'});
-  assert.match(await page.locator('.term-public-visual figcaption').innerText(),/placeholder drawing/i);
+  const empty=page.locator('.term-public-visual .no-drawing');
+  assert.match(await empty.innerText(),/No drawing yet/);
+  assert.equal(await page.locator('.term-public-visual svg, .diagram-expand').count(),0,'no foreign drawing and nothing to expand');
+  for(const [language,text] of Object.entries({en:'No drawing yet',ru:'Рисунка пока нет',uk:'Малюнка поки немає',vi:'Chưa có hình vẽ'})){
+    await page.evaluate(value=>{document.body.dataset.supportLanguage=value},language);
+    const lines=(await empty.innerText()).split('\n').map(line=>line.trim()).filter(Boolean);
+    assert.deepEqual(lines,language==='en'?[text]:['No drawing yet',text],language);
+  }
   await openApp(page);
   await page.evaluate(()=>localStorage.setItem('construction-vocab-personal-focus-v1',JSON.stringify({version:1,terms:[{id:'pipe-stringing',source:'capture',added_at:'2026-12-01',last_requested_at:'2026-12-01',request_count:1}]})));
   await openApp(page);

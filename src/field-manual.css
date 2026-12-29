@@ -248,6 +248,8 @@ body[data-support-language="en"] .term-card .definition,body:not([data-support-l
 .technical-visual{width:100%;margin:0}
 .technical-visual svg{display:block;width:100%;height:auto}
 .technical-visual figcaption{margin-top:6px;color:var(--cea-plate-ink);opacity:.7;font:400 var(--cea-t-12)/1.4 var(--cea-font-mono)}
+.no-drawing{display:grid;align-content:center;gap:4px;min-height:120px;padding:16px;border:1px dashed currentColor;text-align:center}
+.app .no-drawing p{margin:0;color:inherit}
 .visual-box,.technical-visual,.drawing-sheet svg{color-scheme:light}
 
 /* ---------- 9. Practice ---------- */

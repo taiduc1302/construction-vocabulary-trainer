@@ -223,4 +223,65 @@ assert.match(byId('manhole-frame').explanation_ru,/регулировочные 
   assert.ok(grate[0].x>=box.x&&hood.x+hood.w<=box.x+box.w+8,'both over one chamber');
 }
 
+// 185 terms showed a drawing of something else. Thirty got their own on 29 December; the rest say that there is none.
+{
+  const {hasOwnDrawing,renderTermVisual:card}=await import('../src/visuals-all.js');
+  const nums=(id,kind)=>[...drawing(id).matchAll(new RegExp(`<path class="${kind}" d="([^"]+)"`,'g'))].map(m=>m[1].match(/-?[\d.]+/g).map(Number));
+  const drawn=['groundwater','sump-pumping','stockpile','excavation-ramp','over-excavation','slope-ratio','working-space','sheet-pile','lagging','tieback-anchor','raker','waler','pipe','pipe-zone','initial-backfill','final-backfill','gravity-pipe','butt-fusion','utility-conflict','precast-manhole','rim-elevation','wet-well','grade','pavement-structure','dowel-bar','elevation','slab-on-grade','pad-footing','strip-footing','mat-foundation'];
+  assert.deepEqual(drawn.filter(id=>!hasOwnDrawing(byId(id))),[],'these terms have a drawing of their own');
+
+  // No picture at all is better than a wrong one: every interface language says it, and nothing foreign is left.
+  for(const term of terms.filter(item=>!hasOwnDrawing(item))){
+    const html=card(term);
+    assert.doesNotMatch(html,/<svg|<figcaption/,`${term.id}: no foreign drawing`);
+    for(const text of ['<p lang="en">No drawing yet</p>','<p class="translation-ru" lang="ru">Рисунка пока нет</p>','<p class="translation-uk" lang="uk">Малюнка поки немає</p>','<p class="translation-vi" lang="vi">Chưa có hình vẽ</p>'])assert.ok(html.includes(text),`${term.id}: ${text}`);
+  }
+  assert.match(read('src/term-page.js'),/hasOwnDrawing\(term\)\?'<button class="diagram-expand/,'nothing to expand without a drawing');
+
+  // Excavation.
+  const face=nums('slope-ratio','tv-ground')[0];
+  assert.equal((face[3]-face[2])/(face[4]-face[1]),1.5,'the face drawn as 1.5H:1V has that slope');
+  const [pump]=rects('sump-pumping','tv-pump'),floor=nums('sump-pumping','tv-cut')[0];
+  assert.ok(pump.y>floor[3],'the pump stands below the floor of the excavation');
+  const [deeper]=nums('over-excavation','tv-layer-highlight'),[design]=nums('over-excavation','tv-cut-line');
+  assert.ok(deeper[1]===design[1]&&deeper[3]>design[1],'the extra depth starts at the design bottom');
+  const [,form]=rects('working-space','tv-steel'),[,clear]=rects('working-space','tv-layer-highlight');
+  assert.ok(clear.x>=form.x+form.w,'working space lies outside the form');
+
+  // Shoring: a tieback pulls from behind the wall, a raker pushes from inside the excavation.
+  const [tied]=rects('tieback-anchor','tv-steel'),bond=drawing('tieback-anchor').match(/d="M(\d+) (\d+)L(\d+) (\d+)" fill="none"/).slice(1).map(Number),slip=nums('tieback-anchor','tv-cut-line')[0];
+  assert.ok(bond[0]<tied.x&&bond[3]>bond[1],'the anchor runs down into the soil behind the wall');
+  assert.ok(bond[0]<slip[2]+(slip[0]-slip[2])*(bond[1]-slip[3])/(slip[1]-slip[3])-15,'and is bonded behind the slip line');
+  const [braced]=rects('raker','tv-steel'),brace=nums('raker','tv-layer-highlight')[0],[block]=rects('raker','tv-concrete');
+  assert.ok(brace[0]>braced.x&&brace[3]>brace[1]&&brace[2]>=block.x&&brace[2]<=block.x+block.w,'the raker leans from the wall down to its block');
+  const boards=rects('lagging','tv-layer-highlight').slice(0,2),[west,middle]=rects('lagging','tv-steel');
+  assert.ok(boards[0].x===west.x+west.w&&boards[0].x+boards[0].w===middle.x,'the boards span from pile to pile');
+  const [beam]=rects('waler','tv-layer-highlight'),heads=rects('waler','tv-dark');
+  assert.ok(heads.length>=3&&heads.every(head=>head.x>beam.x&&head.x+head.w<beam.x+beam.w),'one beam over several supports');
+
+  // Pipe trench: the zone holds the whole pipe, initial backfill covers it, final backfill starts above it.
+  const layers=id=>nums(id,'tv-layer-highlight').map(points=>[points[1],points[4]]),[tube]=circles('pipe-zone','tv-pipe');
+  assert.ok(layers('pipe-zone')[0][0]<tube.y-tube.r&&layers('pipe-zone')[0][1]>tube.y+tube.r);
+  assert.ok(layers('initial-backfill')[0][0]<tube.y-tube.r&&layers('initial-backfill')[0][1]===tube.y);
+  assert.ok(layers('final-backfill').every(([,bottom])=>bottom<tube.y-tube.r));
+  const sewer=nums('gravity-pipe','tv-pipe')[0];
+  assert.ok(sewer[3]>sewer[1],'the gravity pipe falls');
+  const plate=rects('butt-fusion','tv-layer-highlight')[0],ends=rects('butt-fusion','tv-dark');
+  assert.ok(ends[0].x+ends[0].w<plate.x&&ends[1].x>plate.x+plate.w,'the hot plate is between the pipe ends');
+
+  // Levels: the rim is the top of the cover; the heights are to one scale from the datum.
+  const [rim]=rects('rim-elevation','tv-layer-highlight'),[lid]=rects('rim-elevation','tv-steel');
+  assert.ok(Math.abs(rim.y+rim.h/2-lid.y)<=1,'the rim level is the top of the cover');
+  const datum=nums('elevation','tv-line-heavy')[0][1];
+  assert.deepEqual(circles('elevation','tv-point').map(point=>Math.round((datum-point.y)/7)),[12,8,3]);
+
+  // Concrete.
+  const [bar]=rects('dowel-bar','tv-layer-highlight'),[slab,next]=rects('dowel-bar','tv-concrete');
+  assert.ok(bar.x<slab.x+slab.w&&bar.x+bar.w>next.x&&bar.y+bar.h/2===slab.y+slab.h/2,'the dowel crosses the joint at mid-depth');
+  const [,pad]=rects('pad-footing','tv-layer-highlight'),[,strip]=rects('strip-footing','tv-layer-highlight'),[,wall]=rects('strip-footing','tv-concrete');
+  assert.ok(pad.w===pad.h&&strip.w===wall.w&&strip.h>wall.h,'a pad under one column, a strip under the whole wall');
+  const [mat]=rects('mat-foundation','tv-layer-highlight');
+  assert.ok(rects('mat-foundation','tv-concrete').every(part=>part.x>=mat.x&&part.x+part.w<=mat.x+mat.w),'one mat under every column and wall');
+}
+
 console.log('Review findings OK: blocked storage, iPad, copy fallback, drawing labels, ambiguous names, device language, full inbox and slow start.');

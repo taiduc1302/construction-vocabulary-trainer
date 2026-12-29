@@ -171,7 +171,7 @@ Every vocabulary entry requires:
 1. a `visual` description in the term JSON;
 2. a dedicated SVG-style diagram keyed by the same ID in `src/visuals.js` or `src/visuals-extra.js`. It shows this term and nothing else: never copy the drawing of another term and change only its label.
 
-`STAND_INS` in `src/visuals-all.js` lists older terms that still share a drawing. They get no picture question and a note instead of a caption. After redrawing such a term, take its ID out of the list and lower `STAND_IN_LIMIT` in `scripts/validate-visuals.mjs`. Never add a term to the list: CI fails on a new shared drawing and on a longer list.
+`NOT_DRAWN` in `src/visuals-all.js` lists older terms without a drawing of their own. Their cards say "No drawing yet" in the learner's languages, and they get no picture question. After drawing such a term, take its ID out of the list and lower `NOT_DRAWN_LIMIT` in `scripts/validate-visuals.mjs`. Never add a term to the list: CI fails on a shared drawing and on a longer list.
 
 Prefer cross-sections for buried utilities/pavement/excavation, plan views for alignments/takeoff concepts, simplified tables/forms for estimating/tendering, and arrows for flow/direction/elevation/sequence.
 
