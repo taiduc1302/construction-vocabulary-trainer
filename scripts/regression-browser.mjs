@@ -355,7 +355,7 @@ await scenario('Term drawing: Expand hides no part of it, on a phone and on a wi
   }
 });
 
-await scenario('No drawing yet: the card says so in the learner's language and picture practice leaves the term out',async({page})=>{
+await scenario('No drawing yet: the card says so in the chosen language and picture practice leaves the term out',async({page})=>{
   await page.goto(origin+'/term.html?term=pipe-stringing',{waitUntil:'domcontentloaded'});
   const empty=page.locator('.term-public-visual .no-drawing');
   assert.match(await empty.innerText(),/No drawing yet/);
