@@ -3941,7 +3941,7 @@
     ],
     "example_en": "Keep the stockpile away from the excavation edge unless the shoring design allows the surcharge.",
     "scenario": "Excavated soil is kept on site for later reuse instead of being hauled away immediately.",
-    "visual": "Site plan showing a material pile, equipment access, and setback from an excavation edge.",
+    "visual": "Section showing a pile of stored soil, a loader beside it, and the setback from the edge of an excavation.",
     "related_terms": [
       "surcharge-load",
       "backfill",
@@ -5503,7 +5503,7 @@
     ],
     "example_en": "Install the sheet pile to the design toe elevation before deep excavation begins.",
     "scenario": "Interlocking vertical steel sections form a continuous temporary wall around a deep excavation.",
-    "visual": "Deep excavation section with interlocking vertical steel sheets around the perimeter.",
+    "visual": "Section of a sheet pile wall beside an excavation, with the interlocking steel sheets seen from above.",
     "related_terms": [
       "shoring",
       "cofferdam",

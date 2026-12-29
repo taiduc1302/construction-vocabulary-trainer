@@ -340,10 +340,10 @@ await scenario('390px mobile process diagram: no horizontal overflow, buttons re
 
 
 await scenario('Term drawing: Expand hides no part of it, on a phone and on a wide screen',async({page})=>{
-  // As an overlay the button hid labels on 35 cards at 390px; these are three of them.
+  // As an overlay the button hid labels on 35 cards at 390px; these three have labels up to the right edge.
   for(const width of [390,1280]){
     await page.setViewportSize({width,height:844});
-    for(const id of ['native-backfill','cement-stabilized-base','statement-of-qualifications']){
+    for(const id of ['native-backfill','final-backfill','raker']){
       await page.goto(origin+'/term.html?term='+id,{waitUntil:'domcontentloaded'});
       await page.locator('.term-public-visual svg').first().waitFor();
       const at=await page.evaluate(()=>({
@@ -355,9 +355,16 @@ await scenario('Term drawing: Expand hides no part of it, on a phone and on a wi
   }
 });
 
-await scenario('Placeholder drawing: the card says so and picture practice leaves the term out',async({page})=>{
+await scenario('No drawing yet: the card says so in the chosen language and picture practice leaves the term out',async({page})=>{
   await page.goto(origin+'/term.html?term=pipe-stringing',{waitUntil:'domcontentloaded'});
-  assert.match(await page.locator('.term-public-visual figcaption').innerText(),/placeholder drawing/i);
+  const empty=page.locator('.term-public-visual .no-drawing');
+  assert.match(await empty.innerText(),/No drawing yet/);
+  assert.equal(await page.locator('.term-public-visual svg, .diagram-expand').count(),0,'no foreign drawing and nothing to expand');
+  for(const [language,text] of Object.entries({en:'No drawing yet',ru:'Рисунка пока нет',uk:'Малюнка поки немає',vi:'Chưa có hình vẽ'})){
+    await page.evaluate(value=>{document.body.dataset.supportLanguage=value},language);
+    const lines=(await empty.innerText()).split('\n').map(line=>line.trim()).filter(Boolean);
+    assert.deepEqual(lines,language==='en'?[text]:['No drawing yet',text],language);
+  }
   await openApp(page);
   await page.evaluate(()=>localStorage.setItem('construction-vocab-personal-focus-v1',JSON.stringify({version:1,terms:[{id:'pipe-stringing',source:'capture',added_at:'2026-12-01',last_requested_at:'2026-12-01',request_count:1}]})));
   await openApp(page);

@@ -50,7 +50,7 @@ The word list comes from day-to-day estimating and tender work on civil projects
 
 - **It is a study aid, not an engineering reference.** No licensed engineer has reviewed the content. The duct bank example follows one published utility standard and says so on screen; on a real job the project drawings and the owner's standard govern. Sources and the statements that still need an expert: [docs/design/DUCT_BANK_ENGINEERING_REVIEW.md](docs/design/DUCT_BANK_ENGINEERING_REVIEW.md).
 - Russian, Ukrainian and Vietnamese wording was produced with AI assistance and has not been reviewed by native speakers who work in the trade.
-- Only the duct bank has the full set of generated drawings so far; other terms have one small diagram each. For 185 of the 561 terms it is still a placeholder shared by several terms: the card says so, and practice asks no picture question about them.
+- Only the duct bank has the full set of generated drawings so far; 406 of the 561 terms have one small diagram each. The other 155 have none yet: the card says so, and practice asks no picture question about them.
 - Not yet checked on physical phones with a screen reader. Open items: [docs/design/REMAINING_TASKS.md](docs/design/REMAINING_TASKS.md).
 
 Found a wrong term, a bad translation or an unclear drawing? [Open an issue](https://github.com/taiduc1302/construction-vocabulary-trainer/issues).
@@ -65,7 +65,7 @@ Code, vocabulary and drawings: [MIT](LICENSE). The IBM Plex fonts in `assets/fon
 
 Everything below documents how the project is organised and maintained.
 
-Each term carries: English term and pronunciation, a plain-English definition, a Russian and a Ukrainian explanation and translation, a Vietnamese translation, an example sentence, a scenario clue, related terms and common mistakes, and a diagram. The Today screen and the validation logs report the live term count.
+Each term carries: English term and pronunciation, a plain-English definition, a Russian and a Ukrainian explanation and translation, a Vietnamese translation, an example sentence, a scenario clue, related terms and common mistakes, and for most terms a diagram. The Today screen and the validation logs report the live term count.
 
 Earlier promotional artwork (`assets/promo/*.svg`, `assets/visuals/readme-demo.svg`) is generated from the vocabulary by the [promo pipeline](docs/PROMO_ASSETS.md) and predates the current interface. The link preview image `assets/promo/og.png` is rendered from `tools/promo/og-card.html`.
 
@@ -341,7 +341,7 @@ CI validates, among other things:
 
 - vocabulary structure, categories, focus metadata, fill prompts and related-term backlog;
 - content-quality and answer-leak checks;
-- a diagram for every term, no new drawing shared by two terms (the known stand-ins are listed and may only get fewer), and SVG CSS contracts;
+- a diagram for every term except the listed ones that say "No drawing yet" (the list may only get shorter), no drawing shared by two terms, and SVG CSS contracts;
 - Drawing Challenge scene/callout behavior;
 - PWA runtime/precache dependencies (recursively discovered from the index/import graph) and network-first freshness;
 - local Vocabulary Inbox parsing, deduplication, bounded persistence, storage-failure safety and published Focus sync matching;

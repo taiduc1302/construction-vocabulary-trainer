@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {findExactVocabularyTerm,searchVocabulary} from '../src/term-search.js';
-import {renderTermVisual} from '../src/visuals-all.js';
+import {renderTermVisual,hasOwnDrawing} from '../src/visuals-all.js';
 import {validateTermTrees,renderTermTrees,familiesForTerm} from '../src/term-tree.js';
 
 const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'));
@@ -61,6 +61,7 @@ for(const id of newIds){
  assert.ok(meta[id]?.aliases_en?.length>=2,id+' needs search aliases');
  for(const rel of t.related_terms)assert.ok(byId.has(rel),id+' related ID not found: '+rel);
  assert.ok(focus.some(t=>t.id===id),id+' absent from maintainer Focus');
+ if(!hasOwnDrawing(t))continue;
  const visual=renderTermVisual(t);
  const quiz=renderTermVisual(t,{quiz:true});
  assert.ok(visual.includes('<svg')&&visual.includes('<text'),id+' must have illustrated SVG and visible label');
@@ -126,4 +127,4 @@ for(const target of ['pipe-invert','top-of-pipe','pipe-springline','pipe-cover-d
  assert.ok(crownHtml.includes('term.html?term='+target),'crown family connects '+target);
 }
 assert.notEqual(renderTermVisual(byId.get('pipe-crown')),renderTermVisual(byId.get('pipe-invert')),'upper and lower pipe points have distinct diagrams');
-console.log('Pipe, precast and casting vocabulary OK: 129 terms, 129 diagrams, six packs, four new typed trees, RU/VI, obvert and pipe search aliases.');
+console.log(`Pipe, precast and casting vocabulary OK: 129 terms, ${newIds.filter(id=>hasOwnDrawing(byId.get(id))).length} diagrams, six packs, four new typed trees, RU/VI, obvert and pipe search aliases.`);
