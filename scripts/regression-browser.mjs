@@ -340,10 +340,10 @@ await scenario('390px mobile process diagram: no horizontal overflow, buttons re
 
 
 await scenario('Term drawing: Expand hides no part of it, on a phone and on a wide screen',async({page})=>{
-  // As an overlay the button hid labels on 35 cards at 390px; these are three of them.
+  // As an overlay the button hid labels on 35 cards at 390px; these three have labels up to the right edge.
   for(const width of [390,1280]){
     await page.setViewportSize({width,height:844});
-    for(const id of ['native-backfill','cement-stabilized-base','statement-of-qualifications']){
+    for(const id of ['native-backfill','final-backfill','raker']){
       await page.goto(origin+'/term.html?term='+id,{waitUntil:'domcontentloaded'});
       await page.locator('.term-public-visual svg').first().waitFor();
       const at=await page.evaluate(()=>({
